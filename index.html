@@ -905,6 +905,11 @@
   }
   .ac-half.left { border-right: 1.5px dashed #1e3a8a; }
   .ac-title { font-size: 16px; font-weight: 800; color: #1e3a8a; text-align: center; margin-bottom: 4px; }
+  
+  .ac-line { display: flex; align-items: baseline; gap: 5px; margin-bottom: 4px; font-size: 11px; color: #0f172a; }
+  .ac-line strong { white-space: nowrap; flex-shrink: 0; }
+  .ac-dots { flex: 1; border-bottom: 1.2px dotted #334155; min-width: 40px; height: 12px; }
+
   .ac-fixed-hosp {
     background: #ffffff;
     border: 1px solid #0284c7;
@@ -1201,7 +1206,8 @@
     <button class="stab-btn" onclick="switchSubTab('mod2','m2-r1',this)">2. R1 Side Chain (เช็กแพ้ข้ามกลุ่ม)</button>
     <button class="stab-btn" onclick="switchSubTab('mod2','m2-naranjo',this)">3. Naranjo Algorithm (10 ข้อ)</button>
     <button class="stab-btn" onclick="switchSubTab('mod2','m2-schumock',this)">4. Schumock Preventability (SRS Type A/B)</button>
-    <button class="stab-btn" onclick="switchSubTab('mod2','m2-card',this)">5. บัตรแพ้ยา &amp; เฝ้าระวัง SCAR (PDF)</button>
+    <button class="stab-btn" onclick="switchSubTab('mod2','m2-card',this)">5. บัตรแพ้ยา (PDF)</button>
+    <button class="stab-btn" onclick="switchSubTab('mod2','m2-scar',this)">6. บัตรเฝ้าระวัง SCAR (PDF)</button>
   </div>
 
   <!-- Tab 2A: PEN-FAST -->
@@ -1296,86 +1302,103 @@
     </div>
   </div>
 
-  <!-- Tab 2E: Official Drug Allergy Card & SCAR Alert Card (PDF) -->
+  <!-- Tab 2E: Official Drug Allergy Card (PDF) -->
   <div id="m2-card" class="sub-panel">
     <div class="panel-grid-2">
       <div class="box print-only-hide">
-        <h3>สร้างบัตรแพ้ยา (รพ.แม่ทา) &amp; บัตรเฝ้าระวังผื่นแพ้ยาที่รุนแรง (SCAR)</h3>
+        <h3>💳 สร้างบัตรแพ้ยา/เตือนเรื่องยา (โรงพยาบาลแม่ทา)</h3>
         <div class="alert alert-green" style="font-size:12.5px;margin-bottom:10px;">
-          🛡️ <strong>PDPA Safe 100%:</strong> ชื่อ–สกุลผู้ป่วย, ID/HN, ที่อยู่, ชื่อผู้รายงาน และ ว/ด/ป จะถูก <strong>เว้นเป็นเส้นประว่างไว้ให้เภสัชกรเติมภายหลังเอง</strong> ส่วน <strong>โรงพยาบาลแม่ทา / กลุ่มงานเภสัชกรรม</strong> ถูกล็อก Fixed ให้อัตโนมัติ
+          🛡️ <strong>PDPA Safe 100%:</strong> ใช้สำหรับผู้ป่วยที่มีประวัติแพ้ยา — เว้นช่อง <strong>ชื่อ-สกุล, ID/HN, ที่อยู่, ชื่อผู้รายงาน และ ว/ด/ป</strong> ให้เภสัชกรเติมภายหลังเอง ส่วน <strong>โรงพยาบาลแม่ทา / กลุ่มงานเภสัชกรรม</strong> ถูกล็อก Fixed อัตโนมัติ
         </div>
 
-        <div class="field" style="margin-bottom:10px;">
-          <label>เลือกรูปแบบบัตรที่ต้องการส่งออกเป็นไฟล์ PDF:</label>
-          <select id="acMode" onchange="renderAllergyCard()">
-            <option value="allergy">💳 บัตรแพ้ยา/เตือนเรื่องยา (ต้นฉบับ สธ. × รพ.แม่ทา — ด้านนอก+ตารางด้านใน)</option>
-            <option value="scar">🛡️ บัตรเฝ้าระวังผื่นแพ้ยาที่รุนแรง SCAR Alert Card (HPVC อย. × รพ.แม่ทา)</option>
-            <option value="both">📑 ออกครบทั้ง 2 บัตรในไฟล์ PDF เดียว (บัตรแพ้ยา + บัตรเฝ้าระวัง SCAR)</option>
+        <div style="font-size:13px;font-weight:800;color:#0b243b;margin-bottom:6px;">ลงข้อมูลรายการยาที่สงสัยแพ้ (เพิ่มได้หลายรายการ):</div>
+        <div class="field" style="margin-bottom:8px;">
+          <label>1. ยาที่สงสัย (ชื่อสามัญ / ชื่อการค้า)</label>
+          <input type="text" id="acDrugInput" placeholder="เช่น Amoxicillin 500 mg (Amoxil®) หรือ Ibuprofen 400 mg">
+        </div>
+        <div class="field" style="margin-bottom:8px;">
+          <label>2. อาการไม่พึงประสงค์ (ADR)</label>
+          <input type="text" id="acAdrInput" placeholder="เช่น ผื่นลมพิษทั่วตัว เปลือกตาบวม แน่นหน้าอก / ผื่นแดงลาม (MPE)">
+          <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:5px;">
+            <button type="button" class="btn btn-outline btn-sm" style="padding:3px 7px;font-size:11.5px;" onclick="setAdrQuick('ผื่นลมพิษคันทั่วตัว (Urticaria)')">+ ลมพิษ</button>
+            <button type="button" class="btn btn-outline btn-sm" style="padding:3px 7px;font-size:11.5px;" onclick="setAdrQuick('เปลือกตาบวม ริมฝีปากบวม แน่นหน้าอก (Anaphylaxis/Angioedema)')">+ บวม/หอบ</button>
+            <button type="button" class="btn btn-outline btn-sm" style="padding:3px 7px;font-size:11.5px;" onclick="setAdrQuick('ผื่นแดงนูนทั่วตัว (Maculopapular rash)')">+ ผื่นแดง MPE</button>
+            <button type="button" class="btn btn-outline btn-sm" style="padding:3px 7px;font-size:11.5px;" onclick="setAdrQuick('ผื่นรุนแรงตุ่มน้ำพอง แผลในปาก/ตาแดง (SCAR: SJS/TEN/DRESS)')">+ ผื่นรุนแรง SCAR</button>
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:8px;">
+          <label>3. ผลการประเมิน* (รหัสมาตรฐานบัตรแพ้ยา สธ.)</label>
+          <select id="acGradeInput">
+            <option value="1">1 = ใช่แน่นอน (Definite: Naranjo ≥ 9)</option>
+            <option value="2" selected>2 = น่าจะใช่ (Probable: Naranjo 5–8)</option>
+            <option value="3">3 = อาจจะใช่ (Possible: Naranjo 1–4)</option>
+            <option value="H">H = ประวัติการแพ้ยา (History / ผู้ป่วยแจ้ง)</option>
           </select>
         </div>
 
-        <div id="acDrugFormWrap">
-          <div style="font-size:13px;font-weight:800;color:#0b243b;margin-bottom:6px;">ลงข้อมูลรายการยาที่สงสัยแพ้ (เพิ่มได้หลายรายการ):</div>
-          <div class="field" style="margin-bottom:8px;">
-            <label>1. ยาที่สงสัย (ชื่อสามัญ / ชื่อการค้า)</label>
-            <input type="text" id="acDrugInput" placeholder="เช่น Amoxicillin 500 mg (Amoxil®) หรือ Allopurinol 100 mg">
-          </div>
-          <div class="field" style="margin-bottom:8px;">
-            <label>2. อาการไม่พึงประสงค์ (ADR)</label>
-            <input type="text" id="acAdrInput" placeholder="เช่น ผื่นลมพิษทั่วตัว เปลือกตาบวม แน่นหน้าอก / ผื่นแดงลาม (MPE) / SJS">
-            <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:5px;">
-              <button type="button" class="btn btn-outline btn-sm" style="padding:3px 7px;font-size:11.5px;" onclick="setAdrQuick('ผื่นลมพิษคันทั่วตัว (Urticaria)')">+ ลมพิษ</button>
-              <button type="button" class="btn btn-outline btn-sm" style="padding:3px 7px;font-size:11.5px;" onclick="setAdrQuick('เปลือกตาบวม ริมฝีปากบวม แน่นหน้าอก (Anaphylaxis/Angioedema)')">+ บวม/หอบ</button>
-              <button type="button" class="btn btn-outline btn-sm" style="padding:3px 7px;font-size:11.5px;" onclick="setAdrQuick('ผื่นแดงนูนทั่วตัว (Maculopapular rash)')">+ ผื่นแดง MPE</button>
-              <button type="button" class="btn btn-outline btn-sm" style="padding:3px 7px;font-size:11.5px;" onclick="setAdrQuick('ผื่นรุนแรงตุ่มน้ำพอง แผลในปาก/ตาแดง (SCAR: SJS/TEN/DRESS)')">+ ผื่นรุนแรง SCAR</button>
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="field">
-              <label>3. ผลการประเมิน* (รหัสมาตรฐานบัตรแพ้ยา)</label>
-              <select id="acGradeInput">
-                <option value="1">1 = ใช่แน่นอน (Definite: Naranjo ≥ 9)</option>
-                <option value="2" selected>2 = น่าจะใช่ (Probable: Naranjo 5–8)</option>
-                <option value="3">3 = อาจจะใช่ (Possible: Naranjo 1–4)</option>
-                <option value="H">H = ประวัติการแพ้ยา (History / ผู้ป่วยแจ้ง)</option>
-              </select>
-            </div>
-            <div class="field">
-              <label>ชื่อยาเฝ้าระวัง (สำหรับบัตร SCAR)</label>
-              <select id="acScarDrug" onchange="renderAllergyCard()">
-                <option value="...........................................">— เว้นว่างให้เขียนเติมภายหลัง —</option>
-                <option value="Allopurinol (อัลโลพูรินอล — รักษาเก๊าท์)">Allopurinol (เก๊าท์)</option>
-                <option value="Carbamazepine / Phenytoin / Phenobarbital (ยากันชัก)">ยากันชัก (CBZ / PHT / PB)</option>
-                <option value="Co-trimoxazole (Sulfamethoxazole + Trimethoprim)">Co-trimoxazole (ซัลฟา)</option>
-                <option value="ยาต้านวัณโรค (Rifampicin / Isoniazid / Ethambutol / Pyrazinamide)">ยาต้านวัณโรค (RIPE)</option>
-                <option value="Nevirapine / Abacavir (ยาต้านไวรัส HIV)">ยาต้านไวรัส (NVP / ABC)</option>
-                <option value="Ibuprofen / Piroxicam (NSAIDs)">NSAIDs (Ibuprofen / Piroxicam)</option>
-                <option value="Dapsone (แดปโซน)">Dapsone</option>
-              </select>
-            </div>
-          </div>
-
-          <div style="display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 10px 0;">
-            <button type="button" class="btn btn-primary btn-sm" onclick="addAllergyItem()">+ เพิ่มลงตารางบัตรแพ้ยา</button>
-            <button type="button" class="btn btn-outline btn-sm" onclick="pullNaranjoToCard()">⚡ ดึงระดับผลประเมิน Naranjo ล่าสุด</button>
-            <button type="button" class="btn btn-outline btn-sm" onclick="clearAllergyItems()">↺ ล้างรายการ (ออกบัตรเปล่า)</button>
-          </div>
-          <div id="acItemsControlList" style="font-size:12.5px;margin-bottom:10px;"></div>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 10px 0;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="addAllergyItem()">+ เพิ่มลงตารางบัตรแพ้ยา</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="pullNaranjoToCard()">⚡ ดึงผล Naranjo ล่าสุด</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="clearAllergyItems()">↺ ล้างรายการ</button>
         </div>
+        <div id="acItemsControlList" style="font-size:12.5px;margin-bottom:10px;"></div>
 
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
-          <button class="btn btn-pdf" onclick="openPdfModal('mod2', 'm2-card')">📄 ส่งออกไฟล์ บัตรแพ้ยา.PDF</button>
-          <button class="btn btn-outline" onclick="openPdfModal('mod2', 'm2-card-blank')">📄 ออกบัตรเปล่า (เขียนมือทั้งหมด)</button>
+          <button class="btn btn-pdf" onclick="openPdfModal('mod2', 'm2-card')">📄 ส่งออก บัตรแพ้ยา.PDF (Print ให้ผู้ป่วย)</button>
+          <button class="btn btn-outline" onclick="openPdfModal('mod2', 'm2-card-blank')">📄 ออกบัตรเปล่า (เขียนมือ)</button>
         </div>
       </div>
 
       <div class="box">
-        <h3>พรีวิวบัตรแพ้ยา &amp; บัตรเฝ้าระวัง SCAR (ขนาดพับตัดบน A4)</h3>
+        <h3>พรีวิว บัตรแพ้ยา/เตือนเรื่องยา (ต้นฉบับ สธ. × รพ.แม่ทา)</h3>
         <div id="acPreviewArea" class="ac-sheet-wrap"></div>
       </div>
     </div>
   </div>
 
+  <!-- Tab 2F: HPVC SCAR Alert Card (PDF) -->
+  <div id="m2-scar" class="sub-panel">
+    <div class="panel-grid-2">
+      <div class="box print-only-hide">
+        <h3>🛡️ สร้างบัตรเฝ้าระวังผื่นแพ้ยาที่รุนแรง (SCAR Alert Card)</h3>
+        <div class="alert alert-amber" style="font-size:12.5px;margin-bottom:10px;">
+          ⚠️ <strong>สำหรับผู้ป่วยที่เพิ่งเริ่มใช้ยาเสี่ยงสูง (ยังไม่เคยแพ้):</strong> แจกเพื่อเฝ้าระวังอาการผื่นแพ้ยาที่รุนแรง โดยเฉพาะช่วง <strong>3 เดือนแรกของการรักษา</strong> (อ้างอิงศูนย์ HPVC อย.) — เว้นช่อง ชื่อ-นามสกุล, HN และวันที่เริ่มใช้ยา ให้เภสัชกรเติมภายหลังเอง (Fixed รพ.แม่ทา)
+        </div>
+
+        <div class="field" style="margin-bottom:10px;">
+          <label>1. เลือกชื่อยาที่เฝ้าระวัง (7 กลุ่มยาเสี่ยง SCAR สูง — หรือเว้นว่างให้เขียนมือ)</label>
+          <select id="acScarDrug" onchange="renderScarCard()">
+            <option value="">— เว้นว่างเป็นเส้นประ (ให้เภสัชกรเขียนเติมภายหลัง) —</option>
+            <option value="Allopurinol (อัลโลพูรินอล — ยารักษาเก๊าท์)">Allopurinol (กลุ่มยารักษาเก๊าท์)</option>
+            <option value="Carbamazepine (คาร์บามาซีพีน — ยากันชัก)">Carbamazepine (กลุ่มยากันชัก)</option>
+            <option value="Phenytoin (เฟนิโทอิน — ยากันชัก)">Phenytoin (กลุ่มยากันชัก)</option>
+            <option value="Phenobarbital (ฟีโนบาร์บิทาล — ยากันชัก)">Phenobarbital (กลุ่มยากันชัก)</option>
+            <option value="Lamotrigine (ลาโมทริจีน — ยากันชัก)">Lamotrigine (กลุ่มยากันชัก)</option>
+            <option value="Sulfamethoxazole + Trimethoprim (Co-trimoxazole)">Sulfamethoxazole + Trimethoprim (กลุ่มซัลฟา)</option>
+            <option value="Nevirapine / Abacavir (ยาต้านไวรัส HIV)">Nevirapine / Abacavir (กลุ่มยาต้านไวรัส)</option>
+            <option value="ยาต้านวัณโรค (Rifampicin / Isoniazid / Ethambutol / Pyrazinamide)">ยาต้านวัณโรค (RIPE)</option>
+            <option value="Ibuprofen / Piroxicam (กลุ่ม NSAIDs)">Ibuprofen / Piroxicam (กลุ่ม NSAIDs)</option>
+            <option value="Dapsone (แดปโซน — ยาต้านแบคทีเรีย)">Dapsone (กลุ่มยาต้านแบคทีเรีย)</option>
+          </select>
+        </div>
+
+        <div class="field" style="margin-bottom:12px;">
+          <label>2. หรือพิมพ์ชื่อยาที่เฝ้าระวังเพิ่มเติมเอง (ถ้าต้องการระบุชื่อการค้า/ความแรง):</label>
+          <input type="text" id="acScarCustomDrug" placeholder="เช่น Allopurinol 100 mg (Zyloric®) — เว้นว่างได้ถ้าเลือกจากด้านบน" oninput="renderScarCard()">
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+          <button class="btn btn-pdf" onclick="openPdfModal('mod2', 'm2-scar')">📄 ส่งออก บัตรเฝ้าระวัง SCAR.PDF (Print ให้ผู้ป่วย)</button>
+          <button class="btn btn-outline" onclick="openPdfModal('mod2', 'm2-scar-blank')">📄 ออกบัตรเปล่า (เขียนมือ)</button>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3>พรีวิว บัตรเฝ้าระวังผื่นแพ้ยาที่รุนแรง (HPVC อย. × รพ.แม่ทา)</h3>
+        <div id="scarPreviewArea" class="ac-sheet-wrap"></div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- ==================== MODULE 03: PEDIATRIC DOSE CALCULATOR ==================== -->
@@ -1869,7 +1892,7 @@
 <footer class="app-footer">
   <div class="footer-inner">
     <span>🛡️ <strong>ความปลอดภัยข้อมูลตาม PDPA 100%:</strong> ทุกเครื่องมือประมวลผลบนเบราว์เซอร์ของผู้ใช้งานเท่านั้น ไม่จัดเก็บและไม่ส่งข้อมูลผู้ป่วยขึ้นเซิร์ฟเวอร์</span>
-    <span>กลุ่มงานเภสัชกรรม โรงพยาบาลแม่ทา จังหวัดลำพูน • Maetha MedSafe RxCDS v1.2 (PDF Export + บัตรแพ้ยา/SCAR + A/A+ Refs)</span>
+    <span>กลุ่มงานเภสัชกรรม โรงพยาบาลแม่ทา จังหวัดลำพูน • Maetha MedSafe RxCDS v1.3 (PDF Export + บัตรแพ้ยา/SCAR + A/A+ Refs)</span>
   </div>
 </footer>
 
@@ -2770,15 +2793,13 @@ function buildModulePdfContent(modKey, subId) {
         <table><tr><th>คำถามประเมิน (Naranjo 1981)</th><th>คำตอบ</th></tr>${rows}</table>
       `;
     } else if (active === 'm2-card' || active === 'm2-card-blank') {
-      const modeVal = document.getElementById('acMode').value;
-      const isBlank = (active === 'm2-card-blank');
-      subtitle = modeVal === 'scar'
-        ? "บัตรเฝ้าระวังผื่นแพ้ยาที่รุนแรง (SCAR Alert Card — HPVC อย. × โรงพยาบาลแม่ทา)"
-        : (modeVal === 'both'
-            ? "บัตรแพ้ยา/เตือนเรื่องยา & บัตรเฝ้าระวังผื่นแพ้ยาที่รุนแรง (SCAR) — โรงพยาบาลแม่ทา"
-            : "บัตรแพ้ยา/เตือนเรื่องยา (Drug Allergy Card) — โรงพยาบาลแม่ทา");
-      slug = modeVal === 'scar' ? "Mod02_SCAR_AlertCard" : (modeVal === 'both' ? "Mod02_Allergy_and_SCAR_Cards" : "Mod02_DrugAllergyCard");
-      bodyHtml = buildAllergyCardMarkup(isBlank);
+      subtitle = "บัตรแพ้ยา/เตือนเรื่องยา (Drug Allergy Card) — โรงพยาบาลแม่ทา";
+      slug = "Mod02_DrugAllergyCard";
+      bodyHtml = buildDrugAllergyCardMarkup(active === 'm2-card-blank');
+    } else if (active === 'm2-scar' || active === 'm2-scar-blank') {
+      subtitle = "บัตรเฝ้าระวังผื่นแพ้ยาที่รุนแรง (SCAR Alert Card — HPVC อย. × โรงพยาบาลแม่ทา)";
+      slug = "Mod02_SCAR_AlertCard";
+      bodyHtml = buildScarCardMarkup(active === 'm2-scar-blank');
     } else {
       subtitle = "แบบประเมินความสามารถในการป้องกัน ADR (Schumock & Thornton 7 ข้อ — V6 ข้อ 9)";
       slug = "Mod02_Schumock_Preventability";
@@ -2915,7 +2936,7 @@ function openPdfModal(modKey, explicitSubId) {
   const refInfo = MODULE_REFS[modKey];
   const includeRefCb = document.getElementById('pdfIncludeRefs');
   const purposeSel = document.getElementById('pdfPurpose');
-  const isCardSub = (subId === 'm2-card' || subId === 'm2-card-blank');
+  const isCardSub = ['m2-card', 'm2-card-blank', 'm2-scar', 'm2-scar-blank'].includes(subId);
   if (refInfo.mode === 'patient' || isCardSub) {
     includeRefCb.checked = false; // Clean cut-and-fold card / patient default (user can tick to add A/A+ Refs!)
     purposeSel.value = 'ส่งมอบ/สื่อสารข้อมูลแก่ผู้ป่วยและญาติ';
@@ -2952,7 +2973,7 @@ function rebuildPdfPreview() {
   const includeRefs = document.getElementById('pdfIncludeRefs').checked;
   const ts = formatThaiTimestamp();
 
-  const isPatientSheet = (refInfo.mode === 'patient' || subId === 'm2-card' || subId === 'm2-card-blank');
+  const isPatientSheet = (refInfo.mode === 'patient' || ['m2-card', 'm2-card-blank', 'm2-scar', 'm2-scar-blank'].includes(subId));
 
   let refBlockHtml = '';
   if (includeRefs) {
@@ -2979,7 +3000,7 @@ function rebuildPdfPreview() {
       ${built.bodyHtml}
       ${refBlockHtml}
       <div class="pdf-disclaimer">
-        <span>สร้างเอกสารจากระบบ Maetha MedSafe RxCDS v1.2 • วันที่ ${ts}</span>
+        <span>สร้างเอกสารจากระบบ Maetha MedSafe RxCDS v1.3 • วันที่ ${ts}</span>
         <span>โทร. รพ.แม่ทา 053-976000 | ฉุกเฉิน 1669</span>
       </div>
     `;
@@ -3132,8 +3153,7 @@ function clearAllergyItems() {
   showToast('ล้างรายการแล้ว — พร้อมออกบัตรแพ้ยาเปล่า');
 }
 
-function buildAllergyCardMarkup(forceBlank) {
-  const mode = document.getElementById('acMode') ? document.getElementById('acMode').value : 'allergy';
+function buildDrugAllergyCardMarkup(forceBlank) {
   const items = forceBlank ? [] : allergyCardItems;
   const minRows = Math.max(4, items.length + 1);
   let tableRows = '';
@@ -3145,35 +3165,34 @@ function buildAllergyCardMarkup(forceBlank) {
           <td><strong>${it.drug}</strong></td>
           <td>${it.adr}</td>
           <td style="text-align:center;font-weight:800;font-size:13px;color:#b91c1c;">${it.grade}</td>
-          <td style="font-size:10.5px;line-height:1.45;">
-            <strong>กลุ่มงานเภสัชกรรม รพ.แม่ทา</strong><br>
-            ผู้รายงาน: ..................................<br>
-            วดป.: ........../........../..........
+          <td style="font-size:10.3px;line-height:1.45;">
+            <strong>กลุ่มงานเภสัชกรรม รพ.แม่ทา</strong>
+            <div class="ac-line" style="margin:2px 0;font-size:10px;"><span>ผู้รายงาน:</span><span class="ac-dots"></span></div>
+            <div class="ac-line" style="margin:0;font-size:10px;"><span>วดป.:</span><span class="ac-dots"></span></div>
           </td>
         </tr>`;
     } else {
       tableRows += `
         <tr>
-          <td style="height:40px;">&nbsp;</td>
+          <td style="height:44px;">&nbsp;</td>
           <td>&nbsp;</td>
           <td>&nbsp;</td>
           <td style="font-size:10.2px;color:#475569;line-height:1.45;">
-            <strong>กลุ่มงานเภสัชกรรม รพ.แม่ทา</strong><br>
-            ผู้รายงาน: ..................................<br>
-            วดป.: ........../........../..........
+            <strong>กลุ่มงานเภสัชกรรม รพ.แม่ทา</strong>
+            <div class="ac-line" style="margin:2px 0;font-size:10px;"><span>ผู้รายงาน:</span><span class="ac-dots"></span></div>
+            <div class="ac-line" style="margin:0;font-size:10px;"><span>วดป.:</span><span class="ac-dots"></span></div>
           </td>
         </tr>`;
     }
   }
 
-  const drugAllergyCardHtml = `
+  return `
     <div class="ac-card-box">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-        <span style="font-size:11px;font-weight:800;color:#0e7490;">✂️ ตัดตามเส้นประและพับครึ่ง • บัตรประจำตัวผู้แพ้ยา (โรงพยาบาลแม่ทา จ.ลำพูน)</span>
-        <span style="font-size:10.5px;font-weight:700;color:#1e3a8a;">ด้านนอก (ปกหน้า + ข้อควรปฏิบัติ)</span>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:6px;flex-wrap:wrap;">
+        <span style="font-size:11px;font-weight:800;color:#0e7490;">✂️ ตัดตามเส้นประและพับครึ่ง • บัตรแพ้ยา/เตือนเรื่องยา (โรงพยาบาลแม่ทา)</span>
+        <span style="font-size:10.5px;font-weight:700;color:#1e3a8a;">ด้านนอก (ข้อควรปฏิบัติ + ปกหน้า)</span>
       </div>
       <div class="ac-fold-grid">
-        <!-- Left Half: Back Cover (6 Rules) -->
         <div class="ac-half left">
           <div class="ac-title" style="font-size:14.5px;margin-bottom:5px;">ข้อควรปฏิบัติ</div>
           <ol style="padding-left:16px;font-size:10.8px;line-height:1.42;color:#1e3a8a;">
@@ -3186,29 +3205,26 @@ function buildAllergyCardMarkup(forceBlank) {
           </ol>
         </div>
 
-        <!-- Right Half: Front Cover (Fixed Hospital, Blank Patient Name/ID/Address) -->
         <div class="ac-half">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-            <img src="${MOPH_LOGO_URI}" style="height:30px;width:auto;" alt="สธ.">
-            <div class="ac-title" style="margin:0;">บัตรแพ้ยา/เตือนเรื่องยา</div>
-            <img src="${MAETHA_LOGO_URI}" style="height:28px;width:auto;" alt="รพ.แม่ทา">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;gap:4px;">
+            <img src="${MOPH_LOGO_URI}" style="height:28px;width:auto;" alt="สธ.">
+            <div class="ac-title" style="margin:0;font-size:15px;">บัตรแพ้ยา/เตือนเรื่องยา</div>
+            <img src="${MAETHA_LOGO_URI}" style="height:26px;width:auto;" alt="รพ.แม่ทา">
           </div>
-          <div style="font-size:10.4px;text-align:center;color:#1e3a8a;margin-bottom:7px;line-height:1.32;">
+          <div style="font-size:10.2px;text-align:center;color:#1e3a8a;margin-bottom:7px;line-height:1.32;">
             โปรดแสดงบัตรนี้ทุกครั้งเมื่อรับการตรวจรักษาหรือรับยา<br>เพื่อตรวจสอบว่าท่านได้รับยาที่อาจเกิดอาการแพ้ตามที่ระบุไว้หรือไม่
           </div>
-          <div style="font-size:11.2px;line-height:1.75;color:#0f172a;">
-            <div><strong>ชื่อ-สกุล</strong> ...........................................................</div>
-            <div><strong>ID No. / HN</strong> ....................................................</div>
-            <div><strong>ที่อยู่</strong> ...................................................................</div>
-            <div><strong>โรงพยาบาล/สถานพยาบาล:</strong> <span class="ac-fixed-hosp">โรงพยาบาลแม่ทา จ.ลำพูน (โทร. 053-976000)</span></div>
-          </div>
-          <div style="margin-top:6px;background:#fef2f2;border:1px solid #fca5a5;border-radius:5px;padding:4px 7px;font-size:10.3px;color:#b91c1c;font-weight:700;text-align:center;line-height:1.35;">
+          <div class="ac-line"><strong>ชื่อ-สกุล</strong><span class="ac-dots"></span></div>
+          <div class="ac-line"><strong>ID No. / HN</strong><span class="ac-dots"></span></div>
+          <div class="ac-line"><strong>ที่อยู่</strong><span class="ac-dots"></span></div>
+          <div style="font-size:11px;margin-top:4px;"><strong>โรงพยาบาล/สถานพยาบาล:</strong><br><span class="ac-fixed-hosp">โรงพยาบาลแม่ทา จ.ลำพูน (โทร. 053-976000)</span></div>
+          <div style="margin-top:7px;background:#fef2f2;border:1px solid #fca5a5;border-radius:5px;padding:4px 7px;font-size:10.2px;color:#b91c1c;font-weight:700;text-align:center;line-height:1.35;">
             ⚠️ แพ้ยาอาจถึงตาย หากมีอาการผิดปกติหรือสงสัยว่าแพ้ยาตัวใด ให้หยุดยานั้นทันที และนำตัวอย่างยาดังกล่าวพร้อมซองยา (ถ้ามี) ไปปรึกษาแพทย์หรือเภสัชกร
           </div>
         </div>
       </div>
 
-      <div style="display:flex;justify-content:space-between;align-items:center;margin:9px 0 4px 0;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin:10px 0 4px 0;gap:6px;flex-wrap:wrap;">
         <span style="font-size:11px;font-weight:800;color:#0e7490;">ด้านในบัตร (ตารางบันทึกยาที่สงสัยแพ้และผลการประเมิน)</span>
         <span style="font-size:10.2px;color:#334155;">หน่วยงาน Fixed: กลุ่มงานเภสัชกรรม รพ.แม่ทา • ลงชื่อผู้รายงาน/วดป. ภายหลัง</span>
       </div>
@@ -3226,15 +3242,21 @@ function buildAllergyCardMarkup(forceBlank) {
       <div class="ac-legend">หมายเหตุ * &nbsp; 1 = ใช่แน่นอน &nbsp;&nbsp; 2 = น่าจะใช่ &nbsp;&nbsp; 3 = อาจจะใช่ &nbsp;&nbsp; H = ประวัติการแพ้ยา</div>
     </div>
   `;
+}
 
-  const scarDrug = (document.getElementById('acScarDrug') && !forceBlank)
-    ? document.getElementById('acScarDrug').value
-    : '...........................................';
+function buildScarCardMarkup(forceBlank) {
+  const selVal = document.getElementById('acScarDrug') ? document.getElementById('acScarDrug').value : '';
+  const cusVal = document.getElementById('acScarCustomDrug') ? document.getElementById('acScarCustomDrug').value.trim() : '';
+  const chosenDrug = forceBlank ? '' : (cusVal || selVal);
+  const drugFieldHtml = chosenDrug
+    ? `<div class="ac-line"><strong>ชื่อยาที่เฝ้าระวัง:</strong><span style="color:#b91c1c;font-weight:800;">${chosenDrug}</span></div>`
+    : `<div class="ac-line"><strong>ชื่อยาที่เฝ้าระวัง</strong><span class="ac-dots"></span></div>`;
 
-  const scarCardHtml = `
+  return `
     <div class="scar-card-box">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-        <span style="font-size:11px;font-weight:800;color:#15803d;">✂️ บัตรเฝ้าระวังผื่นแพ้ยาที่รุนแรง (SCAR Alert Card • อ้างอิงศูนย์ HPVC อย. × โรงพยาบาลแม่ทา)</span>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:6px;flex-wrap:wrap;">
+        <span style="font-size:11px;font-weight:800;color:#15803d;">✂️ ตัดตามเส้นประและพับครึ่ง • บัตรเฝ้าระวังผื่นแพ้ยาที่รุนแรง (HPVC อย. × โรงพยาบาลแม่ทา)</span>
+        <span style="font-size:10.5px;font-weight:700;color:#15803d;">ด้านหน้า + ด้านใน</span>
       </div>
       <div class="scar-top-grid">
         <div class="scar-left">
@@ -3242,36 +3264,38 @@ function buildAllergyCardMarkup(forceBlank) {
           <table class="scar-tbl">
             <thead><tr><th style="width:34%;">กลุ่มยา</th><th>ชื่อยา</th></tr></thead>
             <tbody>
-              <tr><td><strong>รักษาเก๊าท์</strong></td><td>Allopurinol</td></tr>
-              <tr><td><strong>ยากันชัก</strong></td><td>Carbamazepine / Phenytoin / Phenobarbital / Lamotrigine</td></tr>
+              <tr><td><strong>กลุ่มยารักษาเก๊าท์</strong></td><td>Allopurinol</td></tr>
+              <tr><td><strong>กลุ่มยากันชัก</strong></td><td>Carbamazepine / Phenytoin / Phenobarbital / Lamotrigine</td></tr>
               <tr><td><strong>กลุ่มซัลฟา</strong></td><td>Sulfamethoxazole + Trimethoprim</td></tr>
-              <tr><td><strong>ยาต้านไวรัส</strong></td><td>Nevirapine / Abacavir</td></tr>
-              <tr><td><strong>ยาต้านวัณโรค</strong></td><td>Rifampicin / Isoniazid / Ethambutol / Pyrazinamide</td></tr>
+              <tr><td><strong>กลุ่มยาต้านไวรัส</strong></td><td>Nevirapine / Abacavir</td></tr>
+              <tr><td><strong>กลุ่มยาต้านวัณโรค</strong></td><td>Rifampicin / Isoniazid / Ethambutol / Pyrazinamide</td></tr>
               <tr><td><strong>กลุ่ม NSAIDs</strong></td><td>Ibuprofen / Piroxicam</td></tr>
-              <tr><td><strong>ต้านแบคทีเรีย</strong></td><td>Dapsone</td></tr>
+              <tr><td><strong>กลุ่มยาต้านแบคทีเรีย</strong></td><td>Dapsone</td></tr>
             </tbody>
           </table>
-          <div style="font-size:9.3px;color:#475569;margin-top:4px;">อ้างอิง: ศูนย์เฝ้าระวังความปลอดภัยด้านผลิตภัณฑ์สุขภาพ (HPVC) สำนักงานคณะกรรมการอาหารและยา</div>
+          <div style="font-size:9.3px;color:#475569;margin-top:5px;">จัดทำตามรูปแบบ: ศูนย์เฝ้าระวังความปลอดภัยด้านผลิตภัณฑ์สุขภาพ (HPVC) กองยุทธศาสตร์และแผนงาน สำนักงานคณะกรรมการอาหารและยา</div>
         </div>
 
         <div class="scar-right">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
             <div>
-              <div style="font-size:15px;font-weight:800;color:#b91c1c;line-height:1.15;">บัตรเฝ้าระวัง</div>
-              <div style="font-size:16px;font-weight:800;color:#14532d;line-height:1.15;">ผื่นแพ้ยาที่รุนแรง</div>
+              <div style="font-size:15.5px;font-weight:800;color:#b91c1c;line-height:1.15;">บัตรเฝ้าระวัง</div>
+              <div style="font-size:16.5px;font-weight:800;color:#14532d;line-height:1.15;">ผื่นแพ้ยาที่รุนแรง</div>
             </div>
             <div style="display:flex;gap:5px;align-items:center;">
               <img src="${MOPH_LOGO_URI}" style="height:28px;width:auto;" alt="สธ.">
               <img src="${MAETHA_LOGO_URI}" style="height:26px;width:auto;" alt="รพ.แม่ทา">
             </div>
           </div>
-          <div style="background:#ffffff;border:1px solid #86efac;border-radius:7px;padding:7px 9px;font-size:11.2px;line-height:1.72;">
-            <div><strong>ชื่อ-นามสกุล</strong> .....................................................</div>
-            <div><strong>HN / ID</strong> .............................................................</div>
-            <div><strong>ชื่อยาที่เฝ้าระวัง:</strong> <strong style="color:#b91c1c;">${scarDrug}</strong></div>
-            <div><strong>วันที่เริ่มใช้ยา</strong> ........../........../..........</div>
-            <div><strong>โรงพยาบาล/สถานพยาบาล:</strong> <strong style="color:#0b243b;">โรงพยาบาลแม่ทา จ.ลำพูน</strong></div>
-            <div><strong>หมายเลขโทรศัพท์:</strong> <strong style="color:#15803d;">053-976000 (ต่อ งานเภสัชกรรม)</strong></div>
+          <div style="background:#ffffff;border:1px solid #86efac;border-radius:7px;padding:8px 10px;">
+            <div class="ac-line"><strong>ชื่อ-นามสกุล</strong><span class="ac-dots"></span></div>
+            <div class="ac-line"><strong>HN / ID</strong><span class="ac-dots"></span></div>
+            ${drugFieldHtml}
+            <div class="ac-line"><strong>วันที่เริ่มใช้ยา</strong><span class="ac-dots"></span></div>
+            <div style="font-size:11px;margin-top:4px;line-height:1.5;">
+              <div><strong>โรงพยาบาล/สถานพยาบาล:</strong> <strong style="color:#0b243b;">โรงพยาบาลแม่ทา จ.ลำพูน</strong></div>
+              <div><strong>หมายเลขโทรศัพท์:</strong> <strong style="color:#15803d;">053-976000 (ต่อ งานเภสัชกรรม)</strong></div>
+            </div>
           </div>
         </div>
       </div>
@@ -3279,38 +3303,33 @@ function buildAllergyCardMarkup(forceBlank) {
       <div class="scar-bot-grid">
         <div class="scar-bot-l">
           <div style="font-size:14px;font-weight:800;color:#b91c1c;">การแพ้ยา <span style="color:#0f172a;font-size:12px;">เป็นสิ่งที่ไม่สามารถคาดเดาได้ แต่สามารถ <span style="background:#dc2626;color:#fff;padding:0 5px;border-radius:4px;">ลด</span> ความรุนแรงได้</span></div>
-          <p style="margin-top:4px;font-size:10.8px;line-height:1.42;color:#334155;">
-            ยาที่ผู้ป่วยได้รับนี้มีความจำเป็นอย่างยิ่งต่อการรักษาและมีความปลอดภัย แต่ในผู้ป่วยบางราย (น้อยกว่า 1%) อาจเกิดอาการผื่นแพ้ยาที่รุนแรงได้ ดังนั้นเพื่อความปลอดภัย ผู้ป่วยควรสังเกตอาการผิดปกติต่างๆ ที่อาจเกิดขึ้นระหว่างการใช้ยา
+          <p style="margin-top:4px;font-size:10.8px;line-height:1.45;color:#334155;">
+            ยาที่ผู้ป่วยได้รับนี้มีความจำเป็นอย่างยิ่งต่อการรักษาและมีความปลอดภัย แต่ในผู้ป่วยบางราย (น้อยกว่า 1%) อาจเกิดอาการผื่นแพ้ยาที่รุนแรงได้ ดังนั้นเพื่อความปลอดภัยจากการใช้ยาอย่างแท้จริง ผู้ป่วยควรสังเกตอาการผิดปกติต่างๆ ที่อาจเกิดขึ้นระหว่างการใช้ยา
           </p>
-          <div style="margin-top:5px;background:#dc2626;color:#ffffff;font-weight:800;font-size:10.8px;padding:3px 8px;border-radius:999px;text-align:center;">
+          <div style="margin-top:6px;background:#dc2626;color:#ffffff;font-weight:800;font-size:10.8px;padding:4px 8px;border-radius:999px;text-align:center;">
             ⚠️ โดยเฉพาะอย่างยิ่งในช่วง 3 เดือนแรกของการรักษา
           </div>
         </div>
         <div class="scar-bot-r">
           <div style="font-size:13.5px;font-weight:800;color:#b91c1c;">อาการบ่งบอกว่าท่านอาจแพ้ยารุนแรง (SCAR)</div>
           <div style="font-size:10.8px;font-weight:700;color:#0f172a;margin:3px 0;">มีไข้สูง ปวดเมื่อย เจ็บคอ หรือมีอาการคล้ายหวัดที่ไม่ใช่อาการที่มีอยู่เดิม ร่วมกับอาการต่อไปนี้:</div>
-          <ul style="padding-left:16px;font-size:10.8px;line-height:1.42;color:#991b1b;font-weight:700;">
-            <li>มีผื่น ตุ่มหนอง จุดแดง ผิวหนังหลุดลอกบริเวณผิวหนัง</li>
+          <ul style="padding-left:16px;font-size:10.8px;line-height:1.45;color:#991b1b;font-weight:700;">
+            <li>มีผื่น ตุ่มหนอง จุดแดงบริเวณผิวหนัง</li>
             <li>มีตุ่มน้ำ หรือแผลที่ปาก / อวัยวะเพศ / ก้น</li>
             <li>เจ็บตา ตาแดง เยื่อบุตาอักเสบ</li>
           </ul>
-          <div style="margin-top:4px;font-size:10.2px;color:#1e293b;background:#fef08a;padding:3px 7px;border-radius:5px;">
-            <strong>หากพบอาการดังกล่าว:</strong> หยุดยาและรีบมาพบแพทย์/เภสัชกร รพ.แม่ทา ทันที พร้อมนำบัตรนี้และซองยามาด้วย (โทร 053-976000 / 1669)
+          <div style="margin-top:5px;font-size:10.2px;color:#1e293b;background:#fef08a;padding:4px 7px;border-radius:5px;">
+            <strong>หากพบอาการดังกล่าวหรือไม่แน่ใจ:</strong> โทรสอบถามเภสัชกร รพ.แม่ทา (053-976000) หรือมาพบแพทย์/เภสัชกรทันที พร้อมทั้งนำบัตรเฝ้าระวังผื่นแพ้ยาที่รุนแรงมาด้วย
           </div>
         </div>
       </div>
     </div>
   `;
-
-  if (mode === 'allergy') return drugAllergyCardHtml;
-  if (mode === 'scar') return scarCardHtml;
-  return drugAllergyCardHtml + scarCardHtml;
 }
 
 function renderAllergyCard() {
   const prev = document.getElementById('acPreviewArea');
-  if (!prev) return;
-  prev.innerHTML = buildAllergyCardMarkup(false);
+  if (prev) prev.innerHTML = buildDrugAllergyCardMarkup(false);
 
   const ctl = document.getElementById('acItemsControlList');
   if (ctl) {
@@ -3325,6 +3344,11 @@ function renderAllergyCard() {
       ).join('');
     }
   }
+}
+
+function renderScarCard() {
+  const prev = document.getElementById('scarPreviewArea');
+  if (prev) prev.innerHTML = buildScarCardMarkup(false);
 }
 
 // Mount collapsible A/A+ reference drawers & Allergy Card on startup
