@@ -7,6 +7,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="MedSafe RxCDS">
 <meta name="theme-color" content="#0b243b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
 <title>Maetha MedSafe RxCDS — ศูนย์รวมเครื่องมือเภสัชกรรมคลินิก โรงพยาบาลแม่ทา</title>
 <style>
   :root {
@@ -611,6 +615,269 @@
     .app-footer { padding: 12px 14px calc(14px + env(safe-area-inset-bottom)); font-size: 11.5px; }
   }
 
+
+  /* ===== PDF EXPORT MODAL & A/A+ REFERENCE DRAWER (v1.1) ===== */
+  .btn-pdf {
+    background: linear-gradient(135deg, #0d4a44 0%, #059669 100%);
+    color: #ffffff;
+    border: none;
+    box-shadow: 0 3px 10px rgba(5, 150, 105, 0.25);
+  }
+  .btn-pdf:hover { filter: brightness(1.07); transform: translateY(-1px); }
+
+  .ref-drawer {
+    margin-top: 16px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid #0d4a44;
+    border-radius: 12px;
+    padding: 10px 16px;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+  }
+  .ref-drawer summary {
+    cursor: pointer;
+    font-weight: 800;
+    font-size: 14px;
+    color: #0b243b;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    list-style: none;
+    user-select: none;
+  }
+  .ref-drawer summary::-webkit-details-marker { display: none; }
+  .ref-drawer summary::after {
+    content: "▾ ดูรายการอ้างอิง";
+    font-size: 12px;
+    font-weight: 700;
+    color: #059669;
+    background: #ecfdf5;
+    padding: 2px 10px;
+    border-radius: 999px;
+    border: 1px solid #a7f3d0;
+  }
+  .ref-drawer[open] summary::after { content: "▴ ซ่อนรายการอ้างอิง"; }
+  .ref-drawer-body {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed #cbd5e1;
+    font-size: 12.8px;
+    color: #334155;
+    line-height: 1.55;
+  }
+  .ref-group-lbl {
+    font-weight: 800;
+    color: #0d4a44;
+    font-size: 12.5px;
+    margin: 6px 0 3px 0;
+  }
+  .ref-drawer-body ol { padding-left: 20px; }
+  .ref-drawer-body li { margin-bottom: 4px; }
+
+  /* PDF Preview Modal */
+  .pdf-modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(11, 36, 59, 0.72);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+  }
+  .pdf-modal-backdrop.open { display: flex; }
+  .pdf-modal-shell {
+    background: #f1f5f9;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 900px;
+    max-height: 94vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+  }
+  .pdf-modal-bar {
+    background: #0b243b;
+    color: #ffffff;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .pdf-modal-bar h3 { font-size: 15.5px; font-weight: 800; margin: 0; }
+  .pdf-modal-controls {
+    background: #ffffff;
+    border-bottom: 1px solid #cbd5e1;
+    padding: 10px 16px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr auto;
+    gap: 8px;
+    align-items: end;
+  }
+  .pdf-modal-controls label { font-size: 11.5px; font-weight: 700; color: #475569; display: block; margin-bottom: 2px; }
+  .pdf-modal-controls input, .pdf-modal-controls select {
+    width: 100%; padding: 6px 9px; border: 1.5px solid #cbd5e1; border-radius: 8px;
+    font-family: inherit; font-size: 13px; background: #f8fafc;
+  }
+  .pdf-modal-actions {
+    background: #ffffff;
+    border-top: 1px solid #cbd5e1;
+    padding: 10px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .pdf-preview-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    justify-content: center;
+  }
+  /* Crisp A4 Sheet Canvas (794px wide ~ 210mm @ 96dpi) */
+  #pdfA4Canvas {
+    width: 760px;
+    max-width: 100%;
+    background: #ffffff;
+    color: #0f172a;
+    padding: 22px 26px 18px 26px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.10);
+    font-family: "Sarabun", sans-serif;
+    line-height: 1.45;
+  }
+  .pdf-hdr {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2.5px solid #0b243b;
+    padding-bottom: 9px;
+    margin-bottom: 11px;
+    gap: 12px;
+  }
+  .pdf-hdr-logos { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .pdf-hdr-logos img.pl1 { height: 46px; width: auto; }
+  .pdf-hdr-logos img.pl2 { height: 42px; width: auto; }
+  .pdf-kicker { font-size: 10.5px; font-weight: 800; color: #059669; letter-spacing: 0.04em; text-transform: uppercase; }
+  .pdf-title { font-size: 17px; font-weight: 800; color: #0b243b; line-height: 1.2; }
+  .pdf-sub { font-size: 11.5px; color: #475569; font-weight: 600; margin-top: 2px; }
+  .pdf-meta-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 7px 11px;
+    font-size: 11.8px;
+    margin-bottom: 11px;
+  }
+  .pdf-section-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: #0b243b;
+    background: #e2e8f0;
+    padding: 4px 10px;
+    border-left: 4px solid #0d4a44;
+    border-radius: 4px;
+    margin: 10px 0 7px 0;
+  }
+  .pdf-body-content { font-size: 12.5px; color: #1e293b; }
+  .pdf-body-content .alert { padding: 8px 11px; font-size: 12px; margin-bottom: 7px; border-radius: 7px; }
+  .pdf-body-content table { width: 100%; border-collapse: collapse; font-size: 11.5px; margin: 6px 0; }
+  .pdf-body-content th, .pdf-body-content td { border: 1px solid #cbd5e1; padding: 4.5px 6px; text-align: left; }
+  .pdf-body-content th { background: #f1f5f9; font-weight: 800; }
+  .pdf-note-pre {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 7px 10px;
+    font-family: "Sarabun", monospace;
+    font-size: 11.5px;
+    white-space: pre-wrap;
+    color: #0f172a;
+    margin-top: 6px;
+  }
+  .pdf-ref-box {
+    margin-top: 12px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-left: 3.5px solid #0d4a44;
+    border-radius: 6px;
+    padding: 7px 11px;
+    font-size: 9.8px;
+    line-height: 1.42;
+    color: #334155;
+  }
+  .pdf-ref-box .pr-head { font-size: 10.5px; font-weight: 800; color: #0b243b; margin-bottom: 3px; }
+  .pdf-ref-box ol { padding-left: 16px; margin: 2px 0; }
+  .pdf-ref-box li { margin-bottom: 2px; }
+  .pdf-sign-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 11px;
+    padding-top: 9px;
+    border-top: 1px dashed #94a3b8;
+    font-size: 11px;
+    color: #334155;
+  }
+  .pdf-sign-card {
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    padding: 7px 10px;
+    background: #ffffff;
+  }
+  .pdf-disclaimer {
+    margin-top: 8px;
+    font-size: 9.5px;
+    color: #64748b;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 5px;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  @media (max-width: 760px) {
+    .pdf-modal-controls { grid-template-columns: 1fr; }
+    #pdfA4Canvas { padding: 14px; }
+    .pdf-meta-strip { grid-template-columns: 1fr; }
+    .pdf-sign-grid { grid-template-columns: 1fr; }
+  }
+
+  body.printing-pdf-modal > *:not(#pdfExportModal) { display: none !important; }
+  body.printing-pdf-modal #pdfExportModal {
+    position: static !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    display: block !important;
+  }
+  body.printing-pdf-modal .pdf-modal-shell {
+    max-width: 100% !important;
+    max-height: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+  }
+  body.printing-pdf-modal .pdf-modal-bar,
+  body.printing-pdf-modal .pdf-modal-controls,
+  body.printing-pdf-modal .pdf-modal-actions { display: none !important; }
+  body.printing-pdf-modal .pdf-preview-scroll { padding: 0 !important; overflow: visible !important; }
+  body.printing-pdf-modal #pdfA4Canvas {
+    width: 100% !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 8mm 10mm !important;
+  }
+
   /* Print Rules — Print ONLY the active printable area cleanly */
   @media print {
     body { background: #ffffff; }
@@ -794,7 +1061,8 @@
       <p>เครื่องมือปรับขนาดยาเร็วตาม INR &amp; HAS-BLED พร้อมปุ่มเปิดเว็บแอป Warfarin OPD ฉบับเต็ม 4 แท็บ</p>
     </div>
     <div style="display:flex; gap:8px; flex-wrap:wrap;">
-      <a href="https://sirunnk-ops.github.io/warfarin-opd-maetha/" target="_blank" rel="noopener" class="btn btn-red">🩸 เปิดแอป Warfarin OPD ฉบับเต็ม 4 แท็บ (ออนไลน์) ↗</a>
+      <button class="btn btn-pdf" onclick="openPdfModal('mod1')">📄 ส่งออก PDF แนบ Chart / Discuss แพทย์</button>
+      <a href="https://sirunnk-ops.github.io/warfarin-opd-maetha/" target="_blank" rel="noopener" class="btn btn-red">🩸 เปิดแอป Warfarin OPD ฉบับเต็ม ↗</a>
     </div>
   </div>
 
@@ -845,6 +1113,7 @@
       <h2>MODULE 02: ประเมินแพ้ยา &amp; ADR (PEN-FAST • R1 Side Chain • Naranjo • Schumock)</h2>
       <p>เครื่องมือเปล่า 0 ข้อมูลผู้ป่วย (PDPA Safe) รองรับ HA ข้อ 54–55 และมาตรฐานความปลอดภัยด้านยา V6 ข้อ 9</p>
     </div>
+    <button class="btn btn-pdf" onclick="openPdfModal('mod2')">📄 ส่งออก PDF แนบ Chart / Discuss แพทย์</button>
   </div>
 
   <div class="sub-tabs">
@@ -954,6 +1223,7 @@
       <h2>MODULE 03: คำนวณขนาดยาเด็ก (Pediatric Dose Calculator — OPD/ER)</h2>
       <p>กรอกน้ำหนักตัว (kg) คำนวณขนาดยาน้ำ mL/ครั้ง พร้อมล็อกเพดานขนาดยาสูงสุด (Max Adult Dose Cap)</p>
     </div>
+    <button class="btn btn-pdf" onclick="openPdfModal('mod3')">📄 ส่งออก PDF ตารางขนาดยาเด็ก</button>
   </div>
 
   <div class="box">
@@ -997,6 +1267,7 @@
       <h2>MODULE 04: Insulin, HAD, LASA &amp; Major DDI Safety Lookup</h2>
       <p>ต่อยอดจากอุบัติการณ์จริง รพ.แม่ทา ปี 2568–2569 และกรณีศึกษา Double BZD / Fluoxetine CYP450 / Ofloxacin</p>
     </div>
+    <button class="btn btn-pdf" onclick="openPdfModal('mod4')">📄 ส่งออก PDF แนบ Chart / Discuss แพทย์</button>
   </div>
 
   <div class="sub-tabs">
@@ -1112,6 +1383,7 @@
       <h2>MODULE 05: การ์ดสีแดง MTX รายสัปดาห์ &amp; ใบสรุปยากลับบ้าน 3 สี (Traffic-Light D/C Card)</h2>
       <p>ปิดช่องโหว่การจำหน่ายวันหยุดราชการและยาเดิมเหลือที่บ้าน (Case 3/69 Enalapril, Case 4/69 MTX และเคส Pre-MALA)</p>
     </div>
+    <button class="btn btn-pdf" onclick="openPdfModal('mod5')">📄 ส่งออกไฟล์ PDF (ส่ง LINE / แนบ Chart)</button>
   </div>
 
   <div class="sub-tabs">
@@ -1150,7 +1422,7 @@
             </select>
           </div>
         </div>
-        <button class="btn btn-navy" style="margin-top:8px;" onclick="window.print()">🖨️ สั่งพิมพ์ใบสรุปยากลับบ้าน 3 สี (A5/A4)</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;"><button class="btn btn-pdf" onclick="openPdfModal('mod5', 'm5-dc')">📄 บันทึก/ส่งไฟล์ PDF ใบสรุป 3 สี</button><button class="btn btn-navy" onclick="window.print()">🖨️ สั่งพิมพ์กระดาษ</button></div>
       </div>
 
       <div id="dcPrintArea" class="print-sheet">
@@ -1213,7 +1485,7 @@
             <input type="text" id="mtxExtra" value="Folic acid 5 mg กินวันถัดไป (ห้ามกินวันเดียวกับ Methotrexate)" oninput="renderMtxCard()">
           </div>
         </div>
-        <button class="btn btn-red" onclick="window.print()">🖨️ สั่งพิมพ์การ์ดสีแดงแนบซองยา</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn btn-pdf" onclick="openPdfModal('mod5', 'm5-mtx')">📄 บันทึก/ส่งไฟล์ PDF การ์ดสีแดง MTX</button><button class="btn btn-red" onclick="window.print()">🖨️ สั่งพิมพ์กระดาษ</button></div>
       </div>
 
       <div class="mtx-card-preview">
@@ -1249,6 +1521,7 @@
       <h2>MODULE 06: RDU, Renal Dose, Pre-MALA / Anion Gap Screener &amp; SADMANS</h2>
       <p>สูตรคัดกรอง Pre-MALA ภายใน 30 นาทีสำหรับ รพช. F2 + CKD-EPI 2021 eGFR + KDIGO Renal Dose + IDSA 2019 UTI</p>
     </div>
+    <button class="btn btn-pdf" onclick="openPdfModal('mod6')">📄 ส่งออก PDF แนบ Chart / ส่งต่อ Refer</button>
   </div>
 
   <div class="sub-tabs">
@@ -1340,7 +1613,7 @@
       <h2>MODULE 07: คลังสื่อสอนผู้ป่วยพร้อมพิมพ์ (Printable A4 Patient Education Library)</h2>
       <p>เลือกชุดสื่อสอนผู้ป่วยฉบับโรงพยาบาลแม่ทา แล้วกดสั่งพิมพ์ A4 แจกผู้ป่วยและญาติได้ทันที</p>
     </div>
-    <button class="btn btn-primary" onclick="window.print()">🖨️ สั่งพิมพ์แผ่นพับที่เลือก (A4)</button>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn btn-pdf" onclick="openPdfModal('mod7')">📄 ส่งออกไฟล์ PDF แผ่นพับ (ส่ง LINE ผู้ป่วย)</button><button class="btn btn-primary" onclick="window.print()">🖨️ พิมพ์ A4</button></div>
   </div>
 
   <div class="sub-tabs">
@@ -1434,9 +1707,60 @@
 <footer class="app-footer">
   <div class="footer-inner">
     <span>🛡️ <strong>ความปลอดภัยข้อมูลตาม PDPA 100%:</strong> ทุกเครื่องมือประมวลผลบนเบราว์เซอร์ของผู้ใช้งานเท่านั้น ไม่จัดเก็บและไม่ส่งข้อมูลผู้ป่วยขึ้นเซิร์ฟเวอร์</span>
-    <span>กลุ่มงานเภสัชกรรม โรงพยาบาลแม่ทา จังหวัดลำพูน • Maetha MedSafe RxCDS v1.0</span>
+    <span>กลุ่มงานเภสัชกรรม โรงพยาบาลแม่ทา จังหวัดลำพูน • Maetha MedSafe RxCDS v1.1 (PDF Export + A/A+ Refs)</span>
   </div>
 </footer>
+
+
+<!-- ==================== UNIFIED PDF EXPORT & A/A+ REFERENCE MODAL (v1.1) ==================== -->
+<div id="pdfExportModal" class="pdf-modal-backdrop" role="dialog" aria-modal="true">
+  <div class="pdf-modal-shell">
+    <div class="pdf-modal-bar">
+      <div>
+        <h3 id="pdfModalTitle">📄 ส่งออกเอกสาร PDF — Maetha MedSafe RxCDS</h3>
+        <div style="font-size:11.5px;color:#cbd5e1;">สร้างไฟล์ .PDF บนเครื่องผู้ใช้ 100% (PDPA Safe • ไม่ส่งข้อมูลผู้ป่วยขึ้นเซิร์ฟเวอร์)</div>
+      </div>
+      <button class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.3);" onclick="closePdfModal()">✕ ปิด</button>
+    </div>
+
+    <div class="pdf-modal-controls">
+      <div>
+        <label>รหัสอ้างอิง / เตียง / OPD (ไม่ระบุชื่อจริงตาม PDPA)</label>
+        <input type="text" id="pdfCaseRef" placeholder="เช่น IPD เตียง 4 / OPD คลินิกเบาหวาน (เว้นว่างได้)" oninput="refreshPdfMeta()">
+      </div>
+      <div>
+        <label>ผู้ประเมิน (เภสัชกร / บุคลากร)</label>
+        <input type="text" id="pdfAuthor" placeholder="เช่น ภก./ภญ. กลุ่มงานเภสัชกรรม รพ.แม่ทา" oninput="refreshPdfMeta()">
+      </div>
+      <div>
+        <label>วัตถุประสงค์ของเอกสาร</label>
+        <select id="pdfPurpose" onchange="refreshPdfMeta()">
+          <option value="แนบเวชระเบียน (Chart) / Discuss แพทย์ผู้รักษา">แนบ Chart / Discuss แพทย์ผู้รักษา</option>
+          <option value="ส่งปรึกษาแพทย์ทางอิเล็กทรอนิกส์ (Tele-consult / LINE)">ส่งปรึกษาแพทย์ (ไฟล์ PDF)</option>
+          <option value="เอกสารแนบใบส่งต่อผู้ป่วย (Refer รพ.ลำพูน)">แนบใบส่งต่อผู้ป่วย (Refer)</option>
+          <option value="ส่งมอบ/สื่อสารข้อมูลแก่ผู้ป่วยและญาติ">เอกสารสำหรับผู้ป่วย/ญาติ</option>
+        </select>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;padding-bottom:6px;">
+        <input type="checkbox" id="pdfIncludeRefs" checked onchange="rebuildPdfPreview()" style="width:16px;height:16px;">
+        <label for="pdfIncludeRefs" style="margin:0;cursor:pointer;font-size:12px;color:#0b243b;">แนบ Ref. A/A+ (ไทย–สากล)</label>
+      </div>
+    </div>
+
+    <div class="pdf-preview-scroll">
+      <div id="pdfA4Canvas"></div>
+    </div>
+
+    <div class="pdf-modal-actions">
+      <div style="font-size:12px;color:#475569;" id="pdfStatusHint">พร้อมส่งออกไฟล์ PDF ความละเอียดสูง (A4)</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-pdf" id="btnDownloadPdf" onclick="downloadCurrentPdf(false)">⬇️ ดาวน์โหลดไฟล์ .PDF</button>
+        <button class="btn btn-primary" id="btnSharePdf" onclick="downloadCurrentPdf(true)">📤 แชร์ไฟล์ PDF (LINE / AirDrop)</button>
+        <button class="btn btn-outline" onclick="printModalFallback()">🖨️ พิมพ์ A4 (ออฟไลน์)</button>
+      </div>
+    </div>
+  </div>
+</div>
 
 <div class="toast" id="toast">คัดลอกข้อความเรียบร้อยแล้ว</div>
 
@@ -2071,6 +2395,526 @@ renderDcCard();
 renderMtxCard();
 calcRenalMala();
 checkUti();
+
+// ==================== TIER A/A+ REFERENCES (INTERNATIONAL + THAI, VANCOUVER STYLE) ====================
+const MODULE_REFS = {
+  mod1: {
+    title: "แบบประเมินปรับขนาดยา Warfarin และความเสี่ยงเลือดออก (HAS-BLED)",
+    mode: "clinical",
+    intl: [
+      "Holbrook A, Schulman S, Witt DM, et al. Evidence-based management of anticoagulant therapy: Antithrombotic Therapy and Prevention of Thrombosis, 9th ed: ACCP (CHEST) Evidence-Based Clinical Practice Guidelines. Chest. 2012;141(2 Suppl):e152S-e184S.",
+      "Joglar JA, Chung MK, Armbruster AL, et al. 2023 ACC/AHA/ACCP/HRS Guideline for the Diagnosis and Management of Atrial Fibrillation. Circulation. 2024;149(1):e1-e156.",
+      "Pisters R, Lane DA, Nieuwlaat R, et al. A novel user-friendly score (HAS-BLED) to assess 1-year risk of major bleeding in patients with atrial fibrillation: the Euro Heart Survey. Chest. 2010;138(5):1093-1100."
+    ],
+    thai: [
+      "สมาคมแพทย์โรคหัวใจแห่งประเทศไทย ในพระบรมราชูปถัมภ์. แนวทางการรักษาผู้ป่วยด้วยยาต้านการแข็งตัวของเลือดชนิดรับประทาน (Warfarin). กรุงเทพฯ: สมาคมแพทย์โรคหัวใจแห่งประเทศไทยฯ; 2563.",
+      "กลุ่มงานเภสัชกรรม โรงพยาบาลแม่ทา. แนวทางการบริบาลเภสัชกรรมคลินิกผู้ป่วยนอก Warfarin (Warfarin OPD CDS) ฉบับปรับปรุง 1 ตุลาคม 2569."
+    ]
+  },
+  mod2: {
+    title: "แบบประเมินการแพ้ยาและอาการไม่พึงประสงค์จากยา (Allergy & ADR Assessment)",
+    mode: "clinical",
+    intl: [
+      "Trubiano JA, Vogrin S, Chua KYL, et al. Development and validation of a penicillin allergy clinical decision rule (PEN-FAST). JAMA Intern Med. 2020;180(5):745-752.",
+      "Khan DA, Banerji A, Blumenthal KG, et al. Drug allergy: A 2022 practice parameter update (AAAAI/ACAAI Joint Task Force). J Allergy Clin Immunol. 2022;150(6):1333-1393.",
+      "Naranjo CA, Busto U, Sellers EM, et al. A method for estimating the probability of adverse drug reactions. Clin Pharmacol Ther. 1981;30(2):239-245.",
+      "Schumock GT, Thornton JP. Focusing on the preventability of adverse drug reactions. Hosp Pharm. 1992;27(6):538."
+    ],
+    thai: [
+      "ศูนย์เฝ้าระวังความปลอดภัยด้านผลิตภัณฑ์สุขภาพ (HPVC) สำนักงานคณะกรรมการอาหารและยา. คู่มือการเฝ้าระวังและประเมินอาการไม่พึงประสงค์จากการใช้ยา (Thai Vigibase). นนทบุรี: กระทรวงสาธารณสุข; 2565.",
+      "สมาคมโรคภูมิแพ้ โรคหืด และวิทยาภูมิคุ้มกันแห่งประเทศไทย. แนวทางเวชปฏิบัติการดูแลผู้ป่วยแพ้ยาในประเทศไทย (Thai Drug Allergy CPG). กรุงเทพฯ; 2564."
+    ]
+  },
+  mod3: {
+    title: "ตารางคำนวณขนาดยาเด็กเฉพาะราย (Pediatric Dose Calculation Sheet)",
+    mode: "clinical",
+    intl: [
+      "Taketomo CK, Hodding JH, Kraus DM. Lexicomp Pediatric & Neonatal Dosage Handbook. 30th ed. Hudson (OH): Wolters Kluwer; 2024.",
+      "Paediatric Formulary Committee. BNF for Children (BNFc) 2024–2025. London: BMJ Group & Pharmaceutical Press; 2024."
+    ],
+    thai: [
+      "คณะกรรมการพัฒนาระบบยาแห่งชาติ. บัญชียาหลักแห่งชาติ (National List of Essential Medicines: NLEM) และคู่มือการใช้ยาอย่างสมเหตุผลในผู้ป่วยเด็ก. นนทบุรี: กระทรวงสาธารณสุข; 2567.",
+      "คณะอนุกรรมการส่งเสริมการใช้ยาอย่างสมเหตุผล. คู่มือการดำเนินงานโรงพยาบาลส่งเสริมการใช้ยาอย่างสมเหตุผล (RDU Hospital). นนทบุรี: สำนักงานปลัดกระทรวงสาธารณสุข; 2566."
+    ]
+  },
+  mod4: {
+    title: "แบบประเมินความปลอดภัยด้านยา: Major DDI / HAD / LASA & Basal-Bolus Insulin",
+    mode: "clinical",
+    intl: [
+      "American Diabetes Association (ADA). Standards of Care in Diabetes—2025: Diabetes Care in the Hospital & Glycemic Goals (Hypoglycemia Rule of 15). Diabetes Care. 2025;48(Suppl 1).",
+      "Institute for Safe Medication Practices (ISMP). ISMP List of High-Alert Medications in Acute Care Settings & Confused Drug Names (LASA). Plymouth Meeting (PA): ISMP; 2024.",
+      "Lexicomp Drug Interactions & CredibleMeds QTdrugs Lists (AZCERT). Major CYP450/CNS/QTc Drug-Drug Interaction Database; 2024–2025."
+    ],
+    thai: [
+      "สมาคมโรคเบาหวานแห่งประเทศไทยฯ และสมาคมต่อมไร้ท่อแห่งประเทศไทย. แนวทางเวชปฏิบัติสำหรับโรคเบาหวาน พ.ศ. 2566. กรุงเทพฯ: ศรีเมืองการพิมพ์; 2566.",
+      "กลุ่มงานเภสัชกรรม โรงพยาบาลแม่ทา. คู่มือแนวทางเฝ้าระวังยาเสี่ยงสูง (HAD), ยาพ้องมองคล้าย (LASA) และแบบประเมินมาตรฐานความปลอดภัยด้านยา V6 (พ.ศ. 2569)."
+    ]
+  },
+  mod5: {
+    title: "เอกสารสรุปยากลับบ้าน 3 สี / การ์ดสีแดงเตือนยารายสัปดาห์ (MTX)",
+    mode: "patient",
+    intl: [
+      "Institute for Safe Medication Practices (ISMP). Targeted Medication Safety Best Practices for Hospitals (Best Practice 2: Weekly Oral Methotrexate Safety). Plymouth Meeting (PA): ISMP; 2024–2025.",
+      "World Health Organization (WHO). Medication Safety in Transitions of Care: Technical Report. Geneva: WHO; 2019."
+    ],
+    thai: [
+      "สถาบันรับรองคุณภาพสถานพยาบาล (องค์การมหาชน) (สรพ.). มาตรฐานโรงพยาบาลและบริการสุขภาพ ฉบับที่ 5 (HA) และมาตรฐานความปลอดภัยด้านยา V6 (Medication Reconciliation & Discharge Counseling). นนทบุรี; 2566–2569."
+    ]
+  },
+  mod6: {
+    title: "แบบประเมินการทำงานของไต (CKD-EPI 2021), คัดกรอง Pre-MALA Fast-Track & RDU UTI",
+    mode: "clinical",
+    intl: [
+      "Kidney Disease: Improving Global Outcomes (KDIGO) CKD Work Group. KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease. Kidney Int. 2024;105(4S):S117-S314.",
+      "Inker LA, Eneanya ND, Coresh J, et al. New creatinine- and cystatin C-based equations to estimate GFR without race (CKD-EPI 2021). N Engl J Med. 2021;385(19):1737-1749.",
+      "Nicolle LE, Gupta K, Bradley SF, et al. Clinical Practice Guideline for the Management of Asymptomatic Bacteriuria: 2019 Update by the IDSA. Clin Infect Dis. 2019;68(10):e83-e110.",
+      "Diabetes Canada Clinical Practice Guidelines Expert Committee. Sick-Day Medication List (SADMANS) & US FDA Boxed Warning on Metformin-Associated Lactic Acidosis (MALA) / Fluoroquinolones. Can J Diabetes. 2018;42(Suppl 1)."
+    ],
+    thai: [
+      "สมาคมโรคไตแห่งประเทศไทย. คำแนะนำสำหรับการดูแลผู้ป่วยโรคไตเรื้อรังก่อนการบำบัดทดแทนไต พ.ศ. 2565 (ฉบับปรับปรุงเพิ่มเติม). กรุงเทพฯ: สมาคมโรคไตแห่งประเทศไทย; 2565.",
+      "คณะอนุกรรมการส่งเสริมการใช้ยาอย่างสมเหตุผล กระทรวงสาธารณสุข. แนวทาง RDU Hospital การปรับขนาดยาตามการทำงานของไตและการจัดการยาปฏิชีวนะในโรคติดเชื้อทางเดินปัสสาวะ (ASP). นนทบุรี; 2566."
+    ]
+  },
+  mod7: {
+    title: "แผ่นพับสื่อสอนผู้ป่วยและญาติ (A4 Patient Education Handout)",
+    mode: "patient",
+    intl: [
+      "American Diabetes Association (ADA) 2025; KDIGO 2024 CKD Guideline; Diabetes Canada SADMANS; CHEST Anticoagulation Guideline; AAAAI/ACAAI 2022 Drug Allergy Practice Parameter."
+    ],
+    thai: [
+      "กลุ่มงานเภสัชกรรม โรงพยาบาลแม่ทา ร่วมกับแนวทางเวชปฏิบัติราชวิทยาลัยฯ สมาคมโรคเบาหวานฯ สมาคมโรคไตฯ สมาคมแพทย์โรคหัวใจฯ และคู่มือ RDU Hospital กระทรวงสาธารณสุข (ทบทวน ธ.ค. 2569)."
+    ]
+  }
+};
+
+// Inject Collapsible A/A+ Reference Drawer into every Module view (mod1..mod7)
+function mountReferenceDrawers() {
+  Object.keys(MODULE_REFS).forEach(modKey => {
+    const sec = document.getElementById('view-' + modKey);
+    if (!sec || sec.querySelector('.ref-drawer')) return;
+    const ref = MODULE_REFS[modKey];
+    const intlLi = ref.intl.map(r => `<li>${r}</li>`).join('');
+    const thaiLi = ref.thai.map(r => `<li>${r}</li>`).join('');
+    const drawer = document.createElement('details');
+    drawer.className = 'ref-drawer no-print';
+    drawer.innerHTML = `
+      <summary>📚 แหล่งอ้างอิงระดับ A/A+ ทั้งต่างประเทศและประเทศไทย (Vancouver Style — แนบอัตโนมัติในไฟล์ PDF)</summary>
+      <div class="ref-drawer-body">
+        <div class="ref-group-lbl">🌐 ต่างประเทศ (International Tier A/A+ Textbooks &amp; Guidelines)</div>
+        <ol>${intlLi}</ol>
+        <div class="ref-group-lbl">🇹🇭 ในประเทศ (Thai Official CPG, Regulatory &amp; Hospital Protocols)</div>
+        <ol start="${ref.intl.length + 1}">${thaiLi}</ol>
+      </div>
+    `;
+    sec.appendChild(drawer);
+  });
+}
+
+// Helper: active subtab inside a module
+function getActiveSubTabId(modKey) {
+  const sec = document.getElementById('view-' + modKey);
+  if (!sec) return null;
+  const active = sec.querySelector('.sub-panel.active');
+  return active ? active.id : null;
+}
+
+let currentPdfState = { modKey: 'mod1', subId: null, filename: 'Maetha_RxCDS.pdf' };
+
+function formatThaiTimestamp() {
+  const now = new Date();
+  const dd = String(now.getDate()).padStart(2, '0');
+  const mm = String(now.getMonth() + 1).padStart(2, '0');
+  const yyyyTh = now.getFullYear() + 543;
+  const hh = String(now.getHours()).padStart(2, '0');
+  const mi = String(now.getMinutes()).padStart(2, '0');
+  return `${dd}/${mm}/${yyyyTh} เวลา ${hh}:${mi} น.`;
+}
+
+function formatFileDate() {
+  const now = new Date();
+  return `${now.getFullYear()}${String(now.getMonth()+1).padStart(2,'0')}${String(now.getDate()).padStart(2,'0')}_${String(now.getHours()).padStart(2,'0')}${String(now.getMinutes()).padStart(2,'0')}`;
+}
+
+function buildModulePdfContent(modKey, subId) {
+  let subtitle = "";
+  let bodyHtml = "";
+  let slug = modKey;
+
+  if (modKey === 'mod1') {
+    subtitle = "Warfarin OPD CDS — ปรับขนาดยาตาม INR & ประเมินความเสี่ยงเลือดออก HAS-BLED";
+    slug = "Mod01_Warfarin_HASBLED";
+    const inr = document.getElementById('wInr').value || "—";
+    const twd = document.getElementById('wTwd').value || "—";
+    const bleedSel = document.getElementById('wBleed');
+    const bleedTxt = bleedSel.options[bleedSel.selectedIndex].text;
+    const wRes = document.getElementById('wResult').innerHTML;
+    const wNote = document.getElementById('wHisNote').value || "";
+    const hbRes = document.getElementById('hbResult').innerHTML;
+    const hbChecked = Array.from(document.querySelectorAll('.hb-cb:checked')).map(cb => cb.parentElement.innerText.trim());
+    bodyHtml = `
+      <div class="pdf-section-title">1. ข้อมูลนำเข้าและผลการปรับขนาดยา Warfarin (Target INR 2.0–3.0)</div>
+      <table><tr><th>ค่า INR ปัจจุบัน</th><th>ขนาดยาเดิม (mg/สัปดาห์)</th><th>ภาวะเลือดออก</th></tr>
+      <tr><td><strong>${inr}</strong></td><td><strong>${twd} mg/wk</strong></td><td>${bleedTxt}</td></tr></table>
+      ${wRes}
+      ${wNote ? `<div class="pdf-note-pre">${wNote}</div>` : ''}
+      <div class="pdf-section-title">2. ผลการประเมินความเสี่ยงเลือดออก (HAS-BLED Score)</div>
+      <div class="alert alert-blue">${hbRes}</div>
+      <div style="font-size:11.5px;"><strong>ปัจจัยเสี่ยงที่ตรวจพบ (${hbChecked.length} ข้อ):</strong> ${hbChecked.length ? hbChecked.join(' • ') : 'ไม่มีปัจจัยเสี่ยงที่เลือก'}</div>
+    `;
+  } else if (modKey === 'mod2') {
+    const active = subId || getActiveSubTabId('mod2') || 'm2-penfast';
+    if (active === 'm2-penfast') {
+      subtitle = "การประเมินความเสี่ยงการแพ้ยา Penicillin ด้วยเครื่องมือ PEN-FAST";
+      slug = "Mod02_PENFAST";
+      const items = [
+        ['F (≤ 5 ปี หรือจำไม่ได้ +2)', document.getElementById('pf-f').checked],
+        ['A/S (Anaphylaxis/Angioedema/SCAR +2)', document.getElementById('pf-a').checked],
+        ['T (ต้องรักษา/ไม่ทราบประวัติ +1)', document.getElementById('pf-t').checked]
+      ];
+      bodyHtml = `
+        <div class="pdf-section-title">1. เกณฑ์การประเมิน PEN-FAST Penicillin Allergy Risk Tool</div>
+        <table><tr><th>เกณฑ์ประเมิน</th><th style="width:110px;">ผลการประเมิน</th></tr>
+        ${items.map(x => `<tr><td>${x[0]}</td><td><strong>${x[1] ? '☑ ใช่ (พบ)' : '☐ ไม่พบ'}</strong></td></tr>`).join('')}
+        </table>
+        <div class="pdf-section-title">2. สรุปคะแนนและข้อเสนอแนะทางคลินิก</div>
+        ${document.getElementById('pfResult').innerHTML}
+        <div class="pdf-note-pre">${document.getElementById('pfNote').value}</div>
+      `;
+    } else if (active === 'm2-r1') {
+      subtitle = "การประเมินการแพ้ข้ามกลุ่ม Beta-Lactams ตามโครงสร้าง R1 Side Chain";
+      slug = "Mod02_R1_SideChain";
+      const dSel = document.getElementById('r1Drug');
+      const tSel = document.getElementById('r1Type');
+      bodyHtml = `
+        <div class="pdf-section-title">1. ยาต้นเหตุ (Culprit Beta-Lactam) และลักษณะอาการแพ้เดิม</div>
+        <table><tr><th>ยาที่ผู้ป่วยมีประวัติแพ้</th><th>ลักษณะอาการแพ้เดิม</th></tr>
+        <tr><td><strong>${dSel.options[dSel.selectedIndex].text}</strong></td><td>${tSel.options[tSel.selectedIndex].text}</td></tr></table>
+        <div class="pdf-section-title">2. ผลการประเมินความเสี่ยงแพ้ข้ามกลุ่ม (R1 Side Chain Cross-Reactivity)</div>
+        ${document.getElementById('r1Output').innerHTML}
+      `;
+    } else if (active === 'm2-naranjo') {
+      subtitle = "แบบประเมินความน่าจะเป็นของอาการไม่พึงประสงค์จากยา (Naranjo Algorithm 10 ข้อ)";
+      slug = "Mod02_Naranjo_ADR";
+      const rows = Array.from(document.querySelectorAll('#naranjoForm .nar-row')).map(r => {
+        const q = r.querySelector('span') ? r.querySelector('span').innerText : r.innerText;
+        const s = r.querySelector('select');
+        return `<tr><td>${q}</td><td style="width:105px;"><strong>${s ? s.options[s.selectedIndex].text : ''}</strong></td></tr>`;
+      }).join('');
+      bodyHtml = `
+        <div class="pdf-section-title">1. ผลการประเมิน Naranjo ADR Probability Scale</div>
+        ${document.getElementById('naranjoResult').innerHTML}
+        <div class="pdf-note-pre">${document.getElementById('naranjoNote').value}</div>
+        <div class="pdf-section-title">2. รายละเอียดคำตอบทั้ง 10 ข้อ</div>
+        <table><tr><th>คำถามประเมิน (Naranjo 1981)</th><th>คำตอบ</th></tr>${rows}</table>
+      `;
+    } else {
+      subtitle = "แบบประเมินความสามารถในการป้องกัน ADR (Schumock & Thornton 7 ข้อ — V6 ข้อ 9)";
+      slug = "Mod02_Schumock_Preventability";
+      const checked = Array.from(document.querySelectorAll('.sch-cb')).map((cb, i) =>
+        `<tr><td>${cb.parentElement.innerText.trim()}</td><td style="width:90px;"><strong>${cb.checked ? '☑ ใช่' : '☐ ไม่ใช่'}</strong></td></tr>`
+      ).join('');
+      bodyHtml = `
+        <div class="pdf-section-title">1. สรุปผลการคัดกรอง Preventability (SRS Type A / Type B)</div>
+        ${document.getElementById('schResult').innerHTML}
+        <div class="pdf-note-pre">${document.getElementById('schNote').value}</div>
+        <div class="pdf-section-title">2. รายละเอียดเกณฑ์ Schumock &amp; Thornton 7 ข้อ</div>
+        <table><tr><th>เกณฑ์การประเมิน</th><th>ผล</th></tr>${checked}</table>
+      `;
+    }
+  } else if (modKey === 'mod3') {
+    subtitle = "ตารางคำนวณขนาดยาเด็กเฉพาะราย (Pediatric Dose Calculation — Max Dose Capped)";
+    slug = "Mod03_Pediatric_Dose";
+    const wt = document.getElementById('pedWt').value;
+    const catSel = document.getElementById('pedCat');
+    bodyHtml = `
+      <div class="pdf-section-title">1. ข้อมูลผู้ป่วยเด็ก: น้ำหนักตัว <strong>${wt} kg</strong> | กลุ่มยา: ${catSel.options[catSel.selectedIndex].text}</div>
+      <table>
+        <thead><tr><th>รายการยา (ความแรงมาตรฐาน)</th><th>ขนาดยาเป้าหมาย</th><th>ขนาดคำนวณ/ครั้ง</th><th>ปริมาตร/ครั้ง (mL)</th><th>ความถี่ &amp; Max Cap</th></tr></thead>
+        <tbody>${document.getElementById('pedTableBody').innerHTML}</tbody>
+      </table>
+    `;
+  } else if (modKey === 'mod4') {
+    const active = subId || getActiveSubTabId('mod4') || 'm4-ddi';
+    if (active === 'm4-ddi') {
+      subtitle = "รายงานตรวจเช็กปฏิกิริยาระหว่างยา (Major DDI), ยาซ้ำซ้อน (Double BZD) และ CNS/QT Alert";
+      slug = "Mod04_Major_DDI";
+      const drugs = Array.from(document.querySelectorAll('.ddi-cb:checked')).map(cb => cb.parentElement.innerText.trim());
+      const egfrSel = document.getElementById('ddiEgfr');
+      bodyHtml = `
+        <div class="pdf-section-title">1. รายการยาที่นำมาตรวจสอบ (${drugs.length} รายการ) &amp; สถานะการทำงานของไต</div>
+        <div style="font-size:12px;margin-bottom:6px;"><strong>ยาที่เลือก:</strong> ${drugs.length ? drugs.join(' • ') : 'ยังไม่ได้ติ๊กเลือกรายการยา'}</div>
+        <div style="font-size:12px;margin-bottom:6px;"><strong>สถานะไต (eGFR):</strong> ${egfrSel.options[egfrSel.selectedIndex].text}</div>
+        <div class="pdf-section-title">2. ผลการแจ้งเตือนทางคลินิกและข้อเสนอแนะ</div>
+        ${document.getElementById('ddiOutput').innerHTML}
+      `;
+    } else if (active === 'm4-lasa') {
+      subtitle = "ตารางเฝ้าระวังคู่ยาพ้องมองคล้าย (LASA) และยาเสี่ยงสูง (HAD) โรงพยาบาลแม่ทา";
+      slug = "Mod04_LASA_HAD";
+      bodyHtml = `
+        <div class="pdf-section-title">รายการยาเสี่ยงสูง (HAD) และยาพ้องมองคล้าย (LASA) ที่ค้นหา</div>
+        <table><thead><tr><th>หมวด</th><th>คู่ยา / ยาเสี่ยงสูง</th><th>ความเสี่ยงสำคัญ</th><th>แนวทางป้องกันหน้างาน</th></tr></thead>
+        <tbody>${document.getElementById('lasaBody').innerHTML}</tbody></table>
+      `;
+    } else {
+      subtitle = "แนวทางคำนวณ Basal-Bolus Insulin เริ่มต้น และกฎแก้ Hypoglycemia (Rule of 15)";
+      slug = "Mod04_Insulin_Protocol";
+      const wt = document.getElementById('insWt').value;
+      const facSel = document.getElementById('insFactor');
+      bodyHtml = `
+        <div class="pdf-section-title">1. ผลการคำนวณขนาด Insulin เริ่มต้น (น้ำหนัก ${wt} kg | ${facSel.options[facSel.selectedIndex].text})</div>
+        ${document.getElementById('insResult').innerHTML}
+        <div class="pdf-section-title">2. แนวทางแก้ไขภาวะน้ำตาลในเลือดต่ำฉุกเฉิน (Rule of 15)</div>
+        <div class="alert alert-red"><strong>DTX &lt; 70 mg/dL ที่รู้สึกตัว:</strong> คาร์โบไฮเดรตดูดซึมเร็ว 15 กรัม (น้ำหวาน 120 mL / ลูกอม 3 เม็ด) → เจาะซ้ำใน 15 นาที หากยัง &lt; 70 ซ้ำอีก 1 รอบ • <strong>หากซึม/หมดสติ:</strong> ห้ามป้อนทางปาก ฉีด 50% Glucose 50 mL IV ทันที</div>
+      `;
+    }
+  } else if (modKey === 'mod5') {
+    const active = subId || getActiveSubTabId('mod5') || 'm5-dc';
+    if (active === 'm5-dc') {
+      subtitle = "ใบสรุปการรับประทานยากลับบ้าน 3 สี (Traffic-Light Discharge Medication Card)";
+      slug = "Mod05_TrafficLight_DC_Card";
+      const clone = document.getElementById('dcPrintArea').cloneNode(true);
+      // Remove delete X buttons inside PDF
+      clone.querySelectorAll('button').forEach(b => b.remove());
+      clone.style.border = 'none'; clone.style.padding = '0'; clone.style.boxShadow = 'none';
+      bodyHtml = clone.outerHTML;
+    } else {
+      subtitle = "การ์ดสีแดงเตือนยารายสัปดาห์ (Weekly High-Alert Medication Card)";
+      slug = "Mod05_Red_MTX_Card";
+      const clone = document.querySelector('#m5-mtx .mtx-card-preview').cloneNode(true);
+      clone.style.maxWidth = '100%'; clone.style.boxShadow = 'none';
+      bodyHtml = clone.outerHTML;
+    }
+  } else if (modKey === 'mod6') {
+    const active = subId || getActiveSubTabId('mod6') || 'm6-mala';
+    if (active === 'm6-mala') {
+      subtitle = "ผลประเมินการทำงานของไต (CKD-EPI 2021 / CrCl) & คัดกรอง Pre-MALA Fast-Track 30 นาที";
+      slug = "Mod06_Renal_PreMALA";
+      const age = document.getElementById('rAge').value;
+      const sex = document.getElementById('rSex').value === 'F' ? 'หญิง' : 'ชาย';
+      const wt = document.getElementById('rWt').value;
+      const scr = document.getElementById('rScr').value;
+      const met = document.getElementById('rMet').value;
+      const na = document.getElementById('rNa').value;
+      const cl = document.getElementById('rCl').value;
+      const co2 = document.getElementById('rCo2').value;
+      const ketSel = document.getElementById('rKet');
+      bodyHtml = `
+        <div class="pdf-section-title">1. ข้อมูลทางคลินิกและผลตรวจทางห้องปฏิบัติการที่นำเข้าคำนวณ</div>
+        <table>
+          <tr><th>อายุ / เพศ / น้ำหนัก</th><th>Serum Cr</th><th>Metformin เดิม</th><th>Na / Cl / CO2</th><th>Urine Ketone</th></tr>
+          <tr><td>${age} ปี / ${sex} / ${wt} kg</td><td><strong>${scr} mg/dL</strong></td><td><strong>${met} mg/วัน</strong></td><td>${na} / ${cl} / <strong>${co2}</strong></td><td>${ketSel.options[ketSel.selectedIndex].text}</td></tr>
+        </table>
+        <div class="pdf-section-title">2. ผลการคำนวณ eGFR / Anion Gap และระดับความเสี่ยง MALA</div>
+        ${document.getElementById('malaOutput').innerHTML}
+        <div class="pdf-note-pre">${document.getElementById('malaNote').value}</div>
+      `;
+    } else if (active === 'm6-sadmans') {
+      subtitle = "แนวทาง SADMANS Sick-Day Rule — 7 กลุ่มยาที่ควรพักชั่วคราวเมื่อเจ็บป่วยเฉียบพลัน/ขาดน้ำ";
+      slug = "Mod06_SADMANS";
+      bodyHtml = document.querySelector('#m6-sadmans .table-scroll').innerHTML;
+    } else {
+      subtitle = "แบบประเมินความจำเป็นในการใช้ยาปฏิชีวนะใน UTI (IDSA 2019 & RDU 2026)";
+      slug = "Mod06_RDU_UTI";
+      bodyHtml = `
+        <div class="pdf-section-title">ผลการประเมินตามเกณฑ์ IDSA 2019 &amp; Antimicrobial Stewardship</div>
+        ${document.getElementById('utiOut').innerHTML}
+        <div class="alert alert-blue" style="margin-top:8px;"><strong>หลักการสำคัญ:</strong> ไม่แนะนำให้คัดกรองหรือให้ยาปฏิชีวนะใน Asymptomatic Bacteriuria (ASB) รวมถึงผู้ป่วยเบาหวาน/ผู้สูงอายุที่ไม่มีอาการ และหลีกเลี่ยง Fluoroquinolones เป็นตัวเลือกแรกในผู้ป่วยที่ได้ Sulfonylurea</div>
+      `;
+    }
+  } else if (modKey === 'mod7') {
+    const active = subId || getActiveSubTabId('mod7') || 'm7-sadmans';
+    const panel = document.getElementById(active);
+    const clone = panel.querySelector('.print-sheet').cloneNode(true);
+    clone.querySelectorAll('.no-print').forEach(el => el.remove());
+    clone.style.border = 'none'; clone.style.padding = '0'; clone.style.boxShadow = 'none';
+    subtitle = "แผ่นพับสื่อสอนผู้ป่วยและญาติ — กลุ่มงานเภสัชกรรม โรงพยาบาลแม่ทา";
+    slug = "Mod07_Handout_" + active.replace('m7-', '');
+    bodyHtml = clone.outerHTML;
+  }
+
+  return { subtitle, bodyHtml, slug };
+}
+
+function openPdfModal(modKey, explicitSubId) {
+  const subId = explicitSubId || getActiveSubTabId(modKey);
+  currentPdfState.modKey = modKey;
+  currentPdfState.subId = subId;
+
+  const refInfo = MODULE_REFS[modKey];
+  const includeRefCb = document.getElementById('pdfIncludeRefs');
+  const purposeSel = document.getElementById('pdfPurpose');
+  if (refInfo.mode === 'patient') {
+    includeRefCb.checked = false; // Patient-friendly clean default
+    purposeSel.value = 'ส่งมอบ/สื่อสารข้อมูลแก่ผู้ป่วยและญาติ';
+  } else {
+    includeRefCb.checked = true;  // Clinical Chart/Doctor Discuss default ON!
+    purposeSel.value = 'แนบเวชระเบียน (Chart) / Discuss แพทย์ผู้รักษา';
+  }
+
+  rebuildPdfPreview();
+  document.getElementById('pdfExportModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closePdfModal() {
+  document.getElementById('pdfExportModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function refreshPdfMeta() {
+  rebuildPdfPreview();
+}
+
+function rebuildPdfPreview() {
+  const { modKey, subId } = currentPdfState;
+  const refInfo = MODULE_REFS[modKey];
+  const built = buildModulePdfContent(modKey, subId);
+  currentPdfState.filename = `Maetha_RxCDS_${built.slug}_${formatFileDate()}.pdf`;
+
+  document.getElementById('pdfModalTitle').textContent = `📄 พรีวิวและส่งออกไฟล์ PDF — ${refInfo.title}`;
+
+  const caseRef = (document.getElementById('pdfCaseRef').value || '').trim() || '............................................. (ไม่ระบุชื่อจริงตาม PDPA)';
+  const author = (document.getElementById('pdfAuthor').value || '').trim() || 'กลุ่มงานเภสัชกรรม โรงพยาบาลแม่ทา';
+  const purpose = document.getElementById('pdfPurpose').value;
+  const includeRefs = document.getElementById('pdfIncludeRefs').checked;
+  const ts = formatThaiTimestamp();
+
+  const isPatientSheet = (refInfo.mode === 'patient');
+
+  let refBlockHtml = '';
+  if (includeRefs) {
+    const intlLi = refInfo.intl.map(r => `<li>${r}</li>`).join('');
+    const thaiLi = refInfo.thai.map(r => `<li>${r}</li>`).join('');
+    refBlockHtml = `
+      <div class="pdf-ref-box">
+        <div class="pr-head">📚 เอกสารอ้างอิงระดับ A/A+ (ต่างประเทศและประเทศไทย — Vancouver Style)</div>
+        <ol>${intlLi}${thaiLi}</ol>
+      </div>
+    `;
+  } else {
+    refBlockHtml = `
+      <div style="margin-top:10px;font-size:9.8px;color:#475569;border-top:1px solid #e2e8f0;padding-top:5px;">
+        <strong>อ้างอิงวิชาการ:</strong> แนวทางความปลอดภัยด้านยา กลุ่มงานเภสัชกรรม โรงพยาบาลแม่ทา ร่วมกับแนวทางเวชปฏิบัติราชวิทยาลัยฯ และมาตรฐานสากล (ดูรายการอ้างอิงฉบับเต็มในระบบ Maetha MedSafe RxCDS)
+      </div>
+    `;
+  }
+
+  let canvasHtml = '';
+  if (isPatientSheet) {
+    // Patient-friendly layout: keep clean sheet intact + optional refs at bottom
+    canvasHtml = `
+      ${built.bodyHtml}
+      ${refBlockHtml}
+      <div class="pdf-disclaimer">
+        <span>สร้างเอกสารจากระบบ Maetha MedSafe RxCDS v1.1 • วันที่ ${ts}</span>
+        <span>โทร. รพ.แม่ทา 053-976000 | ฉุกเฉิน 1669</span>
+      </div>
+    `;
+  } else {
+    // Clinical Consultation / Chart Attachment A4 Sheet
+    canvasHtml = `
+      <div class="pdf-hdr">
+        <div>
+          <div class="pdf-kicker">MAETHA MEDSAFE RxCDS • CLINICAL PHARMACY ASSESSMENT REPORT</div>
+          <div class="pdf-title">${refInfo.title}</div>
+          <div class="pdf-sub">${built.subtitle} • กลุ่มงานเภสัชกรรม โรงพยาบาลแม่ทา จ.ลำพูน</div>
+        </div>
+        <div class="pdf-hdr-logos">
+          <img src="${MOPH_LOGO_URI}" class="pl1" alt="สธ.">
+          <img src="${MAETHA_LOGO_URI}" class="pl2" alt="รพ.แม่ทา">
+        </div>
+      </div>
+
+      <div class="pdf-meta-strip">
+        <div><strong>วันที่/เวลาประเมิน:</strong><br>${ts}</div>
+        <div><strong>รหัสอ้างอิง/เตียง/OPD:</strong><br>${caseRef}</div>
+        <div><strong>วัตถุประสงค์:</strong><br>${purpose}</div>
+      </div>
+
+      <div class="pdf-body-content">
+        ${built.bodyHtml}
+      </div>
+
+      ${refBlockHtml}
+
+      <div class="pdf-sign-grid">
+        <div class="pdf-sign-card">
+          <div><strong>ผู้ประเมิน (เภสัชกร / บุคลากร):</strong> ${author}</div>
+          <div style="margin-top:14px;">ลงชื่อ ...................................................... วันที่ ......./......./.......</div>
+        </div>
+        <div class="pdf-sign-card">
+          <div><strong>ความเห็นแพทย์ผู้รักษา (Physician Review):</strong></div>
+          <div style="margin-top:4px;">☐ รับทราบ &nbsp; ☐ ปรับแผนตามคำแนะนำ &nbsp; ☐ คงแผนเดิม (ระบุเหตุผล)</div>
+          <div style="margin-top:8px;">ลงชื่อ ...................................................... วันที่ ......./......./.......</div>
+        </div>
+      </div>
+
+      <div class="pdf-disclaimer">
+        <span>🛡️ <strong>Clinical Decision Support &amp; PDPA:</strong> เอกสารสนับสนุนการตัดสินใจทางคลินิก การสั่งใช้ยาขึ้นกับดุลยพินิจแพทย์ผู้รักษา (ไม่จัดเก็บข้อมูลส่วนบุคคลในระบบ)</span>
+        <span>ไฟล์: ${currentPdfState.filename}</span>
+      </div>
+    `;
+  }
+
+  document.getElementById('pdfA4Canvas').innerHTML = canvasHtml;
+}
+
+async function downloadCurrentPdf(tryShare) {
+  const hint = document.getElementById('pdfStatusHint');
+  const el = document.getElementById('pdfA4Canvas');
+  const fname = currentPdfState.filename;
+
+  if (typeof window.html2pdf === 'undefined') {
+    hint.textContent = '⚠️ ไม่พบไลบรารีสร้าง PDF (อาจกำลังออฟไลน์) — กำลังเปิดโหมดพิมพ์เป็น PDF ของเครื่องแทน...';
+    printModalFallback();
+    return;
+  }
+
+  try {
+    hint.textContent = '⏳ กำลังสร้างไฟล์ .PDF ความละเอียดสูง (ภาษาไทยคมชัด)...';
+    const opt = {
+      margin: [6, 6, 6, 6],
+      filename: fname,
+      image: { type: 'jpeg', quality: 0.96 },
+      html2canvas: { scale: 2, useCORS: true, logging: false, backgroundColor: '#ffffff' },
+      jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+      pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+    };
+
+    if (tryShare && navigator.share && navigator.canShare) {
+      const pdfBlob = await window.html2pdf().set(opt).from(el).outputPdf('blob');
+      const file = new File([pdfBlob], fname, { type: 'application/pdf' });
+      if (navigator.canShare({ files: [file] })) {
+        await navigator.share({
+          files: [file],
+          title: currentPdfState.filename,
+          text: 'เอกสารประเมินความปลอดภัยด้านยา (Maetha MedSafe RxCDS)'
+        });
+        hint.textContent = '✅ แชร์ไฟล์ PDF เรียบร้อยแล้ว';
+        showToast('แชร์ไฟล์ PDF เรียบร้อยแล้ว');
+        return;
+      }
+    }
+
+    await window.html2pdf().set(opt).from(el).save();
+    hint.textContent = `✅ ดาวน์โหลดไฟล์ ${fname} เรียบร้อยแล้ว (ส่งต่อทาง LINE หรือแนบ EMR ได้ทันที)`;
+    showToast(`ดาวน์โหลด ${fname} เรียบร้อยแล้ว`);
+  } catch (err) {
+    console.error('PDF Export error:', err);
+    hint.textContent = '⚠️ เบราว์เซอร์จำกัดการสร้างไฟล์อัตโนมัติ — เปิดโหมดบันทึกเป็น PDF แทน';
+    printModalFallback();
+  }
+}
+
+function printModalFallback() {
+  document.body.classList.add('printing-pdf-modal');
+  window.print();
+  setTimeout(() => document.body.classList.remove('printing-pdf-modal'), 600);
+}
+
+// Mount collapsible A/A+ reference drawers on startup
+mountReferenceDrawers();
+
 </script>
 </body>
 </html>
