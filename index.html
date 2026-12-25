@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="MedSafe RxCDS">
 <meta name="theme-color" content="#0b243b">
-<title>Maetha MedSafe RxCDS v2.3 (9 Modules) — ศูนย์รวมเครื่องมือเภสัชกรรมคลินิก โรงพยาบาลแม่ทา</title>
+<title>Maetha MedSafe RxCDS v2.4 (9 Modules • Full Warfarin 4-Tab Integrated) — ศูนย์รวมเครื่องมือเภสัชกรรมคลินิก โรงพยาบาลแม่ทา</title>
 <style>
   :root {
     --navy: #0b243b;
@@ -520,6 +520,236 @@
     font-weight: 700;
     color: #334155;
   }
+
+  /* ==================== MODULE 01: FULL NATIVE WARFARIN OPD CDS (SCOPED) ==================== */
+  #view-mod1 .wcds-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  #view-mod1 .wcds-card {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 16px 18px;
+    box-shadow: 0 2px 6px rgba(15,23,42,0.04);
+    min-width: 0;
+  }
+  #view-mod1 .wcds-card-title {
+    margin: 0 0 12px;
+    font-size: 1rem;
+    font-weight: 800;
+    color: #0f2942;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-bottom: 1.5px solid #e2e8f0;
+    padding-bottom: 8px;
+  }
+  #view-mod1 .wcds-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 12px;
+  }
+  #view-mod1 .wcds-alert {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border-left: 5px solid #1d4ed8;
+    background: #eff6ff;
+  }
+  #view-mod1 .wcds-alert.ok { background: #dcfce7; border-left-color: #16a34a; color: #166534; }
+  #view-mod1 .wcds-alert.warn { background: #fef3c7; border-left-color: #d97706; color: #92400e; }
+  #view-mod1 .wcds-alert.danger { background: #fee2e2; border-left-color: #dc2626; color: #991b1b; }
+  #view-mod1 .wcds-alert h4 { margin: 0 0 4px; font-size: 0.98rem; font-weight: 800; }
+  #view-mod1 .wcds-alert p { margin: 3px 0; font-size: 0.88rem; line-height: 1.45; }
+
+  #view-mod1 .wcds-concordance {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .wcds-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .wcds-badge.ok { background: #dcfce7; color: #166534; }
+  .wcds-badge.warn { background: #fef3c7; color: #92400e; }
+  .wcds-badge.danger { background: #fee2e2; color: #991b1b; }
+
+  #view-mod1 .wcds-tbl-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  #view-mod1 table.wcds-dose-tbl { width: 100%; border-collapse: collapse; font-size: 0.85rem; min-width: 500px; }
+  #view-mod1 table.wcds-dose-tbl th, #view-mod1 table.wcds-dose-tbl td { border: 1px solid #e2e8f0; padding: 5px 3px; text-align: center; }
+  #view-mod1 table.wcds-dose-tbl th { background: #0f2942; color: #ffffff; font-weight: 700; }
+  #view-mod1 table.wcds-dose-tbl input[type="number"] {
+    width: 46px; min-height: 34px; padding: 3px 2px; text-align: center;
+    border: 1px solid #cbd5e1; border-radius: 6px; background: #fefce8;
+    font-weight: 800; font-size: 14px; color: #0f172a;
+  }
+  .wcds-mg-tag {
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    font-weight: 800; padding: 3px 8px; border-radius: 999px; font-size: 0.78rem; white-space: nowrap;
+  }
+  .wcds-mg-1 { background: #f8fafc; border: 1.5px solid #94a3b8; color: #334155; }
+  .wcds-mg-2 { background: #ffedd5; border: 1.5px solid #f97316; color: #9a3412; }
+  .wcds-mg-3 { background: #dbeafe; border: 1.5px solid #3b82f6; color: #1e40af; }
+  .wcds-mg-5 { background: #fce7f3; border: 1.5px solid #ec4899; color: #9d174d; }
+
+  #view-mod1 .wcds-summary-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+  #view-mod1 .wcds-stat { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 9px 6px; text-align: center; }
+  #view-mod1 .wcds-stat .val { font-size: 1.2rem; font-weight: 800; color: #0f2942; }
+  #view-mod1 .wcds-stat .lbl { font-size: 0.75rem; color: #475569; }
+  #view-mod1 .wcds-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+
+  /* Visual Pill Calendar */
+  .wcds-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+  .wcds-cal-day { border: 1px solid #cbd5e1; border-radius: 9px; overflow: hidden; background: #fff; display: flex; flex-direction: column; min-height: 126px; }
+  .wcds-cal-day-hdr { padding: 5px 3px; text-align: center; font-weight: 800; font-size: 0.82rem; color: #0f172a; }
+  .wd-mon { background: #fef08a; } .wd-tue { background: #fbcfe8; } .wd-wed { background: #bbf7d0; }
+  .wd-thu { background: #fed7aa; } .wd-fri { background: #bae6fd; } .wd-sat { background: #e9d5ff; } .wd-sun { background: #fecaca; }
+  .wcds-cal-day-body { flex: 1; padding: 6px 3px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+  .wcds-cal-day-foot { background: #f8fafc; border-top: 1px solid #e2e8f0; text-align: center; padding: 3px; font-size: 0.76rem; font-weight: 800; color: #0f2942; }
+  .wcds-pill-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; }
+
+  #view-mod1 .wcds-pt-panel { margin-top: 12px; padding: 12px 14px; background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 10px; }
+  #view-mod1 .wcds-pt-title { font-size: 0.86rem; font-weight: 800; color: #166534; margin-bottom: 8px; }
+  #view-mod1 .wcds-pt-checks { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  #view-mod1 .wcds-pt-chk {
+    display: inline-flex; align-items: center; gap: 5px; background: #fff; border: 1px solid #cbd5e1;
+    border-radius: 999px; padding: 4px 10px; font-size: 0.78rem; font-weight: 600; cursor: pointer;
+  }
+
+  #view-mod1 .wcds-note-item { border: 1px solid #cbd5e1; border-radius: 10px; padding: 9px 11px; margin-bottom: 9px; background: #f8fafc; }
+  #view-mod1 .wcds-note-item.vt-hi { border: 1.5px solid #0d4a44; background: #f0fdfa; }
+  #view-mod1 .wcds-note-hdr { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 5px; font-size: 0.82rem; font-weight: 800; color: #0f2942; }
+  #view-mod1 .wcds-note-text {
+    width: 100%; border: 1px solid #cbd5e1; border-radius: 7px; padding: 7px 9px;
+    font-family: inherit; font-size: 0.84rem; background: #ffffff; resize: vertical; color: #0f172a; line-height: 1.42;
+  }
+
+  #view-mod1 .wcds-hb-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px; }
+  #view-mod1 .wcds-hb-item {
+    display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px;
+    border: 1px solid #cbd5e1; border-radius: 10px; background: #fff; cursor: pointer;
+  }
+  #view-mod1 .wcds-hb-item:hover { border-color: #1d4ed8; background: #f8fafc; }
+  #view-mod1 .wcds-hb-item input { margin-top: 3px; width: 18px; height: 18px; cursor: pointer; flex-shrink: 0; }
+
+  #view-mod1 table.wcds-int-tbl { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin-top: 10px; }
+  #view-mod1 table.wcds-int-tbl th, #view-mod1 table.wcds-int-tbl td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; vertical-align: top; }
+  #view-mod1 table.wcds-int-tbl th { background: #0f2942; color: #fff; }
+  #view-mod1 table.wcds-int-tbl tr:nth-child(even) { background: #f8fafc; }
+
+  /* Warfarin A4 Print Preview Modal & Print Sheet (Exact Verified 1-Page A4 Elderly-Friendly Standard) */
+  #wPreviewModal {
+    display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.75);
+    z-index: 9990; overflow-y: auto; padding: 16px;
+  }
+  #wPreviewModal.open { display: block; }
+  .w-preview-bar {
+    max-width: 210mm; margin: 0 auto 12px; display: flex; flex-wrap: wrap; gap: 8px;
+    justify-content: space-between; align-items: center; background: #0f2942; color: #fff;
+    padding: 10px 16px; border-radius: 10px;
+  }
+  .w-preview-paper {
+    max-width: 210mm; margin: 0 auto; background: #fff; padding: 8mm 9mm;
+    border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+  }
+  #wPrintSheet { display: none; }
+
+  .a4-card-meta {
+    display: grid; grid-template-columns: 1.35fr 1fr 1fr 1.15fr; gap: 8px;
+    border: 1.8px solid #0f2942; border-radius: 9px; padding: 8px 12px; background: #f8fafc; margin-bottom: 8px;
+  }
+  .a4-meta-lbl { font-size: 0.82rem; color: #334155; font-weight: 700; }
+  .a4-meta-val { font-size: 1.08rem; font-weight: 800; color: #0f2942; line-height: 1.25; }
+  .a4-sec-title {
+    font-size: 1.02rem; font-weight: 800; color: #0f2942; background: #e2e8f0;
+    padding: 5px 11px; border-radius: 6px; margin: 7px 0 6px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .chk-cal-tbl { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 0.86rem; }
+  .chk-cal-tbl th { background: #0f2942; color: #fff; padding: 5px 3px; border: 1.2px solid #334155; font-size: 0.9rem; font-weight: 800; }
+  .chk-cal-tbl td { border: 1.2px solid #475569; padding: 4px 5px; vertical-align: top; height: 68px; background: #fff; }
+  .chk-cal-tbl.compact td { height: 48px; padding: 2px 3px; font-size: 0.76rem; }
+  .chk-cell-top { display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 0.88rem; color: #0f172a; line-height: 1.1; }
+  .chk-cal-tbl.compact .chk-cell-top { font-size: 0.76rem; }
+  .chk-box { width: 18px; height: 18px; border: 2px solid #0f2942; border-radius: 3px; display: inline-block; background: #fff; flex-shrink: 0; }
+  .chk-cal-tbl.compact .chk-box { width: 14px; height: 14px; border-width: 1.8px; }
+  .chk-pill-wrap { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 2px; margin: 3px 0 2px; min-height: 24px; }
+  .chk-cal-tbl.compact .chk-pill-wrap { margin: 1px 0; min-height: 18px; }
+  .chk-dose-txt { font-size: 0.73rem; color: #1e3a8a; font-weight: 700; text-align: center; line-height: 1.1; }
+  .chk-cal-tbl.compact .chk-dose-txt { font-size: 0.65rem; }
+  .chk-off-badge { display: inline-block; background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; border-radius: 5px; padding: 2px 7px; font-size: 0.78rem; font-weight: 800; }
+  .chk-off { color: #b91c1c; font-weight: 800; }
+  .chk-empty { background: #f1f5f9 !important; }
+  .chk-fu-day { background: #fef08a !important; border: 2px solid #b45309 !important; vertical-align: middle !important; }
+  .a4-advice-grid { display: grid; grid-template-columns: 1.12fr 1fr; gap: 10px; margin-top: 9px; }
+  .a4-advice-box { border: 2px solid #cbd5e1; border-radius: 9px; padding: 9px 12px; font-size: 0.94rem; line-height: 1.42; color: #0f172a; }
+  .a4-advice-box ul { margin: 0 0 0 18px; padding: 0; }
+  .a4-advice-box li { margin-bottom: 4px; }
+  .a4-advice-box.personal { border-color: #16a34a; background: #f0fdf4; }
+  .a4-advice-box.danger { border-color: #dc2626; background: #fff5f5; }
+  .a4-adv-title { font-weight: 800; font-size: 0.96rem; margin-bottom: 5px; padding-bottom: 4px; border-bottom: 1.5px solid rgba(0,0,0,0.12); white-space: nowrap; }
+  .a4-footer { margin-top: 8px; padding-top: 6px; border-top: 2px solid #0f2942; display: flex; justify-content: space-between; font-size: 0.86rem; font-weight: 700; color: #1e293b; }
+
+  @media print {
+    body.printing-warfarin-a4 { background: #ffffff !important; margin: 0 !important; padding: 0 !important; font-size: 13px !important; }
+    body.printing-warfarin-a4 .app-header,
+    body.printing-warfarin-a4 .module-nav-bar,
+    body.printing-warfarin-a4 .main-wrap,
+    body.printing-warfarin-a4 .app-footer,
+    body.printing-warfarin-a4 .toast,
+    body.printing-warfarin-a4 #wPreviewModal { display: none !important; }
+    body.printing-warfarin-a4 #wPrintSheet { display: block !important; padding: 0 !important; width: 100% !important; }
+    body.printing-warfarin-a4 #wPrintSheet .wcds-cal-grid { grid-template-columns: repeat(7, 1fr) !important; gap: 5px !important; }
+    body.printing-warfarin-a4 #wPrintSheet .wcds-cal-day { min-height: 74px !important; border: 1.5px solid #334155 !important; border-radius: 7px !important; }
+    body.printing-warfarin-a4 #wPrintSheet .wcds-cal-day-body { padding: 3px 2px !important; min-height: 32px !important; }
+    body.printing-warfarin-a4 #wPrintSheet .chk-cal-tbl td { height: 60px !important; padding: 3px 4px !important; }
+    body.printing-warfarin-a4 #wPrintSheet .chk-cal-tbl.compact td { height: 44px !important; padding: 2px 3px !important; }
+    body.printing-warfarin-a4 #wPrintSheet .a4-advice-grid { margin-top: 7px !important; gap: 8px !important; }
+    body.printing-warfarin-a4 #wPrintSheet .a4-advice-box { padding: 8px 11px !important; font-size: 0.9rem !important; line-height: 1.38 !important; }
+    body.printing-warfarin-a4 #wPrintSheet .a4-footer { margin-top: 7px !important; padding-top: 5px !important; }
+    body.printing-warfarin-a4 .wcds-cal-day-hdr,
+    body.printing-warfarin-a4 .chk-cal-tbl th,
+    body.printing-warfarin-a4 .chk-fu-day,
+    body.printing-warfarin-a4 .a4-advice-box,
+    body.printing-warfarin-a4 .chk-off-badge,
+    body.printing-warfarin-a4 .a4-sec-title,
+    body.printing-warfarin-a4 .a4-card-meta {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+  }
+  @media (max-width: 960px) {
+    #view-mod1 .wcds-grid-2 { grid-template-columns: minmax(0, 1fr); }
+    #view-mod1 .wcds-card { max-width: 100%; overflow-x: hidden; padding: 14px; }
+    #view-mod1 .wcds-cal-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    #wSubTabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 8px; }
+    #wSubTabs .stab-btn { flex-shrink: 0; white-space: nowrap; }
+  }
+  @media (max-width: 560px) {
+    #view-mod1 .wcds-form-grid { grid-template-columns: minmax(0, 1fr); }
+    #view-mod1 .wcds-cal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #view-mod1 .wcds-summary-strip { grid-template-columns: minmax(0, 1fr); }
+    #view-mod1 .wcds-hb-list { grid-template-columns: minmax(0, 1fr); }
+    #view-mod1 .wcds-toolbar input[type="text"] { min-width: 0 !important; width: 100%; }
+  }
+
 </style>
 </head>
 <body>
@@ -534,7 +764,7 @@
         <img data-logo="maetha" src="" alt="โรงพยาบาลแม่ทา" class="logo-mt">
       </div>
       <div>
-        <div class="brand-kicker">MAETHA HOSPITAL • CLINICAL PHARMACY DIGITAL PORTAL (v2.3 • 9 MODULES)</div>
+        <div class="brand-kicker">MAETHA HOSPITAL • CLINICAL PHARMACY DIGITAL PORTAL (v2.4 • 9 MODULES)</div>
         <div class="brand-title">Maetha MedSafe RxCDS</div>
         <div class="brand-sub">ศูนย์รวมเครื่องมือช่วยตัดสินใจทางคลินิก (CDS), HOSxP Visit Tag &amp; สื่อสอนผู้ป่วย — กลุ่มงานเภสัชกรรม โรงพยาบาลแม่ทา</div>
       </div>
@@ -592,10 +822,10 @@
         <span class="status-badge b-new">★ อัปเกรด HOSxP Visit Tag</span>
       </div>
       <div class="mc-num">MODULE 01</div>
-      <div class="mc-title">Warfarin OPD CDS &amp; Visit Tag</div>
+      <div class="mc-title">Warfarin OPD CDS (ครบ 4 แท็บ)</div>
       <div class="mc-sub" style="color:#b91c1c;">แนวทาง รพ.แม่ทา ฉบับ 1 ต.ค. 2569</div>
-      <div class="mc-desc">คำนวณปรับขนาดยาตาม INR + สร้างข้อความ <strong>HOSxP Visit Tag สื่อสารแพทย์</strong> สไตล์ห้องยา รพ.แม่ทา พร้อม HAS-BLED และลิงก์แอป Warfarin ฉบับเต็ม 4 แท็บ &amp; ใบเช็คกินยา A4</div>
-      <div class="mc-chips"><span class="mc-chip">HOSxP Visit Tag</span><span class="mc-chip">INR Adjust</span><span class="mc-chip">HAS-BLED</span><span class="mc-chip">เชื่อมแอปเต็ม</span></div>
+      <div class="mc-desc">คำนวณปรับขนาดยาตาม INR • <strong>จัดเม็ดยาอัตโนมัติ จ.–อา.</strong> • ปฏิทินภาพเม็ดยา &amp; พิมพ์ใบเช็คกินยา A4 • <strong>HAS-BLED</strong> • ค้นหายา/ผัก/สมุนไพร • <strong>1-Click HOSxP Visit Tag</strong> ครบในหน้าเดียว</div>
+      <div class="mc-chips"><span class="mc-chip">จัดเม็ดยา Smart</span><span class="mc-chip">ใบเช็ค A4</span><span class="mc-chip">HAS-BLED</span><span class="mc-chip">HOSxP Tag</span></div>
       <div class="mc-foot"><span class="mc-ha">HA ข้อ 56 • V6 ข้อ 9 (3.2)</span><button class="mc-btn">เปิดเครื่องมือ →</button></div>
     </div>
 
@@ -709,80 +939,365 @@
   </div>
 </section>
 
-<!-- ==================== MODULE 01: WARFARIN OPD CDS & HOSxP VISIT TAG ==================== -->
+<!-- ==================== MODULE 01: WARFARIN OPD CDS (FULL 4-TAB NATIVE INTEGRATED) ==================== -->
 <section id="view-mod1" class="view-section">
   <div class="mod-banner" style="border-left-color:#dc2626;">
     <div>
-      <h2>MODULE 01: Warfarin OPD CDS &amp; HOSxP Visit Tag Builder</h2>
-      <p>คำนวณปรับขนาดยาเร็วตาม INR + สร้างข้อความ Visit Tag สไตล์ห้องยา รพ.แม่ทา สำหรับวางใน HOSxP สื่อสารแพทย์</p>
+      <h2>MODULE 01: Warfarin OPD Clinical Decision Support (CDS) — โรงพยาบาลแม่ทา</h2>
+      <p>แนวทาง รพ.แม่ทา ฉบับ 1 ต.ค. 2569 • คำนวณขนาดยา • จัดเม็ดยาอัตโนมัติ จ.–อา. • ใบเช็คกินยา A4 ภาพเม็ดยา • HAS-BLED • ค้นหายา/อาหาร • 1-Click HOSxP Visit Tag</p>
     </div>
-    <a href="https://sirunnk-ops.github.io/warfarin-opd-maetha/" target="_blank" rel="noopener" class="btn btn-red">🩸 เปิดแอป Warfarin OPD ฉบับเต็ม 4 แท็บ ↗</a>
+    <a href="https://sirunnk-ops.github.io/warfarin-opd-maetha/" target="_blank" rel="noopener" class="btn btn-outline btn-sm" style="white-space:nowrap;">เปิดหน้าต่างแยก ↗</a>
   </div>
 
-  <div class="panel-grid-2">
-    <div class="box">
-      <h3>1. ข้อมูลผู้ป่วยและค่า INR (สำหรับคำนวณ &amp; สร้าง HOSxP Visit Tag)</h3>
-      <div class="form-row-3">
-        <div class="field"><label>ข้อบ่งใช้ (Indication)</label>
-          <select id="wInd" onchange="calcWarfarin()">
-            <option value="AF">AF</option>
-            <option value="MVR">MVR (Mechanical)</option>
-            <option value="AVR">AVR</option>
-            <option value="DVT/PE">DVT / PE</option>
-            <option value="Other">อื่นๆ</option>
-          </select>
-        </div>
-        <div class="field"><label>Target INR</label>
-          <select id="wTarget" onchange="calcWarfarin()">
-            <option value="2.0-3.0" selected>2.0–3.0</option>
-            <option value="2.5-3.5">2.5–3.5</option>
-          </select>
-        </div>
-        <div class="field"><label>ภาวะเลือดออก / TE</label>
-          <select id="wBleed" onchange="calcWarfarin()">
-            <option value="none">No bleeding/TE sign</option>
-            <option value="minor">Minor bleeding (เหงือก/จ้ำเลือด)</option>
-            <option value="major">Major Bleeding (ส่ง ER ทันที!)</option>
-          </select>
-        </div>
-      </div>
-      <div class="form-row-3">
-        <div class="field"><label>Today INR *</label><input type="number" id="wInr" step="0.01" value="1.7" oninput="calcWarfarin()"></div>
-        <div class="field"><label>ขนาดยาเดิม (mg/wk) *</label><input type="number" id="wTwd" step="0.5" value="11" oninput="calcWarfarin()"></div>
-        <div class="field"><label>Last Visit INR (ถ้ามี)</label><input type="text" id="wLast" value="INR 1.6 ปรับเพิ่ม warfarin 10 -> 11 mg/wk (+10%)" oninput="calcWarfarin()"></div>
-      </div>
-      <div class="form-row">
-        <div class="field"><label>การรับประทานยา (Adherence)</label><input type="text" id="wAdh" value="จัดยากินเอง กินยาถูกต้องไม่ลืม" oninput="calcWarfarin()"></div>
-        <div class="field"><label>ผักใบเขียว / สมุนไพร / NSAIDs</label><input type="text" id="wDiet" value="กินผักพอเดิม No herb/supplement/NSAIDs" oninput="calcWarfarin()"></div>
-      </div>
-      <div class="field" style="margin-bottom:10px;">
-        <label>Current med (วิธีรับประทานยาปัจจุบัน — เช่น war(1) 2x1 จ-พฤ, war(3) 1x1 ศ-อา)</label>
-        <input type="text" id="wReg" value="war(1) 2x1 จันทร์ ถึง พฤหัส war(3) 1x1 ศุกร์-เสาร์-อาทิตย์" oninput="calcWarfarin()">
-      </div>
-      <div id="wResult"></div>
+  <!-- 4 Sub-tabs identical to standalone Warfarin OPD CDS -->
+  <div class="sub-tabs" id="wSubTabs">
+    <button class="stab-btn active" onclick="wSwitchTab('cds', this)">1. คำนวณยา &amp; ปฏิทินเม็ดยา &amp; HIS Note</button>
+    <button class="stab-btn" onclick="wSwitchTab('hasbled', this)">2. ประเมิน HAS-BLED Score <span id="wHbTabBadge" class="wcds-badge ok" style="margin-left:4px;">0</span></button>
+    <button class="stab-btn" onclick="wSwitchTab('interactions', this)">3. ค้นหายา • ผัก • ผลไม้ • สมุนไพร</button>
+    <button class="stab-btn" onclick="wSwitchTab('guideline', this)">4. แนวทาง รพ.แม่ทา (OPD / IPD)</button>
+  </div>
 
-      <!-- HOSxP Visit Tag Output -->
-      <div class="visit-tag-card">
-        <div class="vt-hdr">
-          <span class="vt-title">🏷️ กรอบข้อความ HOSxP Visit Tag (พร้อมวางสื่อสารแพทย์)</span>
-          <button class="btn btn-navy btn-sm" onclick="copyText('wHisNote')">📋 คัดลอกใส่ Visit Tag</button>
+  <!-- ==================== W-TAB 1: OPD CDS ==================== -->
+  <div id="wtab-cds" class="sub-panel active">
+    <div class="wcds-grid-2">
+      <!-- Card 1: Patient INR & Guideline Decision -->
+      <div class="wcds-card">
+        <div class="wcds-card-title">
+          <span>ข้อมูลค่า INR &amp; การตัดสินใจตามแนวทาง รพ.แม่ทา</span>
+          <button class="btn btn-outline btn-sm" onclick="wResetInputs()">ล้างค่า</button>
         </div>
-        <textarea id="wHisNote" class="vt-area"></textarea>
+        <div class="wcds-form-grid">
+          <div class="field">
+            <label>Target INR</label>
+            <select id="wTargetInr" onchange="wRecalcAll()">
+              <option value="2.0-3.0" selected>2.0 – 3.0 (AF, DVT/PE, ทั่วไป)</option>
+              <option value="2.5-3.5">2.5 – 3.5 (ลิ้นหัวใจเทียมโลหะ / เสี่ยงสูง)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>ค่า INR วันนี้</label>
+            <input type="number" id="wCurrentInr" step="0.01" min="0" value="2.40" oninput="wRecalcAll()">
+          </div>
+          <div class="field">
+            <label>ขนาดยาเดิม (dose/wk เดิม, mg/wk)</label>
+            <input type="number" id="wOldDoseWk" step="0.5" min="0" value="14" oninput="wRecalcAll()">
+          </div>
+          <div class="field">
+            <label>ภาวะเลือดออก (Bleeding / TE)</label>
+            <select id="wMajorBleed" onchange="wRecalcAll()">
+              <option value="no" selected>ไม่มี (No bleeding / TE sign)</option>
+              <option value="minor">Minor bleeding (เหงือก/จ้ำเลือดเล็กน้อย)</option>
+              <option value="yes">มี Major Bleeding (ฉุกเฉินส่ง ER!)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Dx / ข้อบ่งชี้ (ใช้ใน Pop-up HIS &amp; Visit Tag)</label>
+            <input type="text" id="wDxText" value="AF" placeholder="เช่น AF, MVR, AVR, DVT/PE" oninput="wRecalcAll()">
+          </div>
+          <div class="field">
+            <label>High Bleeding Risk (HAS-BLED ≥ 3)</label>
+            <select id="wHighRiskSelect" onchange="wRecalcAll()">
+              <option value="no" selected>ไม่ (HAS-BLED &lt; 3)</option>
+              <option value="yes">ใช่ (HAS-BLED ≥ 3)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="wRecBox" class="wcds-alert ok">
+          <h4 id="wRecTitle">กำลังคำนวณ...</h4>
+          <p id="wRecDetail"></p>
+          <p id="wRecFu" style="font-weight:800;"></p>
+          <p style="font-size:0.78rem; opacity:0.88; margin-top:5px;">
+            หมายเหตุ รพ.แม่ทา: หากเพิ่งหลุดเป้าครั้งแรก (±0.5 target INR) ทั้งที่เคยคุมได้ดี อาจคงขนาดยาเดิมและ F/U 1–2 wk | Vit K1: Onset 6–8 hr, Peak 1–2 d, Duration 1–2 wk
+          </p>
+        </div>
+
+        <div class="wcds-concordance">
+          <div>
+            <div style="font-size:0.78rem; color:#475569; font-weight:700;">ประเมินความสอดคล้อง (ขนาดยาใหม่จากตาราง vs แนวทาง รพ.แม่ทา)</div>
+            <div id="wConcordanceDetail" style="font-size:0.84rem; font-weight:800; color:#0f2942; margin-top:2px;">-</div>
+          </div>
+          <span id="wConcordanceBadge" class="wcds-badge ok">-</span>
+        </div>
+      </div>
+
+      <!-- Card 2: Weekly Pill Matrix & Dispense Counter -->
+      <div class="wcds-card">
+        <div class="wcds-card-title">
+          <span>จัดตารางยา จันทร์–อาทิตย์ &amp; นับเม็ดยาตามวันนัด</span>
+          <button class="btn btn-primary btn-sm" onclick="wSuggestSmartRegimen()">✨ จัดเม็ดยาอัตโนมัติ (Smart)</button>
+        </div>
+
+        <div class="wcds-toolbar" style="margin-top:0;">
+          <span style="font-size:0.8rem; font-weight:700; color:#475569;">ความแรงที่ใช้จัดอัตโนมัติ:</span>
+          <label style="font-size:0.82rem; font-weight:700; cursor:pointer;"><input type="checkbox" id="wUse1mg" checked> 1 mg</label>
+          <label style="font-size:0.82rem; font-weight:700; cursor:pointer;"><input type="checkbox" id="wUse2mg"> 2 mg</label>
+          <label style="font-size:0.82rem; font-weight:700; cursor:pointer;"><input type="checkbox" id="wUse3mg" checked> 3 mg</label>
+          <label style="font-size:0.82rem; font-weight:700; cursor:pointer;"><input type="checkbox" id="wUse5mg"> 5 mg</label>
+          <button class="btn btn-outline btn-sm" onclick="wClearDoseTable()" style="margin-left:auto;">ล้างตารางยา</button>
+        </div>
+
+        <div class="wcds-tbl-wrap">
+          <table class="wcds-dose-tbl">
+            <thead>
+              <tr>
+                <th>ความแรง</th>
+                <th>จ</th><th>อ</th><th>พ</th><th>พฤ</th><th>ศ</th><th>ส</th><th>อา</th>
+                <th>mg/wk</th>
+                <th>เม็ด/wk</th>
+                <th id="wHdrDispense">จ่าย (4 wk)</th>
+              </tr>
+            </thead>
+            <tbody id="wDoseTbody"></tbody>
+          </table>
+        </div>
+
+        <div class="wcds-toolbar" style="margin-top:10px;">
+          <label style="font-size:0.84rem; font-weight:700;">ระยะเวลานัด:</label>
+          <select id="wFuWeeks" onchange="wRecalcAll()" style="padding:6px 10px; border-radius:8px; border:1px solid #cbd5e1; font-weight:700; font-family:inherit;">
+            <option value="1">1 สัปดาห์ (7 วัน)</option>
+            <option value="2">2 สัปดาห์ (14 วัน)</option>
+            <option value="3">3 สัปดาห์ (21 วัน)</option>
+            <option value="4" selected>4 สัปดาห์ (28 วัน / 1 เดือน)</option>
+            <option value="6">6 สัปดาห์ (42 วัน)</option>
+            <option value="8">8 สัปดาห์ (56 วัน / 2 เดือน)</option>
+            <option value="10">10 สัปดาห์ (70 วัน)</option>
+            <option value="12">12 สัปดาห์ (84 วัน / 3 เดือน)</option>
+            <option value="14">14 สัปดาห์ (98 วัน)</option>
+          </select>
+          <span style="font-size:0.84rem; font-weight:700; color:#1d4ed8; margin-left:auto;">
+            วันนัดถัดไป: <span id="wNextFuDate">-</span>
+          </span>
+        </div>
+
+        <div class="wcds-summary-strip">
+          <div class="wcds-stat"><div class="val" id="wSumDoseWk">0</div><div class="lbl">ขนาดยารวม (mg/wk)</div></div>
+          <div class="wcds-stat"><div class="val" id="wSumDoseDay">0.00</div><div class="lbl">เฉลี่ยต่อวัน (mg/day)</div></div>
+          <div class="wcds-stat"><div class="val" id="wSumPctChange">0%</div><div class="lbl">% เปลี่ยนแปลงจากเดิม</div></div>
+        </div>
       </div>
     </div>
 
-    <div class="box">
-      <h3>2. ประเมินความเสี่ยงเลือดออก HAS-BLED Score</h3>
-      <label class="check-item"><input type="checkbox" class="hb-cb" onchange="calcHasBled()"><span><strong>H — Hypertension</strong> (SBP &gt; 160 mmHg ที่ยังคุมไม่ได้) [+1]</span></label>
-      <label class="check-item"><input type="checkbox" class="hb-cb" onchange="calcHasBled()"><span><strong>A — Abnormal Renal</strong> (Cr &gt; 2.26 mg/dL / ฟอกไต) [+1]</span></label>
-      <label class="check-item"><input type="checkbox" class="hb-cb" onchange="calcHasBled()"><span><strong>A — Abnormal Liver</strong> (ตับแข็ง / Bilirubin &gt; 2× / AST-ALT &gt; 3×) [+1]</span></label>
-      <label class="check-item"><input type="checkbox" class="hb-cb" onchange="calcHasBled()"><span><strong>S — Stroke</strong> (ประวัติโรคหลอดเลือดสมอง) [+1]</span></label>
-      <label class="check-item"><input type="checkbox" class="hb-cb" onchange="calcHasBled()"><span><strong>B — Bleeding</strong> (ประวัติเลือดออกรุนแรง หรือภาวะซีด) [+1]</span></label>
-      <label class="check-item"><input type="checkbox" class="hb-cb" onchange="calcHasBled()"><span><strong>L — Labile INR</strong> (TTR &lt; 60% หรือ INR แกว่งบ่อย) [+1]</span></label>
-      <label class="check-item"><input type="checkbox" class="hb-cb" onchange="calcHasBled()"><span><strong>E — Elderly</strong> (อายุ &gt; 65 ปี) [+1]</span></label>
-      <label class="check-item"><input type="checkbox" class="hb-cb" onchange="calcHasBled()"><span><strong>D — Drugs</strong> (ใช้ NSAIDs / Antiplatelet ร่วม) [+1]</span></label>
-      <label class="check-item"><input type="checkbox" class="hb-cb" onchange="calcHasBled()"><span><strong>D — Alcohol</strong> (ดื่มแอลกอฮอล์ ≥ 8 drinks/สัปดาห์) [+1]</span></label>
-      <div id="hbResult" class="alert alert-green" style="margin-top:10px;"><strong>HAS-BLED = 0 / 9 คะแนน</strong> — ความเสี่ยงเลือดออกต่ำ</div>
+    <div class="wcds-grid-2">
+      <!-- Card 3: Visual Pill Calendar + Personalized A4 Patient Checklist -->
+      <div class="wcds-card">
+        <div class="wcds-card-title">
+          <span>ปฏิทินภาพเม็ดยา &amp; ใบเช็คกินยาส่วนบุคคล (A4 Print / PDF)</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" onclick="wOpenPrintPreview()">👁️ ดูตัวอย่าง A4</button>
+            <button class="btn btn-navy btn-sm" onclick="wPrintCalendar()">🖨️ พิมพ์ / บันทึก PDF (A4)</button>
+          </div>
+        </div>
+        <div id="wVisualCalendar" class="wcds-cal-grid"></div>
+        <div style="margin-top:9px; font-size:0.78rem; color:#475569; display:flex; flex-wrap:wrap; gap:7px; align-items:center;">
+          <span>สัญลักษณ์เม็ดยา:</span>
+          <span class="wcds-mg-tag wcds-mg-1">1 mg (ขาว)</span>
+          <span class="wcds-mg-tag wcds-mg-2">2 mg (ส้ม)</span>
+          <span class="wcds-mg-tag wcds-mg-3">3 mg (ฟ้า)</span>
+          <span class="wcds-mg-tag wcds-mg-5">5 mg (ชมพู)</span>
+          <span>• ครึ่งวงกลม = ครึ่งเม็ด (0.5 เม็ด)</span>
+        </div>
+
+        <!-- Personalized A4 Options -->
+        <div class="wcds-pt-panel">
+          <div class="wcds-pt-title">ตั้งค่าใบเช็คกินยาและคำแนะนำส่วนบุคคล (พิมพ์กระดาษ A4 สำหรับผู้ป่วย)</div>
+          <div class="wcds-form-grid">
+            <div class="field">
+              <label>ชื่อผู้ป่วย (เว้นว่างไว้เขียนมือได้ เพื่อรักษา PDPA)</label>
+              <input type="text" id="wPtName" placeholder="เว้นว่าง หรือพิมพ์ชื่อผู้ป่วย..." oninput="wRecalcAll()">
+            </div>
+            <div class="field">
+              <label>วันที่เริ่มกินยาตามตารางใหม่</label>
+              <input type="date" id="wStartDate" onchange="wRecalcAll()">
+            </div>
+          </div>
+          <div class="field" style="margin-top:8px;">
+            <label>คำสั่งพิเศษจากเภสัชกร/แพทย์ (เช่น Hold ยากี่วัน, เวลาทานยา)</label>
+            <input type="text" id="wPtSpecialNote" placeholder="เช่น หยุดยาวันนี้ 1 วัน แล้วเริ่มกินตามตารางพรุ่งนี้ / กินก่อนนอนทุกวัน" oninput="wRecalcAll()">
+          </div>
+          <div style="font-size:0.78rem; font-weight:800; color:#166534; margin-top:8px;">เช็คคำแนะนำเฉพาะรายที่จะพิมพ์ลงใบ A4 ของผู้ป่วยคนนี้:</div>
+          <div class="wcds-pt-checks">
+            <label class="wcds-pt-chk"><input type="checkbox" id="wAdvVeg" checked onchange="wRecalcAll()"> กินผักใบเขียวสม่ำเสมอ (ไม่ต้องงด)</label>
+            <label class="wcds-pt-chk"><input type="checkbox" id="wAdvHerb" checked onchange="wRecalcAll()"> งดยาต้ม ยาหม้อ ยาลูกกลอน สมุนไพรแคปซูล</label>
+            <label class="wcds-pt-chk"><input type="checkbox" id="wAdvNsaid" checked onchange="wRecalcAll()"> งดยาชุดแก้ปวด / NSAIDs</label>
+            <label class="wcds-pt-chk"><input type="checkbox" id="wAdvFruit" onchange="wRecalcAll()"> เลี่ยงน้ำแครนเบอร์รี่ เกรปฟรุต ส้มโอ ทับทิม เก๋ากี้</label>
+            <label class="wcds-pt-chk"><input type="checkbox" id="wAdvKiwi" onchange="wRecalcAll()"> กีวี / อะโวคาโด / ชาเขียว กินปริมาณคงที่</label>
+            <label class="wcds-pt-chk"><input type="checkbox" id="wAdvAlc" onchange="wRecalcAll()"> งดสุรา เบียร์ เหล้าต้ม ทุกชนิด</label>
+            <label class="wcds-pt-chk"><input type="checkbox" id="wAdvAdhere" onchange="wRecalcAll()"> ลืมกินยา: กินทันทีในวันเดียวกัน ห้ามเบิ้ล 2 เท่า</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4: 1-Click HOSxP Visit Tag & HIS Notes -->
+      <div class="wcds-card">
+        <div class="wcds-card-title">
+          <span>1-Click Copy HOSxP Visit Tag &amp; HIS Notes (เชื่อมตรงตารางยาอัตโนมัติ)</span>
+        </div>
+
+        <div class="wcds-form-grid" style="margin-bottom:9px;">
+          <div class="field">
+            <label>ประวัติ Last Visit (ใส่ใน Visit Tag)</label>
+            <input type="text" id="wLastVisit" placeholder="เช่น INR 1.6 ปรับเพิ่ม 10 -> 14 mg/wk" oninput="wRecalcAll()">
+          </div>
+          <div class="field">
+            <label>ความร่วมมือ &amp; อาหาร/สมุนไพร</label>
+            <input type="text" id="wAdhDiet" value="กินยาถูกต้องไม่ลืม กินผักพอเดิม No herb/NSAIDs" oninput="wRecalcAll()">
+          </div>
+        </div>
+
+        <div class="wcds-note-item vt-hi">
+          <div class="wcds-note-hdr">
+            <span style="color:#0d4a44;">🏷️ 0) HOSxP Visit Tag สื่อสารแพทย์ (สไตล์ห้องยา รพ.แม่ทา)</span>
+            <button class="btn btn-navy btn-sm" onclick="copyText('wNoteVisitTag')">📋 คัดลอกใส่ Visit Tag</button>
+          </div>
+          <textarea id="wNoteVisitTag" class="wcds-note-text" rows="5"></textarea>
+        </div>
+
+        <div class="wcds-note-item">
+          <div class="wcds-note-hdr">
+            <span>1) Note ประเมินความร่วมมือในการใช้ยา (Adherence)</span>
+            <button class="btn btn-primary btn-sm" onclick="copyText('wNoteAdherence')">คัดลอก</button>
+          </div>
+          <textarea id="wNoteAdherence" class="wcds-note-text" rows="2"></textarea>
+        </div>
+
+        <div class="wcds-note-item">
+          <div class="wcds-note-hdr">
+            <span>2) Note แผนปรับขนาดยาตามแนวทาง รพ.แม่ทา (1 ต.ค. 2569)</span>
+            <button class="btn btn-primary btn-sm" onclick="copyText('wNotePlan')">คัดลอก</button>
+          </div>
+          <textarea id="wNotePlan" class="wcds-note-text" rows="2"></textarea>
+        </div>
+
+        <div class="wcds-note-item">
+          <div class="wcds-note-hdr">
+            <span>3) Pop-up เตือน Warfarin ในระบบ HIS</span>
+            <button class="btn btn-primary btn-sm" onclick="copyText('wNotePopup')">คัดลอก</button>
+          </div>
+          <textarea id="wNotePopup" class="wcds-note-text" rows="2"></textarea>
+        </div>
+
+        <div class="wcds-note-item" style="margin-bottom:0;">
+          <div class="wcds-note-hdr">
+            <span>4) Note ประเมินความสอดคล้องของแพทย์ (สำหรับเก็บข้อมูล CQI)</span>
+            <button class="btn btn-primary btn-sm" onclick="copyText('wNoteCqi')">คัดลอก</button>
+          </div>
+          <textarea id="wNoteCqi" class="wcds-note-text" rows="2"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== W-TAB 2: HAS-BLED ==================== -->
+  <div id="wtab-hasbled" class="sub-panel">
+    <div class="wcds-card">
+      <div class="wcds-card-title">
+        <span>แบบประเมินความเสี่ยงเลือดออก HAS-BLED Score (เชื่อมตรงกับเกณฑ์ รพ.แม่ทา ในแท็บ 1)</span>
+        <button class="btn btn-outline btn-sm" onclick="wResetHasBled()">ล้างคะแนน</button>
+      </div>
+      <div class="wcds-hb-list" id="wHbList"></div>
+      <div id="wHbResultBox" class="wcds-alert ok" style="margin-top:14px;">
+        <h4 id="wHbScoreTitle">คะแนนรวม HAS-BLED = 0 คะแนน</h4>
+        <p id="wHbScoreDesc">ความเสี่ยงเลือดออกต่ำ–ปานกลาง (Low–Moderate bleeding risk)</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== W-TAB 3: INTERACTIONS ==================== -->
+  <div id="wtab-interactions" class="sub-panel">
+    <div class="wcds-card">
+      <div class="wcds-card-title">
+        <span>ฐานข้อมูลค้นหาด่วน: ยา • ผัก • ผลไม้ • สมุนไพร ที่มีผลต่อค่า INR</span>
+      </div>
+      <div class="wcds-toolbar">
+        <input type="text" id="wIntSearch" placeholder="พิมพ์ชื่อยา ผัก ผลไม้ หรือสมุนไพร เช่น Amiodarone, คะน้า, กีวี, NSAIDs, ฟ้าทะลายโจร..." oninput="wRenderInteractions()" style="flex:1; min-width:240px; padding:9px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:0.92rem; font-family:inherit;">
+        <select id="wIntCatFilter" onchange="wRenderInteractions()" style="padding:9px 12px; border:1px solid #cbd5e1; border-radius:8px; font-family:inherit;">
+          <option value="all">ทุกหมวดหมู่</option>
+          <option value="ยา">ยา (Drug)</option>
+          <option value="ผัก">ผัก (Vegetable)</option>
+          <option value="ผลไม้">ผลไม้ (Fruit)</option>
+          <option value="สมุนไพร">สมุนไพร/อื่นๆ (Herb)</option>
+        </select>
+        <select id="wIntEffFilter" onchange="wRenderInteractions()" style="padding:9px 12px; border:1px solid #cbd5e1; border-radius:8px; font-family:inherit;">
+          <option value="all">ผลต่อ INR ทั้งหมด</option>
+          <option value="inc">เพิ่ม INR / เสี่ยงเลือดออก</option>
+          <option value="dec">ลด INR / เสี่ยงลิ่มเลือด</option>
+          <option value="safe">ผลน้อยมาก (ปลอดภัย)</option>
+        </select>
+      </div>
+      <div class="wcds-tbl-wrap">
+        <table class="wcds-int-tbl">
+          <thead>
+            <tr>
+              <th style="width:95px;">หมวดหมู่</th>
+              <th style="width:230px;">ชื่อยา / ผัก / ผลไม้ / สมุนไพร</th>
+              <th style="width:165px;">ผลต่อค่า INR</th>
+              <th style="width:105px;">ความสำคัญ</th>
+              <th>กลไก &amp; คำแนะนำทางคลินิกสำหรับห้องยา OPD</th>
+            </tr>
+          </thead>
+          <tbody id="wIntTbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== W-TAB 4: MAETHA GUIDELINE ==================== -->
+  <div id="wtab-guideline" class="sub-panel">
+    <div class="wcds-grid-2">
+      <div class="wcds-card">
+        <div class="wcds-card-title"><span>แนวทางการปรับขนาดยาวาร์ฟารินในผู้ป่วย OPD — รพ.แม่ทา (ฉบับ 1 ต.ค. 2569)</span></div>
+        <div class="wcds-tbl-wrap">
+          <table class="wcds-int-tbl" style="margin-top:0;">
+            <thead>
+              <tr><th>Target 2.0–3.0</th><th>Target 2.5–3.5</th><th>Management</th><th>F/U</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>&lt; 1.5</td><td>&lt; 1.5</td><td>เพิ่ม 10–20%</td><td>1 mo</td></tr>
+              <tr><td>1.5 – 1.9</td><td>1.5 – 2.4</td><td>เพิ่ม 5–10%</td><td>1–2 mo</td></tr>
+              <tr style="background:#dcfce7; font-weight:700;"><td>2.0 – 3.0</td><td>2.5 – 3.5</td><td>Continue same dose</td><td>3 mo</td></tr>
+              <tr><td>3.1 – 3.9</td><td>3.6 – 4.5</td><td>ลด 5–10%</td><td>1–2 mo</td></tr>
+              <tr><td>—</td><td>4.6 – 4.9</td><td>Hold 1 day, ลด 5–10%</td><td>1 mo</td></tr>
+              <tr><td>4.0 – 4.9</td><td>—</td><td>Hold 1 day, ลด 10%</td><td>1 mo</td></tr>
+              <tr style="background:#fef3c7;"><td>5.0 – 7.9 (no bleed)</td><td>5.0 – 7.9 (no bleed)</td><td>Hold 1–2 d, ±Vit K1 1 mg oral / ±Admit (if high risk), repeat PT/INR 48–72 hr, ลด 10–20%</td><td>2–3 d</td></tr>
+              <tr style="background:#fee2e2;"><td>≥ 8.0 (no bleed)</td><td>≥ 8.0 (no bleed)</td><td>Off warfarin, Admit, Vit K1 5–10 mg oral x1, repeat PT/INR 48 hr → restart low dose when INR in target</td><td>48 hr</td></tr>
+              <tr style="background:#fecaca; font-weight:700;"><td>Major bleeding (any INR)</td><td>Major bleeding (any INR)</td><td>Off warfarin, Admit/Refer, Vit K1 10 mg IV + FFP, repeat Vit K1 q12hr if needed, repeat PT/INR 24–48 hr</td><td>24–48 hr</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="wcds-card">
+        <div class="wcds-card-title"><span>แนวทางการเริ่มและปรับขนาดยาในผู้ป่วย IPD — รพ.แม่ทา (ฉบับ 1 ต.ค. 2569)</span></div>
+        <div class="wcds-tbl-wrap">
+          <table class="wcds-int-tbl" style="margin-top:0;">
+            <thead>
+              <tr><th>ระยะเวลา</th><th>ค่า INR</th><th>การปรับขนาดยา (Dose Adjustment)</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>วันที่ 1</strong></td>
+                <td>Baseline</td>
+                <td>
+                  <strong>ขนาดยาเริ่มต้นที่แนะนำ:</strong><br>
+                  1. อายุ &gt; 70 ปี แนะนำ warfarin <strong>2 mg/day</strong><br>
+                  2. ปรับตามน้ำหนักตัว (BW):<br>
+                  • BW &lt; 40 kg → <strong>2 mg/day</strong><br>
+                  • BW 40–70 kg → <strong>2.5 mg/day</strong><br>
+                  • BW &gt; 70 kg → <strong>3 mg/day</strong>
+                </td>
+              </tr>
+              <tr><td rowspan="3"><strong>วันที่ 2–3</strong></td><td>&lt; 1.9</td><td>ยังไม่ต้องปรับขนาดยา</td></tr>
+              <tr><td>2 – 3</td><td>ลดขนาดยารวมต่อสัปดาห์ 20–50%</td></tr>
+              <tr style="background:#fee2e2;"><td>&gt; 3.0</td><td>Hold warfarin และตรวจ INR ซ้ำในวันถัดไป จากนั้นลดขนาดยารวมต่อสัปดาห์ลง 50%</td></tr>
+              <tr><td rowspan="4"><strong>อีก 2–3 วันหลังตรวจล่าสุด</strong></td><td>&lt; 1.5</td><td>เพิ่มขนาดยารวมต่อสัปดาห์ 5–20%</td></tr>
+              <tr><td>1.5 – 1.9</td><td>ยังไม่ต้องปรับขนาดยา</td></tr>
+              <tr><td>2 – 3</td><td>ไม่ต้องปรับขนาดยา แต่ให้ตรวจ INR ซ้ำภายใน 1–2 วัน</td></tr>
+              <tr style="background:#fee2e2;"><td>&gt; 3.0</td><td>Hold warfarin และตรวจ INR ซ้ำภายใน 1–2 วัน จากนั้นลดขนาดยารวมต่อสัปดาห์ 20–50%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -2321,11 +2836,27 @@
 <footer class="app-footer">
   <div class="footer-inner">
     <span>🛡️ <strong>PDPA Safe 100%:</strong> ประมวลผลบนเครื่องผู้ใช้งานเท่านั้น ไม่จัดเก็บและไม่ส่งข้อมูลผู้ป่วยขึ้นเซิร์ฟเวอร์</span>
-    <span>กลุ่มงานเภสัชกรรม โรงพยาบาลแม่ทา จังหวัดลำพูน • Maetha MedSafe RxCDS v2.3 (9 Modules)</span>
+    <span>กลุ่มงานเภสัชกรรม โรงพยาบาลแม่ทา จังหวัดลำพูน • Maetha MedSafe RxCDS v2.4 (9 Modules • Full Warfarin 4-Tab Integrated)</span>
   </div>
 </footer>
 
 <div class="toast" id="toast">คัดลอกข้อความเรียบร้อยแล้ว</div>
+
+
+<!-- Module 01: Printable Personalized A4 Warfarin Patient Checklist -->
+<div id="wPrintSheet"><div id="wPrintContentInner"></div></div>
+
+<!-- Module 01: A4 Print Preview Modal -->
+<div id="wPreviewModal">
+  <div class="w-preview-bar">
+    <div><strong>ตัวอย่างใบเช็คกินยาและคำแนะนำส่วนบุคคล (ขนาด A4)</strong> — กดปุ่มพิมพ์แล้วเลือกเครื่องพิมพ์ หรือ “Save as PDF”</div>
+    <div style="display:flex; gap:8px;">
+      <button class="btn btn-primary btn-sm" onclick="wPrintCalendar()">🖨️ พิมพ์ / Save as PDF</button>
+      <button class="btn btn-outline btn-sm" onclick="wClosePrintPreview()" style="background:#fff;color:#0f2942;">ปิดตัวอย่าง</button>
+    </div>
+  </div>
+  <div class="w-preview-paper" id="wPreviewPaperInner"></div>
+</div>
 
 <script>
 // ==================== EMBEDDED DUAL LOGOS ====================
@@ -2391,73 +2922,671 @@ function copyText(elId) {
   });
 }
 
-// ==================== MODULE 01: WARFARIN + HOSxP VISIT TAG ====================
-function calcWarfarin() {
-  const ind = document.getElementById('wInd').value;
-  const target = document.getElementById('wTarget').value;
-  const inr = parseFloat(document.getElementById('wInr').value);
-  const twd = parseFloat(document.getElementById('wTwd').value);
-  const bleed = document.getElementById('wBleed').value;
-  const last = document.getElementById('wLast').value.trim();
-  const adh = document.getElementById('wAdh').value.trim();
-  const diet = document.getElementById('wDiet').value.trim();
-  const reg = document.getElementById('wReg').value.trim();
-  const out = document.getElementById('wResult');
-  const note = document.getElementById('wHisNote');
+// ==================== MODULE 01: FULL NATIVE 4-TAB WARFARIN OPD CDS ====================
+const W_DAYS = [
+  { key: 'mon', label: 'จันทร์', short: 'จ.', cls: 'wd-mon' },
+  { key: 'tue', label: 'อังคาร', short: 'อ.', cls: 'wd-tue' },
+  { key: 'wed', label: 'พุธ', short: 'พ.', cls: 'wd-wed' },
+  { key: 'thu', label: 'พฤหัส', short: 'พฤ.', cls: 'wd-thu' },
+  { key: 'fri', label: 'ศุกร์', short: 'ศ.', cls: 'wd-fri' },
+  { key: 'sat', label: 'เสาร์', short: 'ส.', cls: 'wd-sat' },
+  { key: 'sun', label: 'อาทิตย์', short: 'อา.', cls: 'wd-sun' },
+];
+const W_STRENGTHS = [
+  { mg: 1, tagCls: 'wcds-mg-1', fill: '#ffffff', stroke: '#64748b', text: '#0f172a', def: [0,0,0,0,0,0,1] },
+  { mg: 2, tagCls: 'wcds-mg-2', fill: '#fb923c', stroke: '#c2410c', text: '#ffffff', def: [0,0,0,0,0,0,0] },
+  { mg: 3, tagCls: 'wcds-mg-3', fill: '#3b82f6', stroke: '#1d4ed8', text: '#ffffff', def: [0.5,0.5,0.5,0.5,0.5,0.5,0] },
+  { mg: 5, tagCls: 'wcds-mg-5', fill: '#ec4899', stroke: '#9d174d', text: '#ffffff', def: [0,0,0,0,0,0,0] },
+];
+const W_HASBLED = [
+  { id: 'whb_h', code: 'H', title: 'Hypertension (ความดันโลหิตสูงคุมไม่ได้)', desc: 'SBP > 160 mmHg' },
+  { id: 'whb_ar', code: 'A', title: 'Abnormal Renal Function', desc: 'ฟอกไต, ปลูกถ่ายไต หรือ Cr > 2.26 mg/dL (200 µmol/L)' },
+  { id: 'whb_al', code: 'A', title: 'Abnormal Liver Function', desc: 'ตับแข็ง หรือ Bilirubin > 2× และ AST/ALT/ALP > 3×' },
+  { id: 'whb_s', code: 'S', title: 'Stroke', desc: 'มีประวัติโรคหลอดเลือดสมองมาก่อน' },
+  { id: 'whb_b', code: 'B', title: 'Bleeding History or Predisposition', desc: 'เคยมีประวัติเลือดออกรุนแรง หรือมีภาวะซีด/เสี่ยงเลือดออก' },
+  { id: 'whb_l', code: 'L', title: 'Labile INR', desc: 'คุม INR ไม่คงที่ / TTR < 60%' },
+  { id: 'whb_e', code: 'E', title: 'Elderly', desc: 'อายุ > 65 ปี' },
+  { id: 'whb_d', code: 'D', title: 'Drugs (ยาที่เพิ่มความเสี่ยงเลือดออก)', desc: 'ใช้ Antiplatelets (Aspirin/Clopidogrel) หรือ NSAIDs ร่วม' },
+  { id: 'whb_alc', code: 'D', title: 'Alcohol', desc: 'ดื่มแอลกอฮอล์ ≥ 8 drinks/สัปดาห์' },
+];
+const W_INTERACTIONS = [
+  { cat: 'ยา', name: 'Amiodarone', effType: 'inc', eff: 'เพิ่ม INR (เสี่ยงเลือดออก)', sev: 'สูงมาก (Major)', desc: 'ยับยั้ง CYP2C9/CYP3A4 — ลดขนาด Warfarin ล่วงหน้า ~25–50% และติดตาม INR ถี่ (ฤทธิ์ค้างนานหลายสัปดาห์)' },
+  { cat: 'ยา', name: 'Co-trimoxazole (TMP-SMX)', effType: 'inc', eff: 'เพิ่ม INR (เสี่ยงเลือดออก)', sev: 'สูงมาก (Major)', desc: 'ยับยั้ง CYP2C9 + แย่งจับโปรตีน — หลีกเลี่ยงถ้าเป็นไปได้ หากจำเป็นให้ลด Warfarin 25–40% และตรวจ INR ใน 3–5 วัน' },
+  { cat: 'ยา', name: 'Metronidazole / Fluconazole / Voriconazole', effType: 'inc', eff: 'เพิ่ม INR (เสี่ยงเลือดออก)', sev: 'สูงมาก (Major)', desc: 'ยับยั้ง CYP2C9 อย่างแรง — หลีกเลี่ยงหรือลด Warfarin 25–50% และตรวจ INR ใน 3–5 วัน' },
+  { cat: 'ยา', name: 'Ciprofloxacin / Levofloxacin / Clarithromycin', effType: 'inc', eff: 'เพิ่ม INR (เสี่ยงเลือดออก)', sev: 'สูง (Major)', desc: 'ยับยั้ง CYP + ลดแบคทีเรียสร้าง Vit K ในลำไส้ — ติดตาม INR ภายใน 3–5 วันหลังเริ่มยา' },
+  { cat: 'ยา', name: 'NSAIDs (Ibuprofen, Naproxen, Diclofenac, Meloxicam, Celecoxib)', effType: 'inc', eff: 'เพิ่มเสี่ยงเลือดออก (GI bleed)', sev: 'สูงมาก (Major)', desc: 'ต้านเกล็ดเลือด + ระคายเคืองกระเพาะ + CYP2C9 — ห้ามใช้ร่วมกันโดยไม่จำเป็น แนะนำ Paracetamol ≤ 2 g/วัน' },
+  { cat: 'ยา', name: 'Aspirin / Clopidogrel (Antiplatelets)', effType: 'inc', eff: 'เพิ่มความเสี่ยงเลือดออก', sev: 'สูง (Major)', desc: 'เสริมฤทธิ์ต้านเกล็ดเลือด — ใช้เฉพาะมีข้อบ่งชี้จากแพทย์และเฝ้าระวังเลือดออกใกล้ชิด' },
+  { cat: 'ยา', name: 'Simvastatin / Fluvastatin / Gemfibrozil / Fenofibrate', effType: 'inc', eff: 'เพิ่ม INR (เสี่ยงเลือดออก)', sev: 'ปานกลาง–สูง', desc: 'ยับยั้ง CYP2C9 — ตรวจ INR ซ้ำใน 1–2 สัปดาห์หลังเริ่ม/ปรับยา (Atorvastatin/Rosuvastatin ผลน้อยกว่า)' },
+  { cat: 'ยา', name: 'Paracetamol (> 2 g/วัน ต่อเนื่อง)', effType: 'inc', eff: 'เพิ่ม INR (เสี่ยงเลือดออก)', sev: 'ปานกลาง', desc: 'เมแทบอไลต์ NAPQI ยับยั้งวงจร Vit K — ปลอดภัยหากใช้ ≤ 2 g/วัน ระยะสั้น หากใช้ต่อเนื่องให้ตรวจ INR' },
+  { cat: 'ยา', name: 'Omeprazole / Allopurinol / Tramadol / SSRIs', effType: 'inc', eff: 'เพิ่ม INR / เสี่ยงเลือดออก', sev: 'ปานกลาง', desc: 'ยับยั้ง CYP2C9 หรือลดการทำงานเกล็ดเลือด — ติดตาม INR เมื่อเริ่มหรือหยุดยา' },
+  { cat: 'ยา', name: 'Rifampicin', effType: 'dec', eff: 'ลด INR (เสี่ยงลิ่มเลือด)', sev: 'สูงมาก (Major)', desc: 'กระตุ้น CYP2C9/3A4 รุนแรง — อาจต้องเพิ่ม Warfarin 2–3 เท่า และต้องรีบลดลงทันทีเมื่อหยุด Rifampicin' },
+  { cat: 'ยา', name: 'Carbamazepine / Phenobarbital / Phenytoin', effType: 'dec', eff: 'ลด INR (เสี่ยงลิ่มเลือด)', sev: 'สูงมาก (Major)', desc: 'กระตุ้นเอนไซม์ตับ — ติดตาม INR ใกล้ชิดเมื่อเริ่ม/ปรับ/หยุดยา' },
+  { cat: 'ยา', name: 'Dicloxacillin / Vitamin K เสริม', effType: 'dec', eff: 'ลด INR (เสี่ยงลิ่มเลือด)', sev: 'สูง', desc: 'กระตุ้น CYP2C9 / ต้านฤทธิ์ยาโดยตรง — หลีกเลี่ยงวิตามินรวมที่มี Vitamin K' },
+  { cat: 'ผัก', name: 'ผักใบเขียวเข้ม (คะน้า, บรอกโคลี, ผักโขม, ชะอม, ผักบุ้ง, กวางตุ้ง, ตำลึง, กุยช่าย, ใบชะพลู)', effType: 'dec', eff: 'ลด INR (วิตามินเคสูง)', sev: 'สำคัญมาก', desc: 'Vitamin K สูง — ไม่ต้องงดขาด! ให้รับประทานปริมาณ "สม่ำเสมอเท่าเดิม" ทุกสัปดาห์ ห้ามกินมากกะทันหัน' },
+  { cat: 'ผัก', name: 'ชาเขียว (โดยเฉพาะชงเข้มข้น/มัทฉะปริมาณมาก)', effType: 'dec', eff: 'ลด INR (วิตามินเคสูง)', sev: 'ปานกลาง–สูง', desc: 'ใบชามี Vitamin K สูง — หลีกเลี่ยงการดื่มปริมาณมากหรือเปลี่ยนปริมาณกะทันหัน' },
+  { cat: 'ผัก', name: 'แตงกวา / ฟักเขียว / มะเขือเทศ / แครอท / หอมใหญ่ / เห็ด', effType: 'safe', eff: 'ผลน้อยมาก (ปลอดภัย)', sev: 'ต่ำ', desc: 'มี Vitamin K ต่ำ — รับประทานได้ตามปกติ' },
+  { cat: 'ผลไม้', name: 'แครนเบอร์รี่ / เกรปฟรุต / ส้มโอ / ทับทิม / โกจิเบอร์รี่ (เก๋ากี้)', effType: 'inc', eff: 'เพิ่ม INR (เสี่ยงเลือดออก)', sev: 'ปานกลาง–สูง', desc: 'ยับยั้ง CYP2C9/3A4 — หลีกเลี่ยงการรับประทานปริมาณมากหรือน้ำผลไม้เข้มข้น' },
+  { cat: 'ผลไม้', name: 'มะม่วงสุก / มะละกอสุก (ปริมาณมากผิดปกติ)', effType: 'inc', eff: 'เพิ่ม INR เล็กน้อย–ปานกลาง', sev: 'ต่ำ–ปานกลาง', desc: 'ทานได้ในปริมาณพอเหมาะและสม่ำเสมอ หลีกเลี่ยงการทานมากผิดปกติในช่วงสั้นๆ' },
+  { cat: 'ผลไม้', name: 'อะโวคาโด (Avocado) / กีวี (Kiwi)', effType: 'dec', eff: 'ลด INR (วิตามินเคปานกลาง–สูง)', sev: 'ปานกลาง', desc: 'มี Vitamin K ค่อนข้างสูง (กีวี ~40 mcg/100g) — ทานในปริมาณคงที่ทุกสัปดาห์' },
+  { cat: 'สมุนไพร', name: 'แปะก๊วย / โสม / กระเทียมสกัด / น้ำมันปลา / ขิงเข้มข้น / ขมิ้นชันแคปซูล / ตังกุย / วิตามินอีสูง', effType: 'inc', eff: 'เพิ่ม INR / เสี่ยงเลือดออก', sev: 'สูง (Major)', desc: 'ต้านเกล็ดเลือด/ยับยั้ง CYP — แนะนำงดสมุนไพรแคปซูล ยาต้ม ยาหม้อ ยาลูกกลอน ที่ไม่ทราบส่วนประกอบทั้งหมด' },
+  { cat: 'สมุนไพร', name: 'ฟ้าทะลายโจร (Andrographis) / กัญชา (CBD/THC)', effType: 'inc', eff: 'เพิ่ม INR (เสี่ยงเลือดออก)', sev: 'ปานกลาง–สูง', desc: 'ยับยั้ง CYP2C9 / เสริมฤทธิ์ต้านเกล็ดเลือด — หลีกเลี่ยงการใช้ร่วมกับ Warfarin' },
+  { cat: 'สมุนไพร', name: 'แอลกอฮอล์ (สุรา / เบียร์ / เหล้าต้ม)', effType: 'inc', eff: 'เฉียบพลัน: เพิ่ม INR | เรื้อรัง: ลด INR', sev: 'สูงมาก (Major)', desc: 'รบกวนเอนไซม์ตับและเพิ่มเสี่ยง GI bleed / หกล้ม — แนะนำงดดื่มแอลกอฮอล์ทุกชนิด' },
+];
 
-  if (isNaN(inr)) { out.innerHTML = '<div class="alert alert-blue">กรอก Today INR เพื่อคำนวณและสร้าง Visit Tag</div>'; note.value = ''; return; }
-  const lo = target === '2.5-3.5' ? 2.5 : 2.0;
-  const hi = target === '2.5-3.5' ? 3.5 : 3.0;
-  let cls = 'alert-green', title = '', actionLine = '';
-  const bleedText = bleed === 'none' ? 'No bleeding/TE sign' : (bleed === 'minor' ? 'Minor bleeding sign' : 'MAJOR BLEEDING (Alert ER)');
+let wLastRecMid = 14;
 
-  if (bleed === 'major') {
-    cls = 'alert-red'; title = '🚨 Major Bleeding — หยุด Warfarin ทันที & ส่ง ER / Vit K1 10 mg IV + FFP/PCC';
-    actionLine = 'เรียนแพทย์พิจารณา หยุดยา warfarin ทันที ประเมิน Major bleeding และพิจารณา Vitamin K1 IV + FFP/PCC';
-  } else if (inr < lo - 0.5) {
-    cls = 'alert-amber'; title = `INR ต่ำมาก (< ${(lo-0.5).toFixed(1)}) — เพิ่มขนาดยา 10–20%`;
-    actionLine = `เรียนแพทย์พิจารณา เพิ่มขนาดยา warfarin 10-20%` + (!isNaN(twd) ? ` : ${(twd*1.1).toFixed(1)}-${(twd*1.2).toFixed(1)} mg/wk` : '');
-  } else if (inr < lo) {
-    cls = 'alert-amber'; title = `INR ต่ำกว่าเป้าหมาย — เพิ่มขนาดยา 5–10%`;
-    actionLine = `เรียนแพทย์พิจารณา เพิ่มขนาดยา warfarin 5-10%` + (!isNaN(twd) ? ` : ${(twd*1.05).toFixed(1)}-${(twd*1.1).toFixed(1)} mg/wk` : '');
-  } else if (inr <= hi) {
-    cls = 'alert-green'; title = `✅ INR อยู่ในเป้าหมาย (${target}) — คงขนาดยาเดิม`;
-    actionLine = `เรียนแพทย์พิจารณา คงขนาดยา warfarin เดิม` + (!isNaN(twd) ? ` : ${twd.toFixed(1)} mg/wk` : '');
-  } else if (inr <= 3.9) {
-    cls = 'alert-amber'; title = 'INR สูงเล็กน้อย (3.1–3.9) — ลดขนาดยา 5–10%';
-    actionLine = `เรียนแพทย์พิจารณา ลดขนาดยา warfarin 5-10%` + (!isNaN(twd) ? ` : ${(twd*0.9).toFixed(1)}-${(twd*0.95).toFixed(1)} mg/wk` : '');
-  } else if (inr <= 4.9) {
-    cls = 'alert-red'; title = '⚠️ INR สูง (4.0–4.9) — หยุดยา 1 วัน และลดขนาดยา 10%';
-    actionLine = `เรียนแพทย์พิจารณา หยุดยา warfarin 1 วัน และลดขนาดยา 10%` + (!isNaN(twd) ? ` : ${(twd*0.9).toFixed(1)} mg/wk` : '');
-  } else if (inr < 9.0) {
-    cls = 'alert-red'; title = '🚨 INR สูงมาก (5.0–8.9) — หยุดยา 1–2 วัน + พิจารณา Vit K1 1–2.5 mg PO และลดขนาด 10–20%';
-    actionLine = `เรียนแพทย์พิจารณา หยุดยา warfarin 1-2 วัน พิจารณา Vitamin K1 1-2.5 mg PO และลดขนาดยา 10-20%` + (!isNaN(twd) ? ` : ${(twd*0.8).toFixed(1)}-${(twd*0.9).toFixed(1)} mg/wk` : '');
-  } else {
-    cls = 'alert-red'; title = '🚨 CRITICAL INR (≥ 9.0) — หยุดยาทันที + Vit K1 2.5–5 mg PO และติดตามใกล้ชิด';
-    actionLine = 'เรียนแพทย์พิจารณา หยุดยา warfarin ทันที ให้ Vitamin K1 2.5-5 mg PO และพิจารณา Admit ติดตามใกล้ชิด';
-  }
-
-  out.innerHTML = `<div class="alert ${cls}"><strong>${title}</strong></div>`;
-  const lines = [
-    `Case ${ind} Target INR ${target}`,
-    last ? `last visit ${last}` : null,
-    adh || null,
-    diet || null,
-    bleedText,
-    '',
-    reg ? `Current med ${reg}` : (!isNaN(twd) ? `Current TWD ${twd} mg/wk` : null),
-    '',
-    `Today INR ${inr}`,
-    actionLine
-  ].filter(v => v !== null);
-  note.value = lines.join('\n');
+function wSwitchTab(id, btn) {
+  document.querySelectorAll('#view-mod1 .sub-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('#wSubTabs .stab-btn').forEach(b => b.classList.remove('active'));
+  const target = document.getElementById('wtab-' + id);
+  if (target) target.classList.add('active');
+  if (btn) btn.classList.add('active');
 }
 
-function calcHasBled() {
-  const s = document.querySelectorAll('.hb-cb:checked').length;
-  const el = document.getElementById('hbResult');
-  el.className = s >= 3 ? 'alert alert-red' : (s >= 1 ? 'alert alert-amber' : 'alert alert-green');
-  el.innerHTML = `<strong>HAS-BLED = ${s} / 9 คะแนน</strong> — ${s >= 3 ? 'ความเสี่ยงเลือดออกสูง (ติดตาม INR ถี่ขึ้น & แก้ปัจจัยเสี่ยง)' : (s >= 1 ? 'ความเสี่ยงปานกลาง' : 'ความเสี่ยงเลือดออกต่ำ')}`;
+function wInitDoseTable() {
+  const tbody = document.getElementById('wDoseTbody');
+  if (!tbody) return;
+  tbody.innerHTML = '';
+  W_STRENGTHS.forEach(s => {
+    const tr = document.createElement('tr');
+    let html = `<td><span class="wcds-mg-tag ${s.tagCls}">${s.mg} mg</span></td>`;
+    W_DAYS.forEach((d, dIdx) => {
+      html += `<td><input type="number" id="wd_${s.mg}_${d.key}" min="0" max="10" step="0.5" value="${s.def[dIdx]}" oninput="wRecalcAll()"></td>`;
+    });
+    html += `<td id="wRowMg_${s.mg}" style="font-weight:700;">0</td>`;
+    html += `<td id="wRowTab_${s.mg}">0</td>`;
+    html += `<td id="wRowDisp_${s.mg}" style="font-weight:800; color:#1d4ed8;">0</td>`;
+    tr.innerHTML = html;
+    tbody.appendChild(tr);
+  });
+}
+
+function wInitHasBled() {
+  const el = document.getElementById('wHbList');
+  if (!el) return;
+  el.innerHTML = W_HASBLED.map(item => `
+    <label class="wcds-hb-item">
+      <input type="checkbox" id="${item.id}" onchange="wUpdateHasBled()">
+      <div>
+        <div style="font-weight:800; color:#0f2942;">[${item.code}] ${item.title} (+1)</div>
+        <div style="font-size:0.82rem; color:#475569;">${item.desc}</div>
+      </div>
+    </label>
+  `).join('');
+}
+
+function wUpdateHasBled() {
+  let score = 0;
+  W_HASBLED.forEach(item => { if (document.getElementById(item.id)?.checked) score++; });
+  const badge = document.getElementById('wHbTabBadge');
+  const box = document.getElementById('wHbResultBox');
+  const title = document.getElementById('wHbScoreTitle');
+  const desc = document.getElementById('wHbScoreDesc');
+  badge.textContent = score;
+  title.textContent = `คะแนนรวม HAS-BLED = ${score} คะแนน`;
+  if (score >= 3) {
+    badge.className = 'wcds-badge danger';
+    box.className = 'wcds-alert danger';
+    desc.textContent = 'ความเสี่ยงเลือดออกสูง (High Bleeding Risk: HAS-BLED ≥ 3) — เชื่อมโยงไปยังแท็บคำนวณแล้ว: กรณี INR 5.0–7.9 พิจารณา ±Vit K1 1 mg oral หรือ ±Admit และแก้ไขปัจจัยเสี่ยงที่แก้ได้ (BP, NSAIDs, แอลกอฮอล์)';
+    document.getElementById('wHighRiskSelect').value = 'yes';
+  } else {
+    badge.className = 'wcds-badge ok';
+    box.className = 'wcds-alert ok';
+    desc.textContent = 'ความเสี่ยงเลือดออกต่ำ–ปานกลาง (HAS-BLED < 3) — ติดตาม INR ตามแนวทางปกติ';
+    document.getElementById('wHighRiskSelect').value = 'no';
+  }
+  wRecalcAll();
+}
+
+function wResetHasBled() {
+  W_HASBLED.forEach(item => { const c = document.getElementById(item.id); if (c) c.checked = false; });
+  wUpdateHasBled();
+}
+
+function wPillSvg(s, isHalf, size = 28) {
+  if (!isHalf) {
+    return `<svg width="${size}" height="${size}" viewBox="0 0 28 28" title="${s.mg} mg เต็มเม็ด" style="display:inline-block;vertical-align:middle;">
+      <circle cx="14" cy="14" r="12" fill="${s.fill}" stroke="${s.stroke}" stroke-width="2"/>
+      <text x="14" y="18.2" text-anchor="middle" font-size="12" font-weight="800" fill="${s.text}">${s.mg}</text>
+    </svg>`;
+  } else {
+    return `<svg width="${size}" height="${size}" viewBox="0 0 28 28" title="${s.mg} mg ครึ่งเม็ด" style="display:inline-block;vertical-align:middle;">
+      <path d="M14,2 A12,12 0 0,0 14,26 Z" fill="${s.fill}" stroke="${s.stroke}" stroke-width="2"/>
+      <line x1="14" y1="2" x2="14" y2="26" stroke="${s.stroke}" stroke-width="1.6" stroke-dasharray="2,2"/>
+      <text x="9.2" y="17.8" text-anchor="middle" font-size="10.5" font-weight="800" fill="${s.text}">½</text>
+    </svg>`;
+  }
+}
+
+function wGetRecommendation(target, inr, oldDose, majorBleed, highRisk) {
+  const r1 = v => Math.round(v * 10) / 10;
+  if (majorBleed) {
+    return {
+      level: 'danger', title: 'ฉุกเฉิน: Major Bleeding with any INR',
+      detail: 'Off WARFARIN, Admit/Refer, Vit K1 10 mg IV + FFP, repeat Vit K1 q 12 hr if needed → restart low dose when INR in target',
+      fu: 'Repeat PT/INR 24–48 hr', minDose: null, maxDose: null, critical: true,
+      shortPlan: 'Major bleeding: off WARFARIN, Admit/Refer, VitK1 10 mg IV + FFP, repeat PT/INR 24-48 hr',
+      vtAction: 'เรียนแพทย์พิจารณา หยุดยา warfarin ทันที ประเมิน Major bleeding และพิจารณา Vitamin K1 10 mg IV + FFP/PCC'
+    };
+  }
+  if (inr >= 8.0) {
+    return {
+      level: 'danger', title: 'INR ≥ 8.0 (No bleeding)',
+      detail: 'Off WARFARIN, Admit, Vit K1 5–10 mg oral x 1 dose → restart low dose warfarin when INR in target',
+      fu: 'Repeat PT/INR 48 hr', minDose: null, maxDose: null, critical: true,
+      shortPlan: 'INR >= 8.0 no bleeding: off WARFARIN, Admit, VitK1 5-10 mg oral x1, repeat PT/INR 48 hr',
+      vtAction: 'เรียนแพทย์พิจารณา Off warfarin, Admit และให้ Vitamin K1 5-10 mg oral x1 repeat PT/INR 48 hr'
+    };
+  }
+  if (inr >= 5.0) {
+    const lo = r1(oldDose * 0.8), hi = r1(oldDose * 0.9);
+    const hrNote = highRisk ? ' [HIGH RISK HAS-BLED ≥ 3: พิจารณา Vit K1 1 mg oral หรือ Admit]' : ' (หาก High risk HAS-BLED ≥ 3 พิจารณา ±Vit K1 1 mg oral / ±Admit)';
+    return {
+      level: 'danger', title: 'INR 5.0 – 7.9 (No bleeding)',
+      detail: `Hold 1–2 days, ลดขนาดยา 10–20% (แนะนำ ${lo} – ${hi} mg/wk)${hrNote}`,
+      fu: 'Repeat PT/INR 48–72 hr (F/U 2–3 days)', minDose: lo, maxDose: hi, critical: false,
+      shortPlan: `INR 5.0-7.9 no bleeding: Hold 1-2 d, decrease 10-20% (${lo}-${hi} mg/wk)${highRisk ? ', high risk +/- VitK1 1 mg oral or Admit' : ''}, repeat PT/INR 48-72 hr`,
+      vtAction: `เรียนแพทย์พิจารณา Hold warfarin 1-2 วัน ลดขนาดยา 10-20% (${lo}-${hi} mg/wk)${highRisk ? ' (High risk พิจารณา VitK1 1 mg oral / Admit)' : ''} และตรวจ PT/INR ซ้ำ 48-72 ชม.`
+    };
+  }
+  if (target === '2.0-3.0') {
+    if (inr < 1.5) {
+      const lo = r1(oldDose * 1.1), hi = r1(oldDose * 1.2);
+      return { level: 'warn', title: 'INR < 1.5 (Target 2.0–3.0)', detail: `เพิ่มขนาดยา 10–20% → แนะนำ ${lo} – ${hi} mg/wk`, fu: 'F/U 1 month', minDose: lo, maxDose: hi, shortPlan: `INR < 1.5 (target 2.0-3.0): increase 10-20% (${lo}-${hi} mg/wk), F/U 1 mo`, vtAction: `เรียนแพทย์พิจารณา เพิ่มขนาดยา warfarin 10-20% (${lo}-${hi} mg/wk) นัดติดตาม 1 เดือน` };
+    }
+    if (inr <= 1.9) {
+      const lo = r1(oldDose * 1.05), hi = r1(oldDose * 1.1);
+      return { level: 'warn', title: 'INR 1.5 – 1.9 (Target 2.0–3.0)', detail: `เพิ่มขนาดยา 5–10% → แนะนำ ${lo} – ${hi} mg/wk`, fu: 'F/U 1–2 months', minDose: lo, maxDose: hi, shortPlan: `INR 1.5-1.9 (target 2.0-3.0): increase 5-10% (${lo}-${hi} mg/wk), F/U 1-2 mo`, vtAction: `เรียนแพทย์พิจารณา เพิ่มขนาดยา warfarin 5-10% (${lo}-${hi} mg/wk) นัดติดตาม 1-2 เดือน` };
+    }
+    if (inr <= 3.0) {
+      return { level: 'ok', title: 'INR 2.0 – 3.0 (อยู่ในช่วงเป้าหมาย)', detail: `Continue same dose → คงขนาดยาเดิม ${oldDose} mg/wk`, fu: 'F/U 3 months', minDose: oldDose, maxDose: oldDose, shortPlan: `INR in target (2.0-3.0): continue same dose (${oldDose} mg/wk), F/U 3 mo`, vtAction: `เรียนแพทย์พิจารณา คงขนาดยา warfarin เดิม (${oldDose} mg/wk) นัดติดตาม 3 เดือน` };
+    }
+    if (inr <= 3.9) {
+      const lo = r1(oldDose * 0.9), hi = r1(oldDose * 0.95);
+      return { level: 'warn', title: 'INR 3.1 – 3.9 (Target 2.0–3.0)', detail: `ลดขนาดยา 5–10% → แนะนำ ${lo} – ${hi} mg/wk`, fu: 'F/U 1–2 months', minDose: lo, maxDose: hi, shortPlan: `INR 3.1-3.9 (target 2.0-3.0): decrease 5-10% (${lo}-${hi} mg/wk), F/U 1-2 mo`, vtAction: `เรียนแพทย์พิจารณา ลดขนาดยา warfarin 5-10% (${lo}-${hi} mg/wk) นัดติดตาม 1-2 เดือน` };
+    }
+    const exact = r1(oldDose * 0.9);
+    return { level: 'danger', title: 'INR 4.0 – 4.9 (Target 2.0–3.0)', detail: `Hold for 1 day และลดขนาดยา 10% → แนะนำ ${exact} mg/wk`, fu: 'F/U 1 month', minDose: r1(exact - 0.5), maxDose: r1(exact + 0.5), shortPlan: `INR 4.0-4.9 (target 2.0-3.0): Hold 1 d, decrease 10% (${exact} mg/wk), F/U 1 mo`, vtAction: `เรียนแพทย์พิจารณา Hold warfarin 1 วัน และลดขนาดยา 10% (~${exact} mg/wk) นัดติดตาม 1 เดือน` };
+  } else {
+    if (inr < 1.5) {
+      const lo = r1(oldDose * 1.1), hi = r1(oldDose * 1.2);
+      return { level: 'warn', title: 'INR < 1.5 (Target 2.5–3.5)', detail: `เพิ่มขนาดยา 10–20% → แนะนำ ${lo} – ${hi} mg/wk`, fu: 'F/U 1 month', minDose: lo, maxDose: hi, shortPlan: `INR < 1.5 (target 2.5-3.5): increase 10-20% (${lo}-${hi} mg/wk), F/U 1 mo`, vtAction: `เรียนแพทย์พิจารณา เพิ่มขนาดยา warfarin 10-20% (${lo}-${hi} mg/wk) นัดติดตาม 1 เดือน` };
+    }
+    if (inr <= 2.4) {
+      const lo = r1(oldDose * 1.05), hi = r1(oldDose * 1.1);
+      return { level: 'warn', title: 'INR 1.5 – 2.4 (Target 2.5–3.5)', detail: `เพิ่มขนาดยา 5–10% → แนะนำ ${lo} – ${hi} mg/wk`, fu: 'F/U 1–2 months', minDose: lo, maxDose: hi, shortPlan: `INR 1.5-2.4 (target 2.5-3.5): increase 5-10% (${lo}-${hi} mg/wk), F/U 1-2 mo`, vtAction: `เรียนแพทย์พิจารณา เพิ่มขนาดยา warfarin 5-10% (${lo}-${hi} mg/wk) นัดติดตาม 1-2 เดือน` };
+    }
+    if (inr <= 3.5) {
+      return { level: 'ok', title: 'INR 2.5 – 3.5 (อยู่ในช่วงเป้าหมาย)', detail: `Continue same dose → คงขนาดยาเดิม ${oldDose} mg/wk`, fu: 'F/U 3 months', minDose: oldDose, maxDose: oldDose, shortPlan: `INR in target (2.5-3.5): continue same dose (${oldDose} mg/wk), F/U 3 mo`, vtAction: `เรียนแพทย์พิจารณา คงขนาดยา warfarin เดิม (${oldDose} mg/wk) นัดติดตาม 3 เดือน` };
+    }
+    if (inr <= 4.5) {
+      const lo = r1(oldDose * 0.9), hi = r1(oldDose * 0.95);
+      return { level: 'warn', title: 'INR 3.6 – 4.5 (Target 2.5–3.5)', detail: `ลดขนาดยา 5–10% → แนะนำ ${lo} – ${hi} mg/wk`, fu: 'F/U 1–2 months', minDose: lo, maxDose: hi, shortPlan: `INR 3.6-4.5 (target 2.5-3.5): decrease 5-10% (${lo}-${hi} mg/wk), F/U 1-2 mo`, vtAction: `เรียนแพทย์พิจารณา ลดขนาดยา warfarin 5-10% (${lo}-${hi} mg/wk) นัดติดตาม 1-2 เดือน` };
+    }
+    const lo = r1(oldDose * 0.9), hi = r1(oldDose * 0.95);
+    return { level: 'danger', title: 'INR 4.6 – 4.9 (Target 2.5–3.5)', detail: `Hold for 1 day และลดขนาดยา 5–10% → แนะนำ ${lo} – ${hi} mg/wk`, fu: 'F/U 1 month', minDose: lo, maxDose: hi, shortPlan: `INR 4.6-4.9 (target 2.5-3.5): Hold 1 d, decrease 5-10% (${lo}-${hi} mg/wk), F/U 1 mo`, vtAction: `เรียนแพทย์พิจารณา Hold warfarin 1 วัน และลดขนาดยา 5-10% (${lo}-${hi} mg/wk) นัดติดตาม 1 เดือน` };
+  }
+}
+
+function wFormatThaiShort(d) {
+  const months = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+  return `${d.getDate()} ${months[d.getMonth()]}`;
+}
+function wFormatThaiFull(d) {
+  return d.toLocaleDateString('th-TH', { year: 'numeric', month: 'short', day: 'numeric', weekday: 'short' });
+}
+
+function wSummarizeRegimenForTag(dayData) {
+  const groups = {};
+  dayData.forEach(d => {
+    let txt = 'หยุดยา';
+    if (d.pills.length) {
+      const m = {};
+      d.pills.forEach(p => { m[p.s.mg] = (m[p.s.mg] || 0) + (p.half ? 0.5 : 1); });
+      txt = Object.entries(m).map(([mg, cnt]) => `war(${mg}) ${cnt}x1`).join(' + ');
+    }
+    if (!groups[txt]) groups[txt] = [];
+    groups[txt].push(d.short);
+  });
+  return Object.entries(groups).map(([reg, days]) => `${reg} (${days.join(' ')})`).join(' | ');
+}
+
+function wBuildA4Html(dayData, totalMgWk, target, inr, fuWeeks) {
+  const ptName = (document.getElementById('wPtName')?.value || '').trim() || '......................................................';
+  const specialNote = (document.getElementById('wPtSpecialNote')?.value || '').trim();
+  const startVal = document.getElementById('wStartDate')?.value;
+  const startDate = startVal ? new Date(startVal + 'T00:00:00') : new Date();
+  startDate.setHours(0,0,0,0);
+
+  const fuDate = new Date(startDate);
+  fuDate.setDate(fuDate.getDate() + fuWeeks * 7);
+
+  const dayBrief = dayData.map(d => {
+    if (!d.pills.length) return '<span class="chk-off">หยุดยา</span>';
+    const grouped = {};
+    d.pills.forEach(p => { grouped[p.s.mg] = (grouped[p.s.mg] || 0) + (p.half ? 0.5 : 1); });
+    return Object.entries(grouped).map(([mg, cnt]) => {
+      const cTxt = cnt === 0.5 ? '½' : (cnt % 1 === 0.5 ? `${Math.floor(cnt)}½` : `${cnt}`);
+      return `${mg}mg×${cTxt}`;
+    }).join(' + ');
+  });
+
+  const stripHtml = dayData.map((d, idx) => {
+    const svgs = d.pills.length
+      ? `<div class="wcds-pill-row">${d.pills.map(p => wPillSvg(p.s, p.half, 30)).join('')}</div>`
+      : `<span class="chk-off-badge">หยุดยา</span>`;
+    return `
+      <div class="wcds-cal-day">
+        <div class="wcds-cal-day-hdr ${d.cls}" style="padding:4px 2px; font-size:0.9rem; font-weight:800;">${d.label}</div>
+        <div class="wcds-cal-day-body">${svgs}</div>
+        <div class="wcds-cal-day-foot" style="font-size:0.8rem; font-weight:800; padding:3px 2px; color:#0f2942;">${dayBrief[idx]}</div>
+      </div>`;
+  }).join('');
+
+  const jsToMonIdx = jsDay => (jsDay === 0 ? 6 : jsDay - 1);
+  const startMonOffset = jsToMonIdx(startDate.getDay());
+  const totalDays = fuWeeks * 7 + 1;
+  const gridStart = new Date(startDate);
+  gridStart.setDate(gridStart.getDate() - startMonOffset);
+
+  const totalCells = Math.ceil((startMonOffset + totalDays) / 7) * 7;
+  const totalRows = totalCells / 7;
+  const isCompact = totalRows > 6;
+  const calPillSize = isCompact ? 21 : 28;
+
+  const dayCellPills = dayData.map(d => {
+    if (!d.pills.length) return '<span class="chk-off-badge">หยุดยา</span>';
+    const sz = d.pills.length >= 4 ? Math.max(15, calPillSize - 4) : calPillSize;
+    return d.pills.map(p => wPillSvg(p.s, p.half, sz)).join('');
+  });
+
+  let rowsHtml = '';
+  for (let r = 0; r < totalRows; r++) {
+    rowsHtml += '<tr>';
+    for (let c = 0; c < 7; c++) {
+      const cellDate = new Date(gridStart);
+      cellDate.setDate(gridStart.getDate() + r * 7 + c);
+      const diffDays = Math.round((cellDate.getTime() - startDate.getTime()) / 86400000);
+      if (diffDays < 0 || diffDays > fuWeeks * 7) {
+        rowsHtml += '<td class="chk-empty"></td>';
+      } else if (diffDays === fuWeeks * 7) {
+        rowsHtml += `<td class="chk-fu-day">
+          <div class="chk-cell-top"><span>${wFormatThaiShort(cellDate)}</span></div>
+          <div style="font-weight:800; color:#92400e; font-size:${isCompact ? '0.78rem' : '0.88rem'}; margin-top:4px; text-align:center; line-height:1.25;">★ วันนัด<br>ตรวจเลือด</div>
+        </td>`;
+      } else {
+        rowsHtml += `<td>
+          <div class="chk-cell-top"><span>${wFormatThaiShort(cellDate)}</span><span class="chk-box"></span></div>
+          <div class="chk-pill-wrap">${dayCellPills[c]}</div>
+          ${dayData[c].pills.length ? `<div class="chk-dose-txt">${dayBrief[c]}</div>` : ''}
+        </td>`;
+      }
+    }
+    rowsHtml += '</tr>';
+  }
+
+  const advList = [];
+  if (document.getElementById('wAdvVeg')?.checked)
+    advList.push('<strong>กินผักใบเขียวสม่ำเสมอ (ไม่ต้องงด):</strong> คะน้า บรอกโคลี ผักบุ้ง ชะอม ตำลึง ในปริมาณใกล้เคียงเดิมทุกสัปดาห์ เพื่อไม่ให้ค่าเลือด INR แกว่ง');
+  if (document.getElementById('wAdvHerb')?.checked)
+    advList.push('<strong>งดเด็ดขาด:</strong> ยาต้ม ยาหม้อ ยาลูกกลอน สมุนไพรแคปซูล/อาหารเสริม (แปะก๊วย โสม กระเทียมสกัด น้ำมันปลา ขมิ้นชัน ฟ้าทะลายโจร กัญชา)');
+  if (document.getElementById('wAdvNsaid')?.checked)
+    advList.push('<strong>งดยาชุดแก้ปวด / กลุ่ม NSAIDs:</strong> ยาแก้ปวดข้อ คลายเส้น ไอบูโพรเฟน (เสี่ยงเลือดออกในกระเพาะสูงมาก)');
+  if (document.getElementById('wAdvFruit')?.checked)
+    advList.push('<strong>เลี่ยงผลไม้/น้ำผลไม้เข้มข้น:</strong> แครนเบอร์รี่ เกรปฟรุต ส้มโอ ทับทิม โกจิเบอร์รี่ (เก๋ากี้)');
+  if (document.getElementById('wAdvKiwi')?.checked)
+    advList.push('<strong>กีวี อะโวคาโด ชาเขียว:</strong> กินปริมาณคงที่ ไม่กินมากกะทันหัน');
+  if (document.getElementById('wAdvAlc')?.checked)
+    advList.push('<strong>งดเครื่องดื่มแอลกอฮอล์ทุกชนิด:</strong> สุรา เบียร์ เหล้าต้ม');
+  if (document.getElementById('wAdvAdhere')?.checked)
+    advList.push('<strong>หากลืมกินยา:</strong> กินทันทีเมื่อนึกได้ในวันเดียวกัน หากข้ามวันให้ข้ามมื้อนั้นไปเลย <strong>ห้ามกินเบิ้ล 2 เท่าเด็ดขาด</strong>');
+
+  const specialHtml = specialNote
+    ? `<div style="margin-bottom:7px; padding:6px 10px; background:#fef3c7; border:1.5px solid #f59e0b; border-left:5px solid #d97706; border-radius:6px; font-weight:800; font-size:0.98rem; color:#92400e;">คำสั่งพิเศษสำหรับคุณ: ${specialNote}</div>`
+    : '';
+
+  return `
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; border-bottom:2.2px solid #0f2942; padding-bottom:6px; margin-bottom:8px;">
+      <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
+        <img src="${MOPH_LOGO_URI}" alt="ตรากระทรวงสาธารณสุข" style="width:52px; height:52px; object-fit:contain;">
+        <div style="width:1.5px; height:38px; background:#cbd5e1;"></div>
+        <img src="${MAETHA_LOGO_URI}" alt="Logo โรงพยาบาลแม่ทา" style="height:48px; width:auto; object-fit:contain;">
+      </div>
+      <div style="text-align:left; flex:1; padding-left:4px;">
+        <div style="font-size:0.86rem; color:#0d4a44; font-weight:800; line-height:1.42; margin-bottom:2px;">กระทรวงสาธารณสุข • กลุ่มงานเภสัชกรรม โรงพยาบาลแม่ทา จังหวัดลำพูน</div>
+        <h2 style="margin:0; font-size:1.16rem; font-weight:800; color:#0f2942; line-height:1.32;">ตารางกินยาวาร์ฟารินประจำตัว &amp; กระดาษเช็คกินยา<br><span style="font-size:1.0rem; color:#0d4a44; white-space:nowrap;">(นำมาด้วยในวันนัด)</span></h2>
+      </div>
+      <div style="text-align:right; font-size:0.82rem; font-weight:700; color:#334155; white-space:nowrap;">
+        <div>พิมพ์เมื่อ: ${wFormatThaiShort(new Date())}</div>
+        <div>แนวทาง รพ.แม่ทา 1 ต.ค. 69</div>
+      </div>
+    </div>
+
+    <div class="a4-card-meta">
+      <div><div class="a4-meta-lbl">ชื่อ-นามสกุลผู้ป่วย</div><div class="a4-meta-val">${ptName}</div></div>
+      <div><div class="a4-meta-lbl">ขนาดยารวมต่อสัปดาห์</div><div class="a4-meta-val" style="color:#1d4ed8;">${Number(totalMgWk.toFixed(2))} mg/สัปดาห์</div></div>
+      <div><div class="a4-meta-lbl">INR วันนี้ / เป้าหมาย</div><div class="a4-meta-val">${inr.toFixed(2)} <span style="white-space:nowrap;">(เป้า ${target})</span></div></div>
+      <div><div class="a4-meta-lbl">วันนัดตรวจเลือดครั้งถัดไป</div><div class="a4-meta-val" style="color:#b45309;">${wFormatThaiFull(fuDate)}</div></div>
+    </div>
+
+    <div class="a4-sec-title">
+      <span>1. รูปเม็ดยาที่ต้องกินในแต่ละวัน (กินวันละ 1 ครั้ง เวลาเดียวกันทุกวัน มักแนะนำก่อนนอน)</span>
+      <span style="font-size:0.86rem; font-weight:800;">½ = หักครึ่งเม็ด</span>
+    </div>
+    <div class="wcds-cal-grid" style="gap:5px;">${stripHtml}</div>
+
+    <div class="a4-sec-title">
+      <span>2. ตารางเช็คกินยาประจำวัน (เทียบสีเม็ดยาและขีดถูก ✓ ในช่อง ☐ ทุกวัน)</span>
+      <span style="font-size:0.86rem; font-weight:800;">ระยะเวลา ${fuWeeks} สัปดาห์ (${fuWeeks * 7} วัน)</span>
+    </div>
+    <table class="chk-cal-tbl ${isCompact ? 'compact' : ''}">
+      <thead><tr><th>จันทร์</th><th>อังคาร</th><th>พุธ</th><th>พฤหัส</th><th>ศุกร์</th><th>เสาร์</th><th>อาทิตย์</th></tr></thead>
+      <tbody>${rowsHtml}</tbody>
+    </table>
+
+    <div class="a4-advice-grid">
+      <div class="a4-advice-box personal">
+        <div class="a4-adv-title" style="color:#0d4a44;">3. คำแนะนำเฉพาะตัวของคุณ<br><span style="white-space:nowrap;">(ผัก • ผลไม้ • สมุนไพร • ยา)</span></div>
+        ${specialHtml}
+        <ul>${advList.map(a => `<li>${a}</li>`).join('')}</ul>
+      </div>
+      <div class="a4-advice-box danger">
+        <div class="a4-adv-title" style="color:#991b1b;">4. อาการเลือดออกอันตราย<br>รีบมา รพ.แม่ทา ทันที!</div>
+        <ul>
+          <li><strong>เลือดกำเดาไหลไม่หยุด</strong> หรือเลือดออกตามไรฟัน<span style="white-space:nowrap;">ผิดปกติ</span></li>
+          <li><strong>จ้ำเลือดเขียวช้ำตามตัว</strong> โดยไม่ได้กระแทก</li>
+          <li><strong>ปัสสาวะสีแดง / สีน้ำล้างเนื้อ</strong> หรืออุจจาระ<span style="white-space:nowrap;">สีดำเหนียว</span></li>
+          <li><strong>อาเจียนเป็นเลือด</strong> ปวดศีรษะรุนแรง หรือ<span style="white-space:nowrap;">แขนขาอ่อนแรง</span></li>
+        </ul>
+        <div style="margin-top:8px; padding:7px 9px; background:#ffffff; border:1.5px solid #dc2626; border-radius:6px; font-weight:800; font-size:0.93rem; color:#991b1b;">
+          ★ แจ้งแพทย์/เภสัชกร/ทันตแพทย์ทุกครั้งว่ากินยาวาร์ฟารินอยู่ และห้ามฉีดยา<span style="white-space:nowrap;">เข้ากล้ามเนื้อ (IM)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="a4-footer">
+      <div>ผลิตสื่อโดย กลุ่มงานเภสัชกรรม โรงพยาบาลแม่ทา จังหวัดลำพูน</div>
+      <div>สอบถามเรื่องยาติดต่อ ห้องจ่ายยาผู้ป่วยนอก (OPD) โรงพยาบาลแม่ทา</div>
+    </div>
+  `;
+}
+
+function wRecalcAll() {
+  const target = document.getElementById('wTargetInr').value;
+  const inr = parseFloat(document.getElementById('wCurrentInr').value) || 0;
+  const oldDose = parseFloat(document.getElementById('wOldDoseWk').value) || 0;
+  const bleedVal = document.getElementById('wMajorBleed').value;
+  const majorBleed = bleedVal === 'yes';
+  const highRisk = document.getElementById('wHighRiskSelect').value === 'yes';
+  const dx = document.getElementById('wDxText').value.trim() || 'AF';
+  const fuWeeks = parseInt(document.getElementById('wFuWeeks').value, 10) || 4;
+
+  const rec = wGetRecommendation(target, inr, oldDose, majorBleed, highRisk);
+  const recBox = document.getElementById('wRecBox');
+  recBox.className = `wcds-alert ${rec.level}`;
+  document.getElementById('wRecTitle').textContent = rec.title;
+  document.getElementById('wRecDetail').textContent = rec.detail;
+  document.getElementById('wRecFu').textContent = `นัดติดตาม: ${rec.fu}`;
+
+  wLastRecMid = (rec.minDose !== null && rec.maxDose !== null)
+    ? Math.round(((rec.minDose + rec.maxDose) / 2) * 2) / 2
+    : 0;
+
+  document.getElementById('wHdrDispense').textContent = `จ่าย (${fuWeeks} wk)`;
+  let totalMgWk = 0;
+  const dayData = W_DAYS.map(d => ({ ...d, pills: [], mg: 0 }));
+
+  W_STRENGTHS.forEach(s => {
+    let tabWk = 0;
+    W_DAYS.forEach((d, dIdx) => {
+      const val = parseFloat(document.getElementById(`wd_${s.mg}_${d.key}`)?.value) || 0;
+      tabWk += val;
+      if (val > 0) {
+        dayData[dIdx].mg += val * s.mg;
+        const full = Math.floor(val);
+        const half = (val - full) >= 0.25;
+        for (let i = 0; i < full; i++) dayData[dIdx].pills.push({ s, half: false });
+        if (half) dayData[dIdx].pills.push({ s, half: true });
+      }
+    });
+    const mgWk = tabWk * s.mg;
+    totalMgWk += mgWk;
+    document.getElementById(`wRowMg_${s.mg}`).textContent = Number(mgWk.toFixed(2));
+    document.getElementById(`wRowTab_${s.mg}`).textContent = Number(tabWk.toFixed(2));
+    document.getElementById(`wRowDisp_${s.mg}`).textContent = Math.ceil(tabWk * fuWeeks);
+  });
+
+  const avgDay = totalMgWk / 7;
+  const pct = oldDose > 0 ? ((totalMgWk - oldDose) / oldDose) * 100 : 0;
+  document.getElementById('wSumDoseWk').textContent = Number(totalMgWk.toFixed(2));
+  document.getElementById('wSumDoseDay').textContent = avgDay.toFixed(2);
+  document.getElementById('wSumPctChange').textContent = (pct > 0 ? '+' : '') + pct.toFixed(1) + '%';
+
+  const dNext = new Date();
+  dNext.setDate(dNext.getDate() + fuWeeks * 7);
+  const thaiDate = wFormatThaiFull(dNext);
+  document.getElementById('wNextFuDate').textContent = thaiDate;
+
+  const cBadge = document.getElementById('wConcordanceBadge');
+  const cDetail = document.getElementById('wConcordanceDetail');
+  let cStatusText = '';
+  if (rec.critical) {
+    cBadge.className = 'wcds-badge danger';
+    cBadge.textContent = 'เคสวิกฤต (Off/Admit)';
+    cDetail.textContent = 'ต้อง Off Warfarin / Admit และให้ Vit K1 ตามแนวทาง รพ.แม่ทา';
+    cStatusText = 'เคสวิกฤต (ต้อง Off Warfarin / Admit / Vit K1)';
+  } else if (totalMgWk >= rec.minDose - 0.01 && totalMgWk <= rec.maxDose + 0.01) {
+    cBadge.className = 'wcds-badge ok';
+    cBadge.textContent = 'สอดคล้องกับแนวทาง';
+    cDetail.textContent = `สั่งจริง ${Number(totalMgWk.toFixed(2))} mg/wk (${pct >= 0 ? '+' : ''}${pct.toFixed(1)}%) อยู่ในช่วงแนะนำ (${rec.minDose}–${rec.maxDose} mg/wk)`;
+    cStatusText = 'สอดคล้องกับแนวทาง รพ.แม่ทา ฉบับ 1 ต.ค. 2569';
+  } else {
+    cBadge.className = 'wcds-badge warn';
+    cBadge.textContent = 'นอกช่วงแนวทาง';
+    cDetail.textContent = `สั่งจริง ${Number(totalMgWk.toFixed(2))} mg/wk (${pct >= 0 ? '+' : ''}${pct.toFixed(1)}%) | แนวทางแนะนำ ${rec.minDose}–${rec.maxDose} mg/wk`;
+    cStatusText = `ปรับนอกช่วงแนวทาง (สั่งจริง ${Number(totalMgWk.toFixed(2))} mg/wk vs แนะนำ ${rec.minDose}-${rec.maxDose} mg/wk)`;
+  }
+
+  document.getElementById('wVisualCalendar').innerHTML = dayData.map(d => {
+    const svgs = d.pills.length
+      ? `<div class="wcds-pill-row">${d.pills.map(p => wPillSvg(p.s, p.half)).join('')}</div>`
+      : `<span style="color:#94a3b8; font-size:0.78rem;">หยุดยา</span>`;
+    return `<div class="wcds-cal-day">
+      <div class="wcds-cal-day-hdr ${d.cls}">${d.label}</div>
+      <div class="wcds-cal-day-body">${svgs}</div>
+      <div class="wcds-cal-day-foot">${Number(d.mg.toFixed(2))} mg</div>
+    </div>`;
+  }).join('');
+
+  const a4Html = wBuildA4Html(dayData, totalMgWk, target, inr, fuWeeks);
+  document.getElementById('wPrintContentInner').innerHTML = a4Html;
+  if (document.getElementById('wPreviewModal')?.classList.contains('open')) {
+    document.getElementById('wPreviewPaperInner').innerHTML = a4Html;
+  }
+
+  const dispSummary = W_STRENGTHS.map(s => {
+    const cnt = parseInt(document.getElementById(`wRowDisp_${s.mg}`).textContent, 10);
+    return cnt > 0 ? `W${s.mg}=${cnt}t` : null;
+  }).filter(Boolean).join(', ');
+
+  const lastV = (document.getElementById('wLastVisit')?.value || '').trim();
+  const adhDiet = (document.getElementById('wAdhDiet')?.value || '').trim();
+  const bleedTxt = bleedVal === 'no' ? 'No bleeding/TE sign' : (bleedVal === 'minor' ? 'Minor bleeding sign' : 'MAJOR BLEEDING (Alert ER!)');
+  const regSummary = wSummarizeRegimenForTag(dayData);
+
+  document.getElementById('wNoteVisitTag').value = [
+    `Case ${dx} Target INR ${target}`,
+    lastV ? `Last visit: ${lastV}` : null,
+    adhDiet || null,
+    bleedTxt,
+    `ตารางยาที่จัด: ${regSummary} (รวม ${Number(totalMgWk.toFixed(2))} mg/wk | จ่าย ${fuWeeks} wk: ${dispSummary || 'Off'})`,
+    `Today INR ${inr.toFixed(2)} (เดิม ${oldDose} mg/wk -> ใหม่ ${Number(totalMgWk.toFixed(2))} mg/wk, ${pct >= 0 ? '+' : ''}${pct.toFixed(1)}%)`,
+    rec.vtAction
+  ].filter(Boolean).join('\n');
+
+  document.getElementById('wNoteAdherence').value =
+    `ใช้ยาวาร์ฟารินถูกต้อง ไม่ลืม = ${oldDose} mg/wk , no sig drug and food interaction (INR ${inr.toFixed(2)}, Target ${target})`;
+  document.getElementById('wNotePlan').value =
+    `INR ${inr.toFixed(2)} (target ${target}) | เดิม ${oldDose} mg/wk -> แนวทาง รพ.แม่ทา: ${rec.shortPlan} | ปรับจริง ${Number(totalMgWk.toFixed(2))} mg/wk (${dispSummary || 'Off'}) นัด ${fuWeeks} wk (${thaiDate})`;
+  document.getElementById('wNotePopup').value =
+    `ผู้ป่วยได้รับยาวาร์ฟาริน (warfarin) โปรดระมัดระวังการใช้ยาร่วมกัน หลีกเลี่ยงการฉีดยาเข้ากล้ามเนื้อ (IM) Dx: ${dx} | Target INR: ${target}`;
+  document.getElementById('wNoteCqi').value =
+    `[Audit แนวทาง รพ.แม่ทา 1 ต.ค. 69] INR=${inr.toFixed(2)} (Target ${target}) | เดิม ${oldDose} -> ใหม่ ${Number(totalMgWk.toFixed(2))} mg/wk (${pct >= 0 ? '+' : ''}${pct.toFixed(1)}%) | ผลประเมิน: ${cStatusText}`;
+}
+
+function wSuggestSmartRegimen() {
+  if (wLastRecMid <= 0) {
+    showToast('เคสนี้แนวทางแนะนำ Off Warfarin จึงไม่จัดตารางยาอัตโนมัติ');
+    wClearDoseTable();
+    return;
+  }
+  const avail = [];
+  if (document.getElementById('wUse5mg').checked) avail.push(5);
+  if (document.getElementById('wUse3mg').checked) avail.push(3);
+  if (document.getElementById('wUse2mg').checked) avail.push(2);
+  if (document.getElementById('wUse1mg').checked) avail.push(1);
+  if (!avail.length) { showToast('กรุณาเลือกความแรงยาอย่างน้อย 1 ขนาด'); return; }
+
+  const targetWk = wLastRecMid;
+  const dailyOptions = [];
+  avail.forEach(mg => {
+    [0, 0.5, 1, 1.5, 2].forEach(tabs => {
+      dailyOptions.push({ mgDay: tabs * mg, pills: { [mg]: tabs }, splitPenalty: (tabs % 1 !== 0 ? 1 : 0) });
+    });
+  });
+  if (avail.includes(3) && avail.includes(1)) {
+    dailyOptions.push({ mgDay: 4, pills: { 3: 1, 1: 1 }, splitPenalty: 0.2 });
+    dailyOptions.push({ mgDay: 2.5, pills: { 3: 0.5, 1: 1 }, splitPenalty: 1.2 });
+  }
+  if (avail.includes(5) && avail.includes(1)) {
+    dailyOptions.push({ mgDay: 6, pills: { 5: 1, 1: 1 }, splitPenalty: 0.2 });
+  }
+
+  const bestByDose = {};
+  dailyOptions.forEach(opt => {
+    const k = opt.mgDay.toFixed(2);
+    if (!bestByDose[k] || opt.splitPenalty < bestByDose[k].splitPenalty) bestByDose[k] = opt;
+  });
+  const opts = Object.values(bestByDose).sort((a, b) => a.mgDay - b.mgDay);
+
+  let bestPlan = null, bestScore = Infinity;
+  for (let i = 0; i < opts.length; i++) {
+    for (let j = i; j < opts.length; j++) {
+      const lo = opts[i], hi = opts[j];
+      if (hi.mgDay - lo.mgDay > 2.0) continue;
+      for (let hiDays = 0; hiDays <= 7; hiDays++) {
+        const loDays = 7 - hiDays;
+        const wk = hiDays * hi.mgDay + loDays * lo.mgDay;
+        const err = Math.abs(wk - targetWk);
+        const splitCost = (hiDays * hi.splitPenalty + loDays * lo.splitPenalty) * 0.04;
+        const diffCost = (hiDays > 0 && loDays > 0 ? 0.05 : 0);
+        const score = err + splitCost + diffCost;
+        if (score < bestScore) { bestScore = score; bestPlan = { lo, hi, hiDays, loDays, wk }; }
+      }
+    }
+  }
+
+  wClearDoseTable(false);
+  if (bestPlan) {
+    const dayOrder = [0, 3, 5, 1, 4, 2, 6];
+    const isHi = Array(7).fill(false);
+    for (let k = 0; k < bestPlan.hiDays; k++) isHi[dayOrder[k]] = true;
+    W_DAYS.forEach((d, idx) => {
+      const chosen = isHi[idx] ? bestPlan.hi : bestPlan.lo;
+      Object.entries(chosen.pills).forEach(([mg, tabs]) => {
+        const inp = document.getElementById(`wd_${mg}_${d.key}`);
+        if (inp) inp.value = tabs;
+      });
+    });
+    wRecalcAll();
+    showToast(`จัดเม็ดยาอัตโนมัติสำเร็จ: ${Number(bestPlan.wk.toFixed(2))} mg/wk (เป้าหมาย ${targetWk} mg/wk)`);
+  }
+}
+
+function wClearDoseTable(doRecalc = true) {
+  W_STRENGTHS.forEach(s => W_DAYS.forEach(d => {
+    const el = document.getElementById(`wd_${s.mg}_${d.key}`);
+    if (el) el.value = 0;
+  }));
+  if (doRecalc) wRecalcAll();
+}
+
+function wResetInputs() {
+  document.getElementById('wTargetInr').value = '2.0-3.0';
+  document.getElementById('wCurrentInr').value = '2.40';
+  document.getElementById('wOldDoseWk').value = '14';
+  document.getElementById('wMajorBleed').value = 'no';
+  document.getElementById('wDxText').value = 'AF';
+  wResetHasBled();
+  wInitDoseTable();
+  wRecalcAll();
+}
+
+function wRenderInteractions() {
+  const q = (document.getElementById('wIntSearch')?.value || '').toLowerCase().trim();
+  const cat = document.getElementById('wIntCatFilter')?.value || 'all';
+  const eff = document.getElementById('wIntEffFilter')?.value || 'all';
+  const filtered = W_INTERACTIONS.filter(item => {
+    if (cat !== 'all' && item.cat !== cat) return false;
+    if (eff !== 'all' && item.effType !== eff) return false;
+    if (q && !(item.name.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q) || item.eff.toLowerCase().includes(q))) return false;
+    return true;
+  });
+  const tbody = document.getElementById('wIntTbody');
+  if (!tbody) return;
+  if (!filtered.length) {
+    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:#64748b; padding:18px;">ไม่พบรายการที่ค้นหา</td></tr>';
+    return;
+  }
+  tbody.innerHTML = filtered.map(item => {
+    const bCls = item.effType === 'inc' ? 'danger' : (item.effType === 'dec' ? 'warn' : 'ok');
+    return `<tr>
+      <td><strong>${item.cat}</strong></td>
+      <td><strong>${item.name}</strong></td>
+      <td><span class="wcds-badge ${bCls}">${item.eff}</span></td>
+      <td>${item.sev}</td>
+      <td>${item.desc}</td>
+    </tr>`;
+  }).join('');
+}
+
+function wOpenPrintPreview() {
+  wRecalcAll();
+  document.getElementById('wPreviewPaperInner').innerHTML = document.getElementById('wPrintContentInner').innerHTML;
+  document.getElementById('wPreviewModal').classList.add('open');
+}
+function wClosePrintPreview() {
+  document.getElementById('wPreviewModal').classList.remove('open');
+}
+function wPrintCalendar() {
+  wRecalcAll();
+  document.body.classList.add('printing-warfarin-a4');
+  setTimeout(() => {
+    window.print();
+    setTimeout(() => document.body.classList.remove('printing-warfarin-a4'), 400);
+  }, 60);
+}
+window.addEventListener('beforeprint', () => {
+  const m1 = document.getElementById('view-mod1');
+  if (m1 && m1.classList.contains('active')) {
+    wRecalcAll();
+    document.body.classList.add('printing-warfarin-a4');
+  }
+});
+window.addEventListener('afterprint', () => {
+  document.body.classList.remove('printing-warfarin-a4');
+});
+
+function initWarfarinModule() {
+  const inp = document.getElementById('wStartDate');
+  if (inp && !inp.value) {
+    const now = new Date();
+    inp.value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  }
+  wInitDoseTable();
+  wInitHasBled();
+  wRenderInteractions();
+  wRecalcAll();
 }
 
 // ==================== MODULE 02: ADR HISTORY + TIMELINE + NARANJO + THAI ALG ====================
@@ -4423,7 +5552,7 @@ function checkUti() {
 
 // ==================== INIT ====================
 buildAdrAlgorithms();
-calcWarfarin();
+initWarfarinModule();
 calcPenfast();
 renderR1();
 calcSchumock();
