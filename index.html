@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="MedSafe RxCDS">
 <meta name="theme-color" content="#0b243b">
-<title>Maetha MedSafe RxCDS v2.1 (8 Modules) — ศูนย์รวมเครื่องมือเภสัชกรรมคลินิก โรงพยาบาลแม่ทา</title>
+<title>Maetha MedSafe RxCDS v2.3 (9 Modules) — ศูนย์รวมเครื่องมือเภสัชกรรมคลินิก โรงพยาบาลแม่ทา</title>
 <style>
   :root {
     --navy: #0b243b;
@@ -139,8 +139,8 @@
   .sec-hdr h2 { font-size: 16.5px; font-weight: 800; color: var(--navy); }
   .sec-hdr span { font-size: 12.5px; color: var(--slate-500); }
 
-  .grid-core { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
-  .grid-safety { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+  .grid-core { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .grid-safety { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
   .mod-card {
     background: #ffffff; border: 1px solid var(--slate-200); border-top: 4px solid var(--emerald);
     border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow);
@@ -166,6 +166,11 @@
   .ic-rose { background: #ffe4e6; color: #be123c; }
   .ic-purple { background: #ede9fe; color: #6d28d9; }
   .ic-teal { background: #ccfbf1; color: #0f766e; }
+  .mod-card.c-crimson { border-top-color: #b91c1c; }
+  .ic-crimson { background: #fee2e2; color: #991b1b; }
+  .had-log-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 6px; }
+  .had-log-tbl th { background: #0f2942; color: #ffffff; padding: 6px 4px; border: 1.4px solid #0f2942; text-align: center; font-weight: 800; }
+  .had-log-tbl td { border: 1.4px solid #94a3b8; height: 24px; padding: 3px 4px; background: #ffffff; }
   /* TB Module 03 Pill & DOT Print Styles */
   .tb-pill-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 10px 0 12px; }
   .tb-pill-card { border: 2px solid #cbd5e1; border-radius: 10px; padding: 10px 10px; background: #f8fafc; text-align: center; }
@@ -484,6 +489,9 @@
     .print-sheet .tb-cal-chk { width: 20px !important; height: 20px !important; border-width: 2.2px !important; }
     .print-sheet .tb-warn-grid { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
     .print-sheet .tb-warn-grid .alert { margin-bottom: 0 !important; font-size: 14.5px !important; line-height: 1.48 !important; padding: 11px 13px !important; }
+    .print-sheet .had-log-tbl { font-size: 12.5px !important; }
+    .print-sheet .had-log-tbl th { padding: 5px 4px !important; }
+    .print-sheet .had-log-tbl td { height: 26px !important; }
     .print-sheet table.data-tbl th, .print-sheet table.data-tbl td { padding: 9px 10px !important; }
     .ps-paren { display: inline-block; white-space: nowrap; }
   .ps-footer-bar {
@@ -526,14 +534,14 @@
         <img data-logo="maetha" src="" alt="โรงพยาบาลแม่ทา" class="logo-mt">
       </div>
       <div>
-        <div class="brand-kicker">MAETHA HOSPITAL • CLINICAL PHARMACY DIGITAL PORTAL (v2.1 • 8 MODULES)</div>
+        <div class="brand-kicker">MAETHA HOSPITAL • CLINICAL PHARMACY DIGITAL PORTAL (v2.3 • 9 MODULES)</div>
         <div class="brand-title">Maetha MedSafe RxCDS</div>
         <div class="brand-sub">ศูนย์รวมเครื่องมือช่วยตัดสินใจทางคลินิก (CDS), HOSxP Visit Tag &amp; สื่อสอนผู้ป่วย — กลุ่มงานเภสัชกรรม โรงพยาบาลแม่ทา</div>
       </div>
     </div>
     <div class="header-badges">
       <div class="pdpa-pill">🛡️ 100% PDPA Safe • Zero Patient Data (ไม่เก็บข้อมูลผู้ป่วย)</div>
-      <div class="meta-pill">HOSxP Visit Tag • TB CDS คลังยาแยกเม็ด • ADR Timeline + Thai Alg • MALA 2569 • PC/iPad/Mobile</div>
+      <div class="meta-pill">HOSxP Visit Tag • TB CDS • 19 ยาน้ำเด็ก • ER HAD IV Pump • MALA 2569 • PC/iPad/Mobile</div>
     </div>
   </div>
 </header>
@@ -541,15 +549,16 @@
 <!-- ==================== QUICK MODULE SWITCHER ==================== -->
 <nav class="module-nav-bar" id="moduleNavBar">
   <div class="module-nav-inner">
-    <button class="mnav-btn home-btn" onclick="openView('home')">🏠 หน้าหลัก (8 Modules)</button>
+    <button class="mnav-btn home-btn" onclick="openView('home')">🏠 หน้าหลัก (9 Modules)</button>
     <button class="mnav-btn" data-nav="mod1" onclick="openView('mod1')">01 Warfarin + Tag</button>
-    <button class="mnav-btn" data-nav="mod2" onclick="openView('mod2')">02 ADR + Timeline + Thai Alg</button>
-    <button class="mnav-btn" data-nav="mod3" onclick="openView('mod3')">03 ยาวัณโรค (TB CDS)</button>
-    <button class="mnav-btn" data-nav="mod4" onclick="openView('mod4')">04 ขนาดยาเด็ก</button>
-    <button class="mnav-btn" data-nav="mod5" onclick="openView('mod5')">05 HAD/LASA &amp; DDI</button>
-    <button class="mnav-btn" data-nav="mod6" onclick="openView('mod6')">06 MTX &amp; การ์ด D/C 3 สี</button>
-    <button class="mnav-btn" data-nav="mod7" onclick="openView('mod7')">07 Renal / MALA 2569</button>
-    <button class="mnav-btn" data-nav="mod8" onclick="openView('mod8')">08 คลังสื่อสอน A4</button>
+    <button class="mnav-btn" data-nav="mod2" onclick="openView('mod2')">02 ADR + Timeline</button>
+    <button class="mnav-btn" data-nav="mod3" onclick="openView('mod3')">03 ยาวัณโรค (TB)</button>
+    <button class="mnav-btn" data-nav="mod4" onclick="openView('mod4')">04 ยาน้ำเด็ก (19)</button>
+    <button class="mnav-btn" data-nav="mod5" onclick="openView('mod5')">05 HAD &amp; IV Pump</button>
+    <button class="mnav-btn" data-nav="mod6" onclick="openView('mod6')">06 Insulin / LASA / DDI</button>
+    <button class="mnav-btn" data-nav="mod7" onclick="openView('mod7')">07 MTX &amp; การ์ด D/C</button>
+    <button class="mnav-btn" data-nav="mod8" onclick="openView('mod8')">08 Renal / MALA</button>
+    <button class="mnav-btn" data-nav="mod9" onclick="openView('mod9')">09 คลังสื่อ A4</button>
   </div>
 </nav>
 
@@ -560,10 +569,10 @@
   <div class="toolbar">
     <div class="search-box">
       <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input type="text" id="homeSearch" placeholder="ค้นหาเครื่องมือ, ยาวัณโรค TB HRZE, TPT, BPaLM, Visit Tag, Timeline, MALA 2569, MTX..." oninput="filterCards()">
+      <input type="text" id="homeSearch" placeholder="ค้นหาเครื่องมือ, HAD IV Pump, Norepinephrine, KCl, ยาวัณโรค TB, ยาน้ำเด็ก 19 รายการ, MALA 2569..." oninput="filterCards()">
     </div>
     <div class="filter-pills">
-      <button class="fpill active" data-filter="all" onclick="setFilter('all', this)">ทั้งหมด (8)</button>
+      <button class="fpill active" data-filter="all" onclick="setFilter('all', this)">ทั้งหมด (9)</button>
       <button class="fpill" data-filter="core" onclick="setFilter('core', this)">Phase 1 (Core)</button>
       <button class="fpill" data-filter="safety" onclick="setFilter('safety', this)">เฝ้าระวัง HAD &amp; ADR</button>
       <button class="fpill" data-filter="calc" onclick="setFilter('calc', this)">คำนวณขนาดยา</button>
@@ -573,7 +582,7 @@
 
   <div class="sec-hdr">
     <h2>เครื่องมือหลักที่ใช้ประจำหน้างาน (Core Clinical Modules — Phase 1)</h2>
-    <span>v2.1 เพิ่ม Module 03 คำนวณยาวัณโรค (คลังยาแยกเม็ด รพ.แม่ทา) + HOSxP Visit Tag + ใบ DOT A4</span>
+    <span>v2.3 ครบ 9 Modules: Warfarin • ADR • TB • 19 ยาน้ำเด็ก • ER HAD IV Pump • LASA/DDI • MTX/D/C • MALA • สื่อ A4</span>
   </div>
   <div class="grid-core">
     <!-- Mod 01 -->
@@ -618,19 +627,7 @@
       <div class="mc-foot"><span class="mc-ha">NTP 2564 • WHO/สธ. 2569</span><button class="mc-btn">เปิดเครื่องมือ →</button></div>
     </div>
 
-    <!-- Mod 07 -->
-    <div class="mod-card c-green" data-cat="core" data-kw="สื่อสอนผู้ป่วย a4 แผ่นพับ sick day mala 2569 sadmans warfarin hypoglycemia แพ้ยา sjs ten พิมพ์" onclick="openView('mod8')">
-      <div class="mc-top">
-        <div class="mc-icon ic-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
-        <span class="status-badge b-live">● พร้อมพิมพ์ A4 (4 ชุด)</span>
-      </div>
-      <div class="mc-num">MODULE 08</div>
-      <div class="mc-title">คลังสื่อสอนผู้ป่วยพร้อมพิมพ์ (A4)</div>
-      <div class="mc-sub" style="color:#047857;">Printable Patient Education Library</div>
-      <div class="mc-desc">แผ่นพับ A4 ฉบับ รพ.แม่ทา อัปเดตการ์ดวันป่วย <strong>Sick Day Rules (กลุ่ม A/B/C ตามคู่มือ สธ. ก.ย. 2569)</strong>, เตือนน้ำตาลต่ำ/หกล้ม, แพ้ยารุนแรง SJS/TEN และ Warfarin</div>
-      <div class="mc-chips"><span class="mc-chip">Sick Day สธ. 2569</span><span class="mc-chip">น้ำตาลต่ำ/หกล้ม</span><span class="mc-chip">แพ้ยา SJS/TEN</span><span class="mc-chip">Warfarin A4</span></div>
-      <div class="mc-foot"><span class="mc-ha">Patient Education • V6 ข้อ 3, 7–8</span><button class="mc-btn">เปิดคลังสื่อ A4 →</button></div>
-    </div>
+
   </div>
 
   <div class="sec-hdr">
@@ -638,52 +635,76 @@
     <span>ต่อยอดจากคู่มือ MALA สธ. ก.ย. 2569 และบทเรียนกรณีศึกษาจริง รพ.แม่ทา</span>
   </div>
   <div class="grid-safety">
-    <div class="mod-card c-sky" data-cat="calc" data-kw="pediatric เด็ก น้ำหนัก ยาน้ำ paracetamol ibuprofen amoxicillin" onclick="openView('mod4')">
+    <div class="mod-card c-sky" data-cat="calc" data-kw="pediatric เด็ก น้ำหนัก อายุ ยาน้ำ 19 รายการ รพ.เด็ก qsnich paracetamol ibuprofen amoxicillin amoxiclav dicloxacillin erythromycin oseltamivir nystatin albendazole cpm cetirizine guaifenesin salbutamol domperidone hyoscine simethicone ferrous lactulose multivitamin" onclick="openView('mod4')">
       <div class="mc-top">
         <div class="mc-icon ic-sky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M6 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M19 8v6"/><path d="M16 11h6"/></svg></div>
-        <span class="status-badge b-ready">● พร้อมใช้งาน</span>
+        <span class="status-badge b-new">★ ครบ 19 ยาน้ำจริง รพ.แม่ทา</span>
       </div>
       <div class="mc-num">MODULE 04</div>
-      <div class="mc-title">คำนวณขนาดยาเด็ก</div>
-      <div class="mc-sub" style="color:#0369a1;">Pediatric Dose Calculator</div>
-      <div class="mc-desc">กรอกน้ำหนักตัว (kg) → คำนวณขนาดยาน้ำ mL/ครั้ง พร้อมระบบเตือนเพดานขนาดยาสูงสุด (Max Dose Ceiling) สำหรับ OPD/ER</div>
-      <div class="mc-foot"><span class="mc-ha">HA ข้อ 55 • OPD/ER</span><button class="mc-btn btn-sm">เปิดใช้ →</button></div>
+      <div class="mc-title">คำนวณขนาดยาเด็ก (19 รายการ)</div>
+      <div class="mc-sub" style="color:#0369a1;">คลังจริง รพ.แม่ทา • อ้างอิง รพ.เด็ก (QSNICH)</div>
+      <div class="mc-desc">คำนวณ mL/ครั้ง &amp; จำนวนขวดตามอายุ–น้ำหนัก–ข้อบ่งชี้ครบ <strong>19 ยาน้ำจริง รพ.แม่ทา</strong> (รวม Oseltamivir 6 mg/mL, Ferrous, GG 100/5) + Max Dose &amp; HOSxP Visit Tag</div>
+      <div class="mc-foot"><span class="mc-ha">QSNICH • HA ข้อ 55 • OPD/ER</span><button class="mc-btn btn-sm">เปิดใช้ →</button></div>
     </div>
 
-    <div class="mod-card c-amber" data-cat="safety" data-kw="insulin had lasa ddi fluoxetine double bzd diazepam lorazepam ofloxacin visit tag hosxp" onclick="openView('mod5')">
+    <div class="mod-card c-crimson" data-cat="core calc safety" data-kw="had high alert drug iv pump infusion norepinephrine levophed adrenaline dopamine nicardipine nitroglycerin ntg kcl phenytoin amiodarone mgso4 extravasation antidote injectable stability ptc v6" onclick="openView('mod5')">
+      <div class="mc-top">
+        <div class="mc-icon ic-crimson"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+        <span class="status-badge b-new">★ ใหม่! ER/IPD &amp; PTC</span>
+      </div>
+      <div class="mc-num">MODULE 05</div>
+      <div class="mc-title">High-Alert Drugs &amp; IV Pump</div>
+      <div class="mc-sub" style="color:#991b1b;">คำนวณอัตราหยด • 17 ยา HAD • Extravasation • A4</div>
+      <div class="mc-desc">คำนวณ <strong>IV Pump 2 ทิศทาง (Dose ↔ mL/hr)</strong> ตรงสูตรผสม รพ.แม่ทา, คู่มือ 17 ยา HAD + Y-Site + Extravasation/Antidote + ยาฉีด 2567 &amp; พิมพ์ใบ Monitor 1 หน้า A4</div>
+      <div class="mc-foot"><span class="mc-ha">PTC • V6 ข้อ 5–6, 8</span><button class="mc-btn btn-sm">เปิดใช้ →</button></div>
+    </div>
+
+    <div class="mod-card c-amber" data-cat="safety" data-kw="insulin had lasa ddi fluoxetine double bzd diazepam lorazepam ofloxacin visit tag hosxp" onclick="openView('mod6')">
       <div class="mc-top">
         <div class="mc-icon ic-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2l4 4"/><path d="M19 9L8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="M9 11l4 4"/><path d="M5 19l-3 3"/></svg></div>
         <span class="status-badge b-new">★ + Visit Tag แพทย์</span>
       </div>
-      <div class="mc-num">MODULE 05</div>
-      <div class="mc-title">Insulin, HAD, LASA &amp; DDI</div>
+      <div class="mc-num">MODULE 06</div>
+      <div class="mc-title">Insulin, LASA &amp; Major DDI</div>
       <div class="mc-sub" style="color:#b45309;">Safety, Duplication &amp; Visit Tag</div>
       <div class="mc-desc">เช็ก Major DDI, Double BZD, CNS/QT Alert พร้อมสร้าง <strong>HOSxP Visit Tag</strong> สื่อสารแพทย์, คู่ยา LASA/HAD และ Insulin Basal-Bolus</div>
       <div class="mc-foot"><span class="mc-ha">HA 53–56 • V6 ข้อ 5–6, 8</span><button class="mc-btn btn-sm">เปิดใช้ →</button></div>
     </div>
 
-    <div class="mod-card c-rose" data-cat="safety" data-kw="mtx methotrexate weekly การ์ดแดง discharge card 3 สี hold list restart rule วันหยุด" onclick="openView('mod6')">
+    <div class="mod-card c-rose" data-cat="safety" data-kw="mtx methotrexate weekly การ์ดแดง discharge card 3 สี hold list restart rule วันหยุด" onclick="openView('mod7')">
       <div class="mc-top">
         <div class="mc-icon ic-rose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M9 16l2 2 4-4"/></svg></div>
         <span class="status-badge b-ready">● พร้อมพิมพ์การ์ด</span>
       </div>
-      <div class="mc-num">MODULE 06</div>
+      <div class="mc-num">MODULE 07</div>
       <div class="mc-title">MTX Weekly &amp; D/C Card</div>
       <div class="mc-sub" style="color:#be123c;">การ์ดแดง MTX &amp; Traffic-Light D/C</div>
       <div class="mc-desc">พิมพ์ใบสรุปยากลับบ้าน 3 สี (ระบุ <strong>Restart Rule 4 จุด</strong> ของ Hold List) + การ์ดสีแดงเตือนยารายสัปดาห์ MTX / Alendronate</div>
       <div class="mc-foot"><span class="mc-ha">HA 55–56 • Weekend Safety</span><button class="mc-btn btn-sm">เปิดใช้ →</button></div>
     </div>
 
-    <div class="mod-card c-purple" data-cat="calc safety" data-kw="rdu renal egfr crcl mala 2569 pre-mala anion gap metformin sick day group a b c restart rule visit tag" onclick="openView('mod7')">
+    <div class="mod-card c-purple" data-cat="calc safety" data-kw="rdu renal egfr crcl mala 2569 pre-mala anion gap metformin sick day group a b c restart rule visit tag" onclick="openView('mod8')">
       <div class="mc-top">
         <div class="mc-icon ic-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
         <span class="status-badge b-new">★ MALA สธ. ก.ย. 2569</span>
       </div>
-      <div class="mc-num">MODULE 07</div>
+      <div class="mc-num">MODULE 08</div>
       <div class="mc-title">RDU, Renal &amp; MALA 2569</div>
       <div class="mc-sub" style="color:#6d28d9;">eGFR • Pre-MALA • กลุ่ม A/B/C • Visit Tag</div>
       <div class="mc-desc">คัดกรอง Pre-MALA 30 นาที + <strong>Sick Day Rules 3 กลุ่ม (A/B/C) &amp; Restart Rule ตามคู่มือ สธ. ก.ย. 2569</strong> + Prime Q 4 ข้อ + HOSxP Visit Tag</div>
       <div class="mc-foot"><span class="mc-ha">WPSD 2026 • V6 ข้อ 10</span><button class="mc-btn btn-sm">เปิดใช้ →</button></div>
+    </div>
+
+    <div class="mod-card c-green" data-cat="core" data-kw="สื่อสอนผู้ป่วย a4 แผ่นพับ sick day mala 2569 sadmans warfarin hypoglycemia แพ้ยา sjs ten พิมพ์" onclick="openView('mod9')">
+      <div class="mc-top">
+        <div class="mc-icon ic-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+        <span class="status-badge b-live">● พร้อมพิมพ์ A4 (4 ชุด)</span>
+      </div>
+      <div class="mc-num">MODULE 09</div>
+      <div class="mc-title">คลังสื่อสอนผู้ป่วยพร้อมพิมพ์ (A4)</div>
+      <div class="mc-sub" style="color:#047857;">Printable Patient Education Library</div>
+      <div class="mc-desc">แผ่นพับ A4 ฉบับ รพ.แม่ทา อัปเดตการ์ดวันป่วย <strong>Sick Day Rules (กลุ่ม A/B/C ตามคู่มือ สธ. ก.ย. 2569)</strong>, เตือนน้ำตาลต่ำ/หกล้ม, แพ้ยารุนแรง SJS/TEN และ Warfarin</div>
+      <div class="mc-foot"><span class="mc-ha">Patient Ed • V6 ข้อ 3, 7–8</span><button class="mc-btn btn-sm">เปิดคลัง A4 →</button></div>
     </div>
   </div>
 </section>
@@ -883,7 +904,7 @@
     <div class="print-sheet">
       <div class="ps-header">
         <div>
-          <div style="font-size:11px;font-weight:700;color:#1d4ed8;">แบบสรุปเหตุการณ์การเกิดอาการไม่พึงประสงค์จากยาตามช่วงเวลา • โรงพยาบาลแม่ทา</div>
+          <div style="font-size:11.5px;font-weight:800;color:#0d4a44;">แบบสรุปเหตุการณ์การเกิดอาการไม่พึงประสงค์จากยาตามช่วงเวลา • โรงพยาบาลแม่ทา</div>
           <div style="font-size:18px;font-weight:800;color:#0b243b;line-height:1.3;">Drug–Symptom Visual Timeline &amp; ตารางอุบัติการณ์ยาที่สงสัย <span class="ps-paren">(% DIH)</span></div>
         </div>
         <div class="ps-logos"><img data-logo="moph" src="" class="l1" alt="สธ."><img data-logo="maetha" src="" class="l2" alt="รพ.แม่ทา"></div>
@@ -1369,16 +1390,16 @@
     <div class="print-sheet" id="tbDotPrintSheet">
       <div class="ps-header">
         <div>
-          <div style="font-size:12.5px;font-weight:800;color:#0f766e;">กลุ่มงานเภสัชกรรม โรงพยาบาลแม่ทา จังหวัดลำพูน • คลังยาแยกเม็ดมาตรฐาน NTP</div>
-          <div style="font-size:20.5px;font-weight:800;color:#0b243b;line-height:1.28;">ตารางกินยาวัณโรคประจำวัน &amp; ใบเช็คกินยา<br><span class="ps-paren" style="font-size:17px;color:#0f766e;">(นำมาด้วยทุกวันนัด)</span></div>
+          <div style="font-size:12.5px;font-weight:800;color:#0d4a44;">กลุ่มงานเภสัชกรรม โรงพยาบาลแม่ทา จังหวัดลำพูน • คลังยาแยกเม็ดมาตรฐาน NTP</div>
+          <div style="font-size:20.5px;font-weight:800;color:#0b243b;line-height:1.28;">ตารางกินยาวัณโรคประจำวัน &amp; ใบเช็คกินยา<br><span class="ps-paren" style="font-size:17px;color:#0d4a44;">(นำมาด้วยทุกวันนัด)</span></div>
         </div>
         <div class="ps-logos"><img data-logo="moph" src="" class="l1" alt="สธ."><img data-logo="maetha" src="" class="l2" alt="รพ.แม่ทา"></div>
       </div>
 
-      <div style="display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:8px;background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:8px;padding:8px 12px;margin-bottom:10px;font-size:13.5px;">
-        <div><strong>ชื่อ–สกุลผู้ป่วย:</strong> ...............................................</div>
-        <div><strong>สูตร / น้ำหนัก:</strong> <span id="dotMetaReg" style="color:#0f766e;font-weight:800;">-</span></div>
-        <div><strong>วันนัดติดตาม:</strong> .............................</div>
+      <div style="display:grid;grid-template-columns:1.38fr 1.12fr 1fr;gap:8px;background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:8px;padding:8px 12px;margin-bottom:10px;font-size:13px;align-items:center;">
+        <div style="white-space:nowrap;"><strong>ชื่อ–สกุลผู้ป่วย:</strong> ......................................</div>
+        <div><strong>สูตร / น้ำหนัก:</strong> <span id="dotMetaReg" style="color:#0d4a44;font-weight:800;">-</span></div>
+        <div style="white-space:nowrap;"><strong>วันนัดติดตาม:</strong> ........................</div>
       </div>
 
       <div style="font-size:14px;font-weight:800;color:#0b243b;margin-bottom:4px;">1. รายการยาวัณโรคที่ต้องกิน (กินพร้อมกันวันละ 1 ครั้ง ก่อนอาหาร 30–60 นาที หรือก่อนนอน — ห้ามขาดยา!)</div>
@@ -1392,19 +1413,19 @@
 
       <div class="tb-warn-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
         <div class="alert alert-green" style="margin-bottom:0;font-size:13.5px;">
-          <strong>🟠 อาการปกติไม่ต้องตกใจหยุดยา (จากยา Rifampicin):</strong>
+          <strong>🟠 อาการปกติไม่ต้องตกใจหยุดยา<br><span class="ps-paren">(จากยา Rifampicin)</span></strong>
           <ul style="padding-left:18px;margin-top:4px;">
-            <li><strong>ปัสสาวะ เหงื่อ หรือน้ำตาจะเป็นสีส้ม/แดง</strong> เป็นอาการปกติของยา ไม่เป็นอันตราย <strong>ห้ามหยุดยาเอง</strong></li>
+            <li><strong>ปัสสาวะ เหงื่อ หรือน้ำตาจะเป็นสีส้ม/แดง</strong> เป็นอาการปกติ ไม่เป็นอันตราย <strong style="white-space:nowrap;">ห้ามหยุดยาเอง</strong></li>
             <li>กินยาให้ตรงเวลาสม่ำเสมอครบตามแพทย์สั่ง เพื่อให้หายขาดและไม่เกิดเชื้อดื้อยา</li>
             <li>งดเครื่องดื่มแอลกอฮอล์ ยาสมุนไพร ยาต้ม ยาหม้อ ตลอดช่วงการรักษา</li>
           </ul>
         </div>
         <div class="alert alert-red" style="margin-bottom:0;font-size:13.5px;">
-          <strong>🚨 4 อาการอันตราย — หยุดยาและรีบมา รพ.แม่ทา ทันที!:</strong>
+          <strong>🚨 4 อาการอันตราย<br>หยุดยาและรีบมา รพ.แม่ทา ทันที!</strong>
           <ul style="padding-left:18px;margin-top:4px;">
             <li><strong>ตัวเหลือง ตาเหลือง</strong> หรือปัสสาวะสีเข้มคล้ายซีอิ๊ว (ตับอักเสบ)</li>
             <li><strong>คลื่นไส้ อาเจียนรุนแรง</strong> เบื่ออาหารมาก ปวดจุกแน่นใต้ชายโครงขวา</li>
-            <li><strong>ตามัว มองไม่ชัด</strong> หรือมองเห็นสีเขียว–แดงเพี้ยน (จากยา Ethambutol)</li>
+            <li><strong>ตามัว มองไม่ชัด</strong> หรือมองเห็นสีเขียว–แดงเพี้ยน <span class="ps-paren">(จากยา Ethambutol)</span></li>
             <li><strong>ผื่นคันขึ้นทั่วตัว</strong> ไข้สูง ปากเปื่อย/ตาแดง หรือชามือชาเท้ามาก</li>
           </ul>
         </div>
@@ -1422,46 +1443,359 @@
 <section id="view-mod4" class="view-section">
   <div class="mod-banner" style="border-left-color:#0284c7;">
     <div>
-      <h2>MODULE 04: คำนวณขนาดยาเด็ก (Pediatric Dose Calculator — OPD/ER)</h2>
-      <p>กรอกน้ำหนักตัว (kg) คำนวณขนาดยาน้ำ mL/ครั้ง พร้อมล็อกเพดานขนาดยาสูงสุด (Max Adult Dose Cap)</p>
+      <h2>MODULE 04: คำนวณขนาดยาน้ำเด็ก (ครบ 19 รายการจริง คลังยา รพ.แม่ทา)</h2>
+      <p>อ้างอิงขนาดยาและเพดานความปลอดภัยจาก <strong>กลุ่มงานเภสัชกรรม สถาบันสุขภาพเด็กแห่งชาติมหาราชินี (QSNICH)</strong> (UpToDate Pediatric 2024–2026 / BNF for Children 2020–2021 / Neofax) • ปรับคำนวณ mL ตรงตามความแรงจริงในคลัง รพ.แม่ทา 100%</p>
+    </div>
+    <button class="btn btn-outline no-print" onclick="openView('home')">← กลับหน้าหลัก</button>
+  </div>
+
+  <div class="sub-tabs no-print">
+    <button class="stab-btn active" onclick="switchSubTab('mod4','m4-calc',this)">1. คำนวณละเอียดรายยา (อายุ + น้ำหนัก + ข้อบ่งชี้ + Visit Tag)</button>
+    <button class="stab-btn" onclick="switchSubTab('mod4','m4-all19',this)">2. ตารางรวมเร็วครบทั้ง 19 ยาน้ำเด็ก รพ.แม่ทา</button>
+  </div>
+
+  <!-- Sub 4.1: Detailed Single-Drug Calculator -->
+  <div id="m4-calc" class="sub-panel active">
+    <div class="alert alert-blue" style="margin-bottom:14px;">
+      <strong>🏥 แจ้งเตือนความแรงเฉพาะคลัง รพ.แม่ทา (เทียบตาราง รพ.เด็ก):</strong>
+      <code>Paracetamol 120 mg/5 mL</code> &amp; <code>Amoxicillin 125 mg/5 mL</code> (มีเฉพาะความแรงเดียว) •
+      <strong>Oseltamivir = <code>6 mg/mL</code></strong> <em>(รพ.เด็ก 10)</em> •
+      <strong>Guaifenesin = <code>100 mg/5 mL</code></strong> <em>(รพ.เด็ก 50 — เข้มข้น 2 เท่า!)</em> •
+      <strong>Ferrous fumarate = <code>15 mg Elemental Fe / 0.6 mL</code></strong> <em>(45 mg salt / 0.6 mL)</em>
+    </div>
+
+    <div class="panel-grid-2">
+      <div class="box">
+        <h3>1) ข้อมูลเด็ก &amp; เลือกรายการยาในคลัง รพ.แม่ทา (Zero Patient Data)</h3>
+        <div class="form-row-3">
+          <div class="field"><label>น้ำหนักตัว (kg) *</label><input type="number" id="pedWt" step="0.1" min="1.5" max="90" value="15" oninput="calcPedDetail();calcPedsAll();"></div>
+          <div class="field"><label>อายุ</label><input type="number" id="pedAgeVal" step="0.5" min="0.5" max="18" value="4" oninput="calcPedDetail();calcPedsAll();"></div>
+          <div class="field"><label>หน่วยอายุ</label>
+            <select id="pedAgeUnit" onchange="calcPedDetail();calcPedsAll();">
+              <option value="yr" selected>ปี (Years)</option>
+              <option value="mo">เดือน (Months)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field" style="margin-bottom:11px;">
+          <label>เลือกรายการยาน้ำเด็ก (คลังจริง รพ.แม่ทา 19 รายการ)</label>
+          <select id="pedDrugSel" onchange="onPedDrugChange()"></select>
+        </div>
+
+        <div class="form-row">
+          <div class="field"><label>ข้อบ่งชี้ / ขนาดตามแนวทาง รพ.เด็ก (QSNICH)</label>
+            <select id="pedIndSel" onchange="calcPedDetail()"></select>
+          </div>
+          <div class="field"><label>ระยะเวลาจ่ายยา (วัน — คำนวณจำนวนขวด)</label>
+            <input type="number" id="pedDays" min="1" max="90" value="5" oninput="calcPedDetail()">
+          </div>
+        </div>
+
+        <div id="pedExtraOpt" style="margin-bottom:10px;"></div>
+
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
+          <button class="btn btn-outline" style="font-size:12px;padding:5px 10px;" onclick="loadPedPreset(8,8,'mo','oseltamivir')">ทารก 8 ด. (8 กก.) Oseltamivir</button>
+          <button class="btn btn-outline" style="font-size:12px;padding:5px 10px;" onclick="loadPedPreset(14,3,'yr','amox')">เด็ก 3 ปี (14 กก.) Amox</button>
+          <button class="btn btn-outline" style="font-size:12px;padding:5px 10px;" onclick="loadPedPreset(18,5,'yr','paracetamol')">เด็ก 5 ปี (18 กก.) Para</button>
+          <button class="btn btn-outline" style="font-size:12px;padding:5px 10px;" onclick="loadPedPreset(26,8,'yr','gg')">เด็ก 8 ปี (26 กก.) GG 100/5</button>
+          <button class="btn btn-outline" style="font-size:12px;padding:5px 10px;" onclick="loadPedPreset(10,1,'yr','ferrous')">เด็ก 1 ปี (10 กก.) Ferrous</button>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3>2) ผลคำนวณขนาดยา, ปริมาตร mL จริง &amp; เพดานความปลอดภัย</h3>
+        <div id="pedDetailOut"></div>
+      </div>
+    </div>
+
+    <div class="box">
+      <h3>3) ข้อความ HOSxP Visit Tag ปรึกษาแพทย์ / บันทึกตรวจสอบขนาดยาเด็ก</h3>
+      <div class="vt-box">
+        <div class="vt-head">
+          <span>🏥 HOSxP Visit Tag — Pediatric Dose Check (อ้างอิง QSNICH &amp; คลังยา รพ.แม่ทา)</span>
+          <button class="btn btn-green" style="padding:5px 11px;font-size:12px;" onclick="copyById('pedVisitTag','คัดลอก HOSxP Visit Tag (ยาเด็ก) เรียบร้อย')">📋 คัดลอกลง HOSxP</button>
+        </div>
+        <textarea id="pedVisitTag" class="vt-area" style="min-height:115px;"></textarea>
+      </div>
     </div>
   </div>
-  <div class="box">
-    <div class="form-row-3">
-      <div class="field"><label>น้ำหนักตัวเด็ก (kg) *</label><input type="number" id="pedWt" step="0.1" min="2" max="80" value="15" oninput="calcPeds()"></div>
-      <div class="field"><label>กลุ่มยา</label>
-        <select id="pedCat" onchange="calcPeds()">
-          <option value="all">แสดงทุกกลุ่มยา</option>
-          <option value="fever">ลดไข้ / แก้ปวด</option>
-          <option value="abx">ยาปฏิชีวนะ (Antibiotics)</option>
-          <option value="symp">แก้แพ้ / ขยายหลอดลม</option>
-        </select>
+
+  <!-- Sub 4.2: Quick All-19 Formulary Table -->
+  <div id="m4-all19" class="sub-panel">
+    <div class="box">
+      <div class="form-row-3">
+        <div class="field"><label>กลุ่มยา (คลัง รพ.แม่ทา 19 รายการ)</label>
+          <select id="pedCat" onchange="calcPedsAll()">
+            <option value="all">แสดงทั้งหมด (19 รายการ)</option>
+            <option value="abx">ยาฆ่าเชื้อ / ต้านไวรัส / พยาธิ (7 รายการ)</option>
+            <option value="resp">ลดไข้ / แก้ปวด / ทางเดินหายใจ-แก้แพ้ (6 รายการ)</option>
+            <option value="gi">ทางเดินอาหาร &amp; วิตามิน/ธาตุเหล็ก (6 รายการ)</option>
+          </select>
+        </div>
+        <div class="field"><label>ค้นหาชื่อยา</label>
+          <input type="text" id="pedSearch" placeholder="พิมพ์ชื่อยา เช่น Oseltamivir, Amox, CPM..." oninput="calcPedsAll()">
+        </div>
+        <div class="field"><label>ข้อมูลเด็กปัจจุบัน (ซิงค์จากแท็บ 1)</label>
+          <div id="pedAllSummary" style="font-size:13px;font-weight:700;color:#0369a1;background:#f0f9ff;padding:8px 11px;border-radius:8px;border:1px solid #bae6fd;">-</div>
+        </div>
       </div>
-      <div class="field"><label>หมายเหตุ</label>
-        <div style="font-size:12.5px;color:#0369a1;background:#f0f9ff;padding:7px 10px;border-radius:8px;border:1px solid #bae6fd;">อ้างอิง BNFc / Lexicomp — ตรวจสอบความแรงตามบัญชียา รพ.แม่ทา ทุกครั้ง</div>
+      <div class="table-scroll">
+        <table class="data-tbl">
+          <thead><tr><th>รายการยา &amp; ความแรงจริง รพ.แม่ทา</th><th>ขนาดมาตรฐาน (QSNICH)</th><th>ขนาดคำนวณ/ครั้ง</th><th>ปริมาตรป้อนจริง (mL)</th><th>ความถี่ / ข้อควรระวังสำคัญ</th><th>รายละเอียด</th></tr></thead>
+          <tbody id="pedTableBody"></tbody>
+        </table>
       </div>
-    </div>
-    <div class="table-scroll">
-      <table class="data-tbl">
-        <thead><tr><th>รายการยา (ความแรงมาตรฐาน)</th><th>ขนาดเป้าหมาย</th><th>ขนาด/ครั้ง (mg)</th><th>ปริมาตร/ครั้ง (mL)</th><th>ความถี่ &amp; คำเตือน</th></tr></thead>
-        <tbody id="pedTableBody"></tbody>
-      </table>
     </div>
   </div>
 </section>
 
-<!-- ==================== MODULE 05: INSULIN, HAD, LASA & MAJOR DDI ==================== -->
+<!-- ==================== MODULE 05: HIGH-ALERT DRUGS (HAD) & IV ADMINISTRATION CDS ==================== -->
 <section id="view-mod5" class="view-section">
+  <div class="mod-banner" style="border-left-color:#b91c1c;">
+    <div>
+      <h2>MODULE 05: High-Alert Drugs (HAD) &amp; IV Administration CDS (ER / IPD / PTC)</h2>
+      <p>สูตรผสมจริง รพ.แม่ทา + ปิดช่องว่าง PTC ครบ <strong>17 ยา HAD ฉีด</strong> • คำนวณอัตราหยด IV Pump 2 ทิศทาง • Extravasation &amp; Antidote • คู่มือยาฉีด 2567 &amp; ใบ ER/IPD Monitor 1 หน้า A4</p>
+    </div>
+    <button class="btn btn-outline no-print" onclick="openView('home')">← กลับหน้าหลัก</button>
+  </div>
+
+  <div class="sub-tabs no-print">
+    <button class="stab-btn active" onclick="switchSubTab('mod5','had-pump',this)">1. คำนวณอัตราหยด IV Pump (9 ยาวิกฤต)</button>
+    <button class="stab-btn" onclick="switchSubTab('mod5','had-mon',this)">2. คู่มือ 17 ยา HAD, Y-Site &amp; พิมพ์ใบ A4</button>
+    <button class="stab-btn" onclick="switchSubTab('mod5','had-extrav',this)">3. Extravasation &amp; Antidote ฉุกเฉิน</button>
+    <button class="stab-btn" onclick="switchSubTab('mod5','had-inj',this)">4. คู่มือบริหารยาฉีด &amp; ความคงตัว (2567)</button>
+    <button class="stab-btn" onclick="switchSubTab('mod5','had-dc',this)">5. Double-Check (V6) &amp; HOSxP / Refer Note</button>
+  </div>
+
+  <!-- Sub 5.1: 2-Way IV Infusion Pump Calculator -->
+  <div id="had-pump" class="sub-panel active">
+    <div class="panel-grid-2">
+      <div class="box">
+        <h3>1) เลือกยา HAD สูตรผสมจริง รพ.แม่ทา &amp; กรอกพารามิเตอร์</h3>
+        <div class="field" style="margin-bottom:11px;">
+          <label>รายการยา HAD ฉุกเฉิน (ER / IPD)</label>
+          <select id="hadDrugSel" onchange="onHadDrugChange()">
+            <optgroup label="Vasopressors &amp; Inotropes (สูตร ER รพ.แม่ทา)">
+              <option value="ne" selected>Norepinephrine (Levophed) 4 mg/4 mL — 4:100 หรือ 8:100 D5W</option>
+              <option value="epi">Adrenaline (Epinephrine) 1 mg/1 mL — 6:100 หรือ 12:100 NSS/D5W</option>
+              <option value="dopa">Dopamine 250 mg/10 mL — 1:1 หรือ 2:1 D5W</option>
+            </optgroup>
+            <optgroup label="Antihypertensive &amp; Vasodilator (สูตร ER รพ.แม่ทา)">
+              <option value="nicar">Nicardipine 10 mg/10 mL — 20 mg + NSS 80 mL (0.2 mg/mL)</option>
+              <option value="ntg">Nitroglycerin (NTG) 50 mg/10 mL — 50 mg + NSS 115 mL (400 mcg/mL)</option>
+            </optgroup>
+            <optgroup label="Electrolyte, Anticonvulsant &amp; Antiarrhythmic (ER + PTC)">
+              <option value="kcl">Potassium Chloride (KCl) 20 mEq/10 mL — เช็ก mEq/L &amp; mEq/hr</option>
+              <option value="pheny">Phenytoin 250 mg/5 mL — Loading 10–15 mg/kg in NSS 100 mL</option>
+              <option value="amio">Amiodarone 150 mg/3 mL — สูตร 3 Phase (D5W เท่านั้น)</option>
+              <option value="mgso4">Magnesium Sulfate 50% (1 g/2 mL) — Eclampsia / HypoMg</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <div id="hadDynInputs"></div>
+
+        <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-navy" onclick="goHadTab('had-mon')">🖨️ ไปพิมพ์ใบ ER/IPD Monitor 1 หน้า A4 →</button>
+          <button class="btn btn-outline" onclick="goHadTab('had-dc')">📝 ไป Double-Check &amp; HOSxP/Refer</button>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3>2) ผลคำนวณอัตราหยด, เกณฑ์ Notify &amp; คำเตือนความปลอดภัย</h3>
+        <div id="hadPumpOut"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sub 5.2: Unified 17-HAD Monitor + Y-Site + 1-Page A4 ER/IPD HAD Monitoring Form -->
+  <div id="had-mon" class="sub-panel">
+    <div class="box no-print print-only-hide">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+        <h3 style="margin:0;border:none;padding:0;">1) ฐานข้อมูลเฝ้าระวังยา HAD ฉีดครบ 17 รายการคลัง รพ.แม่ทา (ฉบับปรับปรุง PTC 2569)</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <input type="text" id="hadMonSearch" placeholder="ค้นหายา HAD เช่น KCl, Amiodarone, Morphine..." style="padding:7px 11px;border:1.5px solid #cbd5e1;border-radius:8px;font-family:inherit;font-size:13px;min-width:230px;" oninput="renderHad17Table()">
+          <button class="btn btn-navy" onclick="window.print()">🖨️ พิมพ์ใบ ER/IPD Monitor 1 หน้า A4</button>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table class="data-tbl">
+          <thead><tr><th>ยา HAD (ความแรงคลัง รพ.แม่ทา)</th><th>สูตรผสม / วิธีบริหาร</th><th>ความถี่ Monitor &amp; เกณฑ์ Notify แพทย์ (มาตรฐาน 2569)</th><th>ห้ามร่วมสาย (Y-Site) / Antidote</th></tr></thead>
+          <tbody id="had17Body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Printable 1-Page A4 ER/IPD HAD Monitoring Form -->
+    <div class="print-sheet" id="hadPrintSheet">
+      <div class="ps-header">
+        <div>
+          <div style="font-size:12.5px;font-weight:800;color:#0d4a44;">กลุ่มงานเภสัชกรรม โรงพยาบาลแม่ทา • มาตรฐาน PTC ฉบับปรับปรุง 2569</div>
+          <div style="font-size:19.5px;font-weight:800;color:#0b243b;line-height:1.28;">แบบบันทึกการบริหารและเฝ้าระวังยาความเสี่ยงสูง<br><span class="ps-paren" style="font-size:16.5px;color:#b91c1c;">(ER/IPD High-Alert Drug Monitoring Form)</span></div>
+        </div>
+        <div class="ps-logos"><img data-logo="moph" src="" class="l1" alt="สธ."><img data-logo="maetha" src="" class="l2" alt="รพ.แม่ทา"></div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1.5fr 1fr 0.8fr 0.7fr;gap:6px;background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:7px;padding:7px 10px;margin-bottom:8px;font-size:13px;">
+        <div><strong>ชื่อ–สกุล:</strong> .........................................</div>
+        <div><strong>HN / AN:</strong> .............................</div>
+        <div><strong>น้ำหนัก:</strong> <span id="hpWt">-</span></div>
+        <div><strong>เตียง:</strong> ..........</div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1.15fr 1fr;gap:8px;margin-bottom:8px;">
+        <div style="border:2px solid #b91c1c;border-radius:8px;padding:9px 12px;background:#fef2f2;font-size:13.5px;line-height:1.45;">
+          <div style="font-weight:800;color:#991b1b;font-size:15.5px;margin-bottom:3px;" id="hpDrugTitle">-</div>
+          <div><strong>สูตรผสม:</strong> <span id="hpMix">-</span></div>
+          <div><strong>อัตราเริ่มต้น / เป้าหมาย:</strong> <span id="hpRate" style="color:#b91c1c;font-weight:800;">-</span></div>
+          <div><strong>เริ่มให้ยาวันที่:</strong> ......./......./....... &nbsp; <strong>เวลา:</strong> ............ น.</div>
+          <div><strong>เส้นหลอดเลือด:</strong> ☐ Peripheral &nbsp;&nbsp; ☐ Central</div>
+        </div>
+        <div style="border:2px solid #0f2942;border-radius:8px;padding:9px 12px;background:#f8fafc;font-size:13.5px;line-height:1.45;">
+          <div style="font-weight:800;color:#0f2942;font-size:15px;margin-bottom:3px;">✅ Independent Double-Check <span class="ps-paren">(ตรวจสอบซ้ำ 2 คน)</span></div>
+          <div style="white-space:nowrap;">☐ ถูกคน / ถูกยา / ถูกความแรง</div>
+          <div style="white-space:nowrap;">☐ ถูกสารน้ำ / ความเข้มข้น &amp; อัตรา <strong>mL/hr</strong> (Pump)</div>
+          <div style="white-space:nowrap;">☐ ตรวจเส้นเลือด &amp; Y-Site ห้ามร่วมสายแล้ว</div>
+          <div style="margin-top:3px;font-weight:700;">ผู้เตรียม: .......................................................</div>
+          <div style="font-weight:700;">ผู้ตรวจสอบ: ...................................................</div>
+        </div>
+      </div>
+
+      <div id="hpSafetyBoxes" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;"></div>
+
+      <div style="font-size:13px;font-weight:800;color:#0b243b;">ตารางติดตามสัญญาณชีพ อัตราหยดยา และตำแหน่ง IV Site (เฝ้าระวัง Extravasation ทุกเวร / ทุก 1 ชม.)</div>
+      <table class="had-log-tbl">
+        <thead>
+          <tr><th style="width:11%;">ว/ด/ป</th><th style="width:9%;">เวลา</th><th style="width:12%;">BP / MAP</th><th style="width:8%;">HR</th><th style="width:7%;">RR</th><th style="width:8%;">O₂sat</th><th style="width:10%;">Rate (mL/hr)</th><th style="width:13%;">IV Site / EKG / I/O</th><th style="width:22%;">หมายเหตุ / ลงชื่อผู้บันทึก</th></tr>
+        </thead>
+        <tbody>
+          <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+
+      <div class="ps-footer-bar">
+        <span>กลุ่มงานเภสัชกรรม โรงพยาบาลแม่ทา • Maetha MedSafe RxCDS <span class="ps-paren">(Module 05 — PTC 2569)</span></span>
+        <span>หากพบ Extravasation / วิกฤต แจ้งแพทย์ &amp; ห้องยา โทร 053-976000</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sub 5.3: Extravasation & Emergency Antidote -->
+  <div id="had-extrav" class="sub-panel">
+    <div class="panel-grid-2">
+      <div class="box">
+        <h3>1) แนวทางจัดการ Extravasation ฉุกเฉิน (ประคบอุ่น vs เย็น)</h3>
+        <div class="alert alert-red" style="font-size:13px;">
+          <strong>🚨 5 ขั้นตอนทันทีเมื่อสงสัยยารั่วออกนอกเส้นเลือด (Extravasation):</strong><br>
+          1) <strong>หยุด Infusion ทันที</strong> (ห้ามดึงเข็มออกทันที!) • 2) ดูดยาและเลือดค้างออกทางเข็มเดิม 3–5 mL • 3) ถอดเข็มออกเบาๆ (ยกเว้นต้องฉีด Antidote ผ่านสายเดิม) • 4) ยกแขนสูงกว่าหัวใจ 24–48 ชม. &amp; วาดขอบเขตรอยแดงด้วยปากกา • 5) เลือก <strong>ประคบอุ่น/เย็น</strong> ตามกลุ่มยาด้านล่างและรายงานแพทย์
+        </div>
+        <div class="table-wrap">
+          <table class="data-tbl">
+            <thead><tr><th>กลุ่มยาที่รั่ว (คลัง รพ.แม่ทา)</th><th>การประคบ</th><th>การจัดการเฉพาะทาง / Rescue</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Vasopressors:</strong> Norepinephrine, Adrenaline, Dopamine</td><td><span class="tag-bad">ประคบอุ่น (Warm)</span></td><td>ห้ามประคบเย็น (ยิ่งทำให้เส้นเลือดหดตัวขาดเลือด!) • พิจารณา <strong>Phentolamine</strong> หรือ <strong>Terbutaline SC</strong> (เจือจาง 1 mg/10 mL NSS ฉีดรอบขอบแผล 0.5–1 mL) ตามคำสั่งแพทย์</td></tr>
+              <tr><td><strong>Vesicant / Hyperosmolar:</strong> Phenytoin, KCl, Calcium gluconate, NaHCO₃ 7.5%, 50% Glucose</td><td><span class="tag-warn">ประคบอุ่นแห้ง (Warm)</span></td><td>ยกแขนสูง ประเมิน Capillary refill และอาการปวดบวมทุก 1 ชม. หากผิวซีด/ตุ่มน้ำพองปรึกษาศัลยแพทย์</td></tr>
+              <tr><td><strong>Nicardipine / Amiodarone / Vancomycin</strong></td><td><span class="tag-ok">ประคบเย็น (Cold)</span></td><td>ประคบเย็น 15–20 นาที ทุก 4–6 ชม. ใน 24 ชม. แรก • เปลี่ยนเส้นทันที (Nicardipine เปลี่ยน Peripheral ทุก 12 ชม.)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3>2) ตาราง Antidote ฉุกเฉิน 3 วินาที (คลัง ER / ห้องยา รพ.แม่ทา)</h3>
+        <div class="table-wrap">
+          <table class="data-tbl">
+            <thead><tr><th>ยาที่เกิดพิษ (HAD)</th><th>Antidote / ยาแก้พิษ</th><th>ขนาดยาและวิธีบริหารเบื้องต้น</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Magnesium Sulfate 50%</strong> (RR &lt; 12, DTR หาย)</td><td><strong>Calcium gluconate 10%</strong> (1 g/10 mL)</td><td><strong>1 g (10 mL) IV ช้าๆ ใน 3–5 นาที</strong> พร้อม Monitor EKG (หยุด MgSO₄ ทันที)</td></tr>
+              <tr><td><strong>Morphine / Pethidine</strong> (RR &lt; 10, Sedation สูง)</td><td><strong>Naloxone</strong> (0.4 mg/mL)</td><td><strong>0.04–0.4 mg IV</strong> ช้าๆ ซ้ำได้ทุก 2–3 นาที จนหายใจดี (เฝ้าระวัง Re-sedation เพราะฤทธิ์สั้นกว่า Opioid)</td></tr>
+              <tr><td><strong>Midazolam / Diazepam</strong> (กดการหายใจ)</td><td><strong>Flumazenil</strong></td><td><strong>0.2 mg IV</strong> ใน 15 วินาที ซ้ำได้ทุก 1 นาที (Max 1 mg) • <em>ห้ามใช้ในผู้ป่วยกินยาต้านเศร้า TCA หรือมีประวัติชัก!</em></td></tr>
+              <tr><td><strong>Regular Insulin / Mixtard</strong> (DTX &lt; 70 / ซึม)</td><td><strong>50% Glucose 50 mL</strong> (คลัง รพ.แม่ทา)</td><td><strong>25–50 mL IV push ช้าๆ</strong> (เจือจางในเด็กเป็น 10%D) แล้วเจาะ DTX ซ้ำใน 15 นาที</td></tr>
+              <tr><td><strong>Warfarin</strong> (INR สูง / Major Bleeding)</td><td><strong>Vitamin K1</strong> (1 mg/0.5 mL &amp; 10 mg/mL)</td><td>Minor/INR&gt;9: 1–2.5 mg PO; Major Bleeding: <strong>10 mg IV infusion ช้าๆ ใน 30 นาที</strong> + FFP/PCC (ห้าม IM!)</td></tr>
+              <tr><td><strong>Nitroglycerin</strong> (BP &lt; 90/60 mmHg)</td><td><strong>หยุดยา + นอนราบยกขา + NSS</strong></td><td><strong>ห้ามใช้ Adrenaline หรือ Dopamine แก้ Hypotension จาก NTG</strong> ตามเกณฑ์ ER รพ.แม่ทา!</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sub 5.4: Maetha Injectable & Stability Manual Lookup (2024 Reference) -->
+  <div id="had-inj" class="sub-panel">
+    <div class="box">
+      <div class="form-row">
+        <div class="field"><label>ค้นหายาฉีดในคลัง รพ.แม่ทา (22 รายการสำคัญ — อ้างอิงคู่มือบริหารยาฉีด 2567)</label>
+          <input type="text" id="injSearch" placeholder="พิมพ์ชื่อยา เช่น Meropenem, Ceftriaxone, Vancomycin, Tazocin, Amphotericin..." oninput="renderInjTable()">
+        </div>
+        <div class="field"><label>กรองกลุ่มยาฉีด</label>
+          <select id="injCat" onchange="renderInjTable()">
+            <option value="all">ทั้งหมด (22 รายการสำคัญ รพ.แม่ทา)</option>
+            <option value="abx">ยาปฏิชีวนะ / ต้านเชื้อราฉีด (14 รายการ)</option>
+            <option value="crit">ยาฉีดฉุกเฉิน &amp; ทั่วไปคลัง รพ.แม่ทา (8 รายการ)</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table class="data-tbl">
+          <thead><tr><th>รายการยา (คลัง รพ.แม่ทา)</th><th>สารน้ำที่ใช้ได้</th><th>วิธีละลาย / เจือจาง</th><th>อัตราการให้ยา</th><th>ความคงตัว (RT / ตู้เย็น)</th><th>ปรับไต / ข้อควรระวัง</th></tr></thead>
+          <tbody id="injBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sub 5.5: Independent Double-Check (V6) & HOSxP / Refer Note -->
+  <div id="had-dc" class="sub-panel">
+    <div class="panel-grid-2">
+      <div class="box">
+        <h3>1) เช็กลิสต์ Independent Double-Check ก่อนบริหารยา HAD (V6 ข้อ 5–6)</h3>
+        <div class="check-grid">
+          <label class="check-item"><input type="checkbox" class="had-chk" onchange="updateHadDcNote()"><span>1. ตรวจสอบ <strong>ชื่อผู้ป่วย–HN–น้ำหนักตัวจริง (kg)</strong> ตรงกับคำสั่งแพทย์</span></label>
+          <label class="check-item"><input type="checkbox" class="had-chk" onchange="updateHadDcNote()"><span>2. ตรวจสอบ <strong>ชื่อยา–ความแรง–วันหมดอายุ–ลักษณะสารละลาย</strong> (ไม่เปลี่ยนสี/ไม่ตกตะกอน)</span></label>
+          <label class="check-item"><input type="checkbox" class="had-chk" onchange="updateHadDcNote()"><span>3. ตรวจสอบ <strong>ชนิดสารน้ำและปริมาตรเจือจาง</strong> ตรงตามสูตรมาตรฐาน รพ.แม่ทา</span></label>
+          <label class="check-item"><input type="checkbox" class="had-chk" onchange="updateHadDcNote()"><span>4. คำนวณและตรวจซ้ำ <strong>อัตราหยด (mL/hr) บนหน้าจอ Infusion Pump</strong> โดยบุคลากร 2 คน</span></label>
+          <label class="check-item"><input type="checkbox" class="had-chk" onchange="updateHadDcNote()"><span>5. ตรวจสอบ <strong>เส้นเลือด (Peripheral vs Central)</strong> และแยกสายยาที่ <strong>ห้ามร่วมสาย (Y-Site)</strong></span></label>
+          <label class="check-item"><input type="checkbox" class="had-chk" onchange="updateHadDcNote()"><span>6. ติดสติกเกอร์สีแดง HAD บนขวด/สายยา และเตรียม <strong>Antidote / เกณฑ์ Notify แพทย์</strong> พร้อมข้างเตียง</span></label>
+        </div>
+        <div id="hadDcStatus" style="margin-top:10px;"></div>
+      </div>
+
+      <div class="box">
+        <h3>2) ข้อความ HOSxP Note / สรุปส่งต่อ (Refer Summary — ซิงค์อัตโนมัติจากแท็บ 1)</h3>
+        <div class="vt-box">
+          <div class="vt-head">
+            <span>🏥 HOSxP / Refer Note — ER/IPD HAD Infusion (รพ.แม่ทา)</span>
+            <button class="btn btn-green" style="padding:5px 11px;font-size:12px;" onclick="copyById('hadVisitTag','คัดลอก HOSxP / Refer Note (HAD) เรียบร้อย')">📋 คัดลอกลง HOSxP</button>
+          </div>
+          <textarea id="hadVisitTag" class="vt-area" style="min-height:195px;"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== MODULE 06: INSULIN, HAD, LASA & MAJOR DDI ==================== -->
+<section id="view-mod6" class="view-section">
   <div class="mod-banner" style="border-left-color:#d97706;">
     <div>
-      <h2>MODULE 05: Insulin, HAD, LASA &amp; Major DDI Safety Lookup + HOSxP Visit Tag</h2>
+      <h2>MODULE 06: Insulin, LASA &amp; Major DDI Safety Lookup + HOSxP Visit Tag</h2>
       <p>เช็กยาซ้ำกลุ่ม Double BZD, Major CYP450 DDI, CNS/QT Alert พร้อมสร้างข้อความ HOSxP Visit Tag สื่อสารแพทย์ทันที</p>
     </div>
   </div>
   <div class="sub-tabs">
-    <button class="stab-btn active" onclick="switchSubTab('mod5','m4-ddi',this)">1. เช็ก Major DDI, Double BZD &amp; Visit Tag</button>
-    <button class="stab-btn" onclick="switchSubTab('mod5','m4-lasa',this)">2. ค้นหาคู่ยา LASA &amp; HAD รพ.แม่ทา</button>
-    <button class="stab-btn" onclick="switchSubTab('mod5','m4-insulin',this)">3. คู่มือ Insulin &amp; Basal-Bolus</button>
+    <button class="stab-btn active" onclick="switchSubTab('mod6','m4-ddi',this)">1. เช็ก Major DDI, Double BZD &amp; Visit Tag</button>
+    <button class="stab-btn" onclick="switchSubTab('mod6','m4-lasa',this)">2. ค้นหาคู่ยา LASA รพ.แม่ทา (พ้องรูป–พ้องเสียง)</button>
+    <button class="stab-btn" onclick="switchSubTab('mod6','m4-insulin',this)">3. คู่มือ Insulin &amp; Basal-Bolus</button>
   </div>
 
   <div id="m4-ddi" class="sub-panel active">
@@ -1564,17 +1898,17 @@
   </div>
 </section>
 
-<!-- ==================== MODULE 06: MTX WEEKLY & TRAFFIC-LIGHT D/C CARD ==================== -->
-<section id="view-mod6" class="view-section">
+<!-- ==================== MODULE 07: MTX WEEKLY & TRAFFIC-LIGHT D/C CARD ==================== -->
+<section id="view-mod7" class="view-section">
   <div class="mod-banner" style="border-left-color:#e11d48;">
     <div>
-      <h2>MODULE 06: การ์ดสีแดง MTX รายสัปดาห์ &amp; ใบสรุปยากลับบ้าน 3 สี (Restart Rule 4 จุด)</h2>
+      <h2>MODULE 07: การ์ดสีแดง MTX รายสัปดาห์ &amp; ใบสรุปยากลับบ้าน 3 สี (Restart Rule 4 จุด)</h2>
       <p>ปิดช่องโหว่การจำหน่ายวันหยุด + บันทึก Restart Rule ตามคู่มือ MALA สธ. ก.ย. 2569 (“หยุดเมื่อไร – เหตุผล – ใครติดตาม – แผน Restart”)</p>
     </div>
   </div>
   <div class="sub-tabs">
-    <button class="stab-btn active" onclick="switchSubTab('mod6','m5-dc',this)">1. ใบสรุปยากลับบ้าน 3 สี (Hold List + Restart Rule)</button>
-    <button class="stab-btn" onclick="switchSubTab('mod6','m5-mtx',this)">2. การ์ดสีแดงเตือนยารายสัปดาห์ (MTX / Alendronate)</button>
+    <button class="stab-btn active" onclick="switchSubTab('mod7','m5-dc',this)">1. ใบสรุปยากลับบ้าน 3 สี (Hold List + Restart Rule)</button>
+    <button class="stab-btn" onclick="switchSubTab('mod7','m5-mtx',this)">2. การ์ดสีแดงเตือนยารายสัปดาห์ (MTX / Alendronate)</button>
   </div>
 
   <div id="m5-dc" class="sub-panel active">
@@ -1599,7 +1933,7 @@
           <button class="btn btn-outline btn-sm" onclick="clearDcItems()">↺ ล้างทั้งหมด</button>
         </div>
         <div class="form-row">
-          <div class="field"><label>วันนัดติดตาม &amp; ผู้รับผิดชอบติดตาม (Restart Rule)</label><input type="text" id="dcFollowup" value="ตามใบนัดแพทย์ (นำยาเดิมทั้งหมดมาด้วย • อย่าเริ่ม Metformin เองก่อนแพทย์ยืนยัน)" oninput="renderDcCard()"></div>
+          <div class="field"><label>วันนัดติดตาม &amp; ผู้รับผิดชอบติดตาม (Restart Rule)</label><input type="text" id="dcFollowup" value="ตามใบนัดแพทย์ (นำยาเดิมทั้งหมดมาด้วย) • อย่าเริ่มกิน Metformin เองก่อนแพทย์ยืนยัน" oninput="renderDcCard()"></div>
           <div class="field"><label>สถานะการจำหน่าย</label>
             <select id="dcWeekend" onchange="renderDcCard()">
               <option value="yes">จำหน่ายวันหยุด (เสาร์–อาทิตย์) → เข้าคิวเภสัชกรทบทวนเช้าวันจันทร์</option>
@@ -1613,20 +1947,23 @@
       <div class="print-sheet">
         <div class="ps-header">
           <div>
-            <div style="font-size:11px;font-weight:700;color:#059669;">TRAFFIC-LIGHT DISCHARGE CARD • โรงพยาบาลแม่ทา</div>
-            <div style="font-size:17px;font-weight:800;color:#0b243b;">ใบสรุปการรับประทานยากลับบ้าน 3 สี &amp; แผน Restart ยา</div>
+            <div style="font-size:12px;font-weight:800;color:#0d4a44;">กลุ่มงานเภสัชกรรม โรงพยาบาลแม่ทา • TRAFFIC-LIGHT DISCHARGE CARD</div>
+            <div style="font-size:18px;font-weight:800;color:#0b243b;">ใบสรุปการรับประทานยากลับบ้าน 3 สี &amp; แผน Restart ยา</div>
           </div>
           <div class="ps-logos"><img data-logo="moph" src="" class="l1" alt="สธ."><img data-logo="maetha" src="" class="l2" alt="รพ.แม่ทา"></div>
         </div>
-        <div class="tl-zone tl-r"><h4 style="color:#991b1b;">🔴 ยาเดิมที่บ้านที่ต้อง “หยุดกินชั่วคราว” (Hold List — ห้ามหยิบของเก่ามากินต่อเอง!)</h4><div id="dcRedList"></div></div>
-        <div class="tl-zone tl-y"><h4 style="color:#92400e;">🟡 ยาที่ “ปรับขนาดใหม่” (เทียบขนาดเดิม → ใหม่)</h4><div id="dcAmberList"></div></div>
+        <div class="tl-zone tl-r"><h4 style="color:#991b1b;">🔴 ยาเดิมที่บ้านที่ต้อง “หยุดกินชั่วคราว” <span class="ps-paren">(Hold List — ห้ามหยิบของเก่ามากินต่อเอง!)</span></h4><div id="dcRedList"></div></div>
+        <div class="tl-zone tl-y"><h4 style="color:#92400e;">🟡 ยาที่ “ปรับขนาดใหม่” <span class="ps-paren">(เทียบขนาดเดิม → ใหม่)</span></h4><div id="dcAmberList"></div></div>
         <div class="tl-zone tl-g"><h4 style="color:#166534;">🟢 ยาที่กินต่อตามปกติ / ยาใหม่ที่ได้รับวันนี้</h4><div id="dcGreenList"></div></div>
         <div style="background:#f8fafc;border:1.5px solid #94a3b8;border-radius:8px;padding:12px 14px;font-size:14.5px;line-height:1.55;margin-top:8px;">
-          <div><strong>📅 แผนติดตาม &amp; Restart Rule (สธ. ก.ย. 2569):</strong> <span id="dcFuOut"></span></div>
+          <div><strong>📅 แผนติดตาม &amp; การกลับมาเริ่มยาใหม่ (Restart Rule):</strong></div>
+          <div id="dcFuOut" style="margin-top:3px;"></div>
           <div id="dcWkOut" style="color:#b91c1c;font-weight:800;margin-top:5px;"></div>
           <div style="margin-top:8px;border-top:1.5px dashed #cbd5e1;padding-top:8px;">
-            <strong>เช็กลิสต์ Teach-Back ก่อนกลับบ้าน:</strong><br>
-            ☐ แยกยาเดิมที่ต้องหยุดออกแล้ว &nbsp;&nbsp; ☐ เข้าใจวิธีรับประทานยาใหม่ &nbsp;&nbsp; ☐ ทราบอาการผิดปกติที่ต้องรีบมา รพ.แม่ทา (โทร 053-976000 / 1669)
+            <div style="font-weight:800;margin-bottom:3px;">เช็กลิสต์ Teach-Back ก่อนกลับบ้าน:</div>
+            <div style="white-space:nowrap;">☐ แยกยาเดิมที่ต้องหยุดออกแล้ว</div>
+            <div style="white-space:nowrap;">☐ เข้าใจวิธีรับประทานยาใหม่ครบถ้วน</div>
+            <div style="white-space:nowrap;">☐ ทราบอาการผิดปกติที่ต้องรีบมา รพ.แม่ทา <span class="ps-paren">(โทร 053-976000 / 1669)</span></div>
           </div>
         </div>
         <div class="ps-footer-bar">
@@ -1661,7 +1998,7 @@
       <div class="mtx-card-preview">
         <div class="ps-header" style="border-bottom-color:#dc2626;">
           <div>
-            <div style="font-size:12px;font-weight:800;color:#b91c1c;">HIGH-ALERT WEEKLY MEDICATION • โรงพยาบาลแม่ทา</div>
+            <div style="font-size:12px;font-weight:800;color:#0d4a44;">กลุ่มงานเภสัชกรรม โรงพยาบาลแม่ทา • HIGH-ALERT WEEKLY MEDICATION</div>
             <div style="font-size:19px;font-weight:800;color:#7f1d1d;" id="mtxTitleOut"></div>
           </div>
           <div class="ps-logos"><img data-logo="moph" src="" class="l1" alt="สธ."><img data-logo="maetha" src="" class="l2" alt="รพ.แม่ทา"></div>
@@ -1675,7 +2012,11 @@
         <div class="mtx-note-print" style="background:#ffffff;border:1.5px solid #fca5a5;border-radius:8px;padding:12px 15px;font-size:14px;line-height:1.55;">
           <p><strong>💊 คำแนะนำเพิ่มเติม:</strong> <span id="mtxExtraOut"></span></p>
           <p style="margin-top:8px;color:#991b1b;"><strong>⚠️ อาการอันตรายหากกินยาผิด/เกินขนาด:</strong> แผลในปากเจ็บมาก คลื่นไส้อาเจียนรุนแรง ไข้สูง จ้ำเลือดผิดปกติ → <strong>หยุดยาและรีบมาห้องฉุกเฉิน รพ.แม่ทา ทันที พร้อมนำซองยานี้มาด้วย!</strong></p>
-          <p style="margin-top:8px;border-top:1px dashed #fca5a5;padding-top:8px;color:#0f172a;"><strong>เช็กลิสต์ก่อนรับยา (Teach-Back):</strong> ☐ ผู้ป่วย/ญาติทวนวันกินยาได้ถูกต้อง (สัปดาห์ละ 1 วัน) &nbsp; ☐ แยกเก็บซองยานี้ออกจากยารายวันแล้ว</p>
+          <div style="margin-top:8px;border-top:1px dashed #fca5a5;padding-top:8px;color:#0f172a;">
+            <div style="font-weight:800;margin-bottom:3px;">เช็กลิสต์ก่อนรับยา (Teach-Back):</div>
+            <div style="white-space:nowrap;">☐ ผู้ป่วย/ญาติทวนวันกินยาได้ถูกต้อง <span class="ps-paren">(สัปดาห์ละ 1 วัน)</span></div>
+            <div style="white-space:nowrap;">☐ แยกเก็บซองยานี้ออกจากยารายวันแล้ว</div>
+          </div>
         </div>
         <div class="ps-footer-bar" style="border-top-color:#dc2626;color:#7f1d1d;">
           <span>กลุ่มงานเภสัชกรรม โรงพยาบาลแม่ทา จังหวัดลำพูน</span>
@@ -1686,19 +2027,19 @@
   </div>
 </section>
 
-<!-- ==================== MODULE 07: RDU, RENAL & MALA สธ. ก.ย. 2569 ==================== -->
-<section id="view-mod7" class="view-section">
+<!-- ==================== MODULE 08: RDU, RENAL & MALA สธ. ก.ย. 2569 ==================== -->
+<section id="view-mod8" class="view-section">
   <div class="mod-banner" style="border-left-color:#7c3aed;">
     <div>
-      <h2>MODULE 07: RDU, Renal Dose &amp; แนวทางป้องกันจัดการ MALA (สธ./อย. ก.ย. 2569)</h2>
+      <h2>MODULE 08: RDU, Renal Dose &amp; แนวทางป้องกันจัดการ MALA (สธ./อย. ก.ย. 2569)</h2>
       <p>CKD-EPI 2021 eGFR • Pre-MALA 30 นาที • Sick Day Rules กลุ่ม A/B/C &amp; Restart Rule • Prime Q 4 ข้อ • HOSxP Visit Tag</p>
     </div>
   </div>
 
   <div class="sub-tabs">
-    <button class="stab-btn active" onclick="switchSubTab('mod7','m6-mala',this)">1. eGFR / Pre-MALA + HOSxP Visit Tag</button>
-    <button class="stab-btn" onclick="switchSubTab('mod7','m6-sickday',this)">2. Sick Day Rules กลุ่ม A/B/C &amp; Restart Rule (สธ. 2569)</button>
-    <button class="stab-btn" onclick="switchSubTab('mod7','m6-rdu',this)">3. เช็ก RDU UTI (IDSA 2019) &amp; Prime Q 4 ข้อ</button>
+    <button class="stab-btn active" onclick="switchSubTab('mod8','m6-mala',this)">1. eGFR / Pre-MALA + HOSxP Visit Tag</button>
+    <button class="stab-btn" onclick="switchSubTab('mod8','m6-sickday',this)">2. Sick Day Rules กลุ่ม A/B/C &amp; Restart Rule (สธ. 2569)</button>
+    <button class="stab-btn" onclick="switchSubTab('mod8','m6-rdu',this)">3. เช็ก RDU UTI (IDSA 2019) &amp; Prime Q 4 ข้อ</button>
   </div>
 
   <div id="m6-mala" class="sub-panel active">
@@ -1805,47 +2146,58 @@
   </div>
 </section>
 
-<!-- ==================== MODULE 08: PRINTABLE A4 LIBRARY ==================== -->
-<section id="view-mod8" class="view-section">
+<!-- ==================== MODULE 09: PRINTABLE A4 LIBRARY ==================== -->
+<section id="view-mod9" class="view-section">
   <div class="mod-banner" style="border-left-color:#059669;">
     <div>
-      <h2>MODULE 08: คลังสื่อสอนผู้ป่วยพร้อมพิมพ์ (Printable A4 Patient Education Library)</h2>
+      <h2>MODULE 09: คลังสื่อสอนผู้ป่วยพร้อมพิมพ์ (Printable A4 Patient Education Library)</h2>
       <p>อัปเดตการ์ดวันป่วยตามคู่มือ MALA กระทรวงสาธารณสุข (ก.ย. 2569) พร้อม Logo คู่ทุกแผ่น</p>
     </div>
     <button class="btn btn-primary" onclick="window.print()">🖨️ สั่งพิมพ์แผ่นพับที่เลือก (A4)</button>
   </div>
 
   <div class="sub-tabs">
-    <button class="stab-btn active" onclick="switchSubTab('mod8','m7-sadmans',this)">1. การ์ดวันป่วย Sick Day Rules (สธ. 2569)</button>
-    <button class="stab-btn" onclick="switchSubTab('mod8','m7-hypo',this)">2. เตือนน้ำตาลต่ำ &amp; ป้องกันหกล้ม</button>
-    <button class="stab-btn" onclick="switchSubTab('mod8','m7-allergy',this)">3. สัญญาณแพ้ยารุนแรง SJS/TEN</button>
-    <button class="stab-btn" onclick="switchSubTab('mod8','m7-warfarin',this)">4. อาหาร &amp; ยาผู้ป่วย Warfarin</button>
+    <button class="stab-btn active" onclick="switchSubTab('mod9','m7-sadmans',this)">1. การ์ดวันป่วย Sick Day Rules (สธ. 2569)</button>
+    <button class="stab-btn" onclick="switchSubTab('mod9','m7-hypo',this)">2. เตือนน้ำตาลต่ำ &amp; ป้องกันหกล้ม</button>
+    <button class="stab-btn" onclick="switchSubTab('mod9','m7-allergy',this)">3. สัญญาณแพ้ยารุนแรง SJS/TEN</button>
+    <button class="stab-btn" onclick="switchSubTab('mod9','m7-warfarin',this)">4. อาหาร &amp; ยาผู้ป่วย Warfarin</button>
   </div>
 
   <div id="m7-sadmans" class="sub-panel active">
     <div class="print-sheet">
       <div class="ps-header">
         <div>
-          <div style="font-size:11.5px;font-weight:700;color:#059669;">แนวทางปฏิบัติกระทรวงสาธารณสุข (World Patient Safety Day 2026) • โรงพยาบาลแม่ทา</div>
-          <div style="font-size:19.5px;font-weight:800;color:#0b243b;line-height:1.3;">คำแนะนำการใช้ยาที่ปลอดภัยใน “วันที่ไม่สบาย”<br><span class="ps-paren" style="font-size:17px;color:#059669;">(Sick Day Rules — ป้องกันภาวะเลือดเป็นกรด MALA)</span></div>
+          <div style="font-size:12px;font-weight:800;color:#0d4a44;">แนวทางปฏิบัติกระทรวงสาธารณสุข • กลุ่มงานเภสัชกรรม โรงพยาบาลแม่ทา</div>
+          <div style="font-size:19.5px;font-weight:800;color:#0b243b;line-height:1.3;">คำแนะนำการใช้ยาที่ปลอดภัยใน “วันที่ไม่สบาย”<br><span class="ps-paren" style="font-size:17px;color:#0d4a44;">(Sick Day Rules — ป้องกันภาวะเลือดเป็นกรด MALA)</span></div>
         </div>
         <div class="ps-logos"><img data-logo="moph" src="" class="l1" alt="สธ."><img data-logo="maetha" src="" class="l2" alt="รพ.แม่ทา"></div>
       </div>
-      <div class="alert alert-red"><strong>🚨 เมื่อไรที่เข้าเกณฑ์ “วันป่วย”?</strong> เมื่อมีอาการ <strong>อาเจียนหรือท้องเสียมาก • กินอาหาร/ดื่มน้ำไม่ได้ • ขาดน้ำ • ปัสสาวะออกน้อยลง • หรือเจ็บป่วยติดเชื้อรุนแรง</strong> <em>(หมายเหตุ: หากมีไข้เล็กน้อยแต่ยังกินดื่มได้ดี ไม่ต้องหยุดยาทุกตัวอัตโนมัติ)</em></div>
+      <div class="alert alert-red"><strong>🚨 เมื่อไรที่เข้าเกณฑ์ “วันป่วย”?</strong>
+        <ul style="padding-left:20px;margin-top:4px;">
+          <li><strong>อาเจียนหรือท้องเสียมาก</strong> หรือ <strong>กินอาหาร/ดื่มน้ำไม่ได้</strong></li>
+          <li><strong>มีภาวะขาดน้ำ</strong> ปัสสาวะออกน้อยลง หรือ <strong>เจ็บป่วยติดเชื้อรุนแรง</strong></li>
+        </ul>
+        <div style="margin-top:4px;font-style:italic;">(หมายเหตุ: หากมีไข้เล็กน้อยแต่ยังกินดื่มได้ดี ไม่ต้องหยุดยาทุกตัวอัตโนมัติ)</div>
+      </div>
       <div class="alert alert-amber"><strong>🔴 กลุ่ม A — ยาที่ “ควรหยุดชั่วคราวทันที” ในวันป่วย:</strong>
         <ul style="padding-left:20px;margin-top:4px;">
-          <li><strong>Metformin (เมทฟอร์มิน):</strong> หยุดชั่วคราวเพื่อป้องกันภาวะเลือดเป็นกรดรุนแรง (MALA)</li>
-          <li><strong>ยาเบาหวานกลุ่ม SGLT2i</strong> (Empagliflozin, Dapagliflozin): หยุดชั่วคราวเพื่อป้องกันภาวะขาดน้ำและกรดคีโตนคั่ง</li>
+          <li><strong>Metformin (เมทฟอร์มิน):</strong> หยุดชั่วคราวเพื่อป้องกันภาวะเลือดเป็นกรดรุนแรง <span class="ps-paren">(MALA)</span></li>
+          <li><strong>ยาเบาหวานกลุ่ม SGLT2i</strong> <span class="ps-paren">(Empagliflozin, Dapagliflozin):</span> หยุดชั่วคราวเพื่อป้องกันภาวะขาดน้ำและกรดคีโตนคั่ง</li>
         </ul>
       </div>
       <div class="alert alert-blue"><strong>🟡 กลุ่ม B &amp; 🟢 กลุ่ม C — ยาที่ “ห้ามหยุดเองอัตโนมัติ”:</strong>
         <ul style="padding-left:20px;margin-top:4px;">
-          <li><strong>ยาฉีดอินซูลิน (Basal Insulin): ห้ามหยุดเองเด็ดขาด!</strong> ให้ตรวจน้ำตาลและปรึกษาแพทย์/รพ.สต.</li>
-          <li><strong>ยาลดความดัน (Enalapril, Losartan, ยาขับปัสสาวะ, Beta-blocker):</strong> ไม่หยุดเองทุกราย ให้ปรึกษาแพทย์เมื่อความดันต่ำหรือขาดน้ำ</li>
-          <li><strong>ห้ามซื้อยาแก้ปวดกลุ่ม NSAIDs</strong> (Ibuprofen, Naproxen, ยาชุด) มากินเองในวันป่วยเด็ดขาด!</li>
+          <li><strong>ยาฉีดอินซูลิน (Basal Insulin):</strong> ห้ามหยุดเองเด็ดขาด! ตรวจน้ำตาลและปรึกษา<span class="ps-paren">แพทย์/รพ.สต.</span></li>
+          <li><strong>ยาลดความดัน</strong> <span class="ps-paren">(Enalapril, Losartan, ยาขับปัสสาวะ, Beta-blocker):</span> ไม่หยุดเองทุกราย ให้ปรึกษาแพทย์เมื่อความดันต่ำหรือขาดน้ำ</li>
+          <li><strong>ห้ามซื้อยาแก้ปวดกลุ่ม NSAIDs</strong> <span class="ps-paren">(Ibuprofen, Naproxen, ยาชุด)</span> มากินเองในวันป่วยเด็ดขาด!</li>
         </ul>
       </div>
-      <div class="alert alert-green"><strong>🔄 การกลับมาเริ่มยาใหม่ (Restart Rule):</strong> <strong>อย่าเพิ่งเริ่มกิน Metformin เองหลังออกจาก รพ. หรือเพิ่งหายจากไตเสื่อม</strong> ให้แพทย์/เภสัชกรยืนยันวันเริ่มและขนาดยา • หากมีอาการ <strong>หอบลึก อ่อนเพลียมาก ซึม สับสน ความดันต่ำ ปัสสาวะออกน้อย</strong> รีบมา ER รพ.แม่ทา ทันที (โทร 053-976000 / 1669)</div>
+      <div class="alert alert-green"><strong>🔄 การกลับมาเริ่มยาใหม่ <span class="ps-paren">(Restart Rule)</span> และสัญญาณอันตราย:</strong>
+        <ul style="padding-left:20px;margin-top:4px;">
+          <li><strong>Restart Rule:</strong> อย่าเพิ่งเริ่มกิน Metformin เองหลังออกจาก รพ. หรือเพิ่งหายจากไตเสื่อม ให้แพทย์/เภสัชกรยืนยันวันเริ่มและขนาดยา</li>
+          <li><strong>อาการอันตรายรีบมา ER รพ.แม่ทา ทันที:</strong> หอบลึก อ่อนเพลียมาก ซึม สับสน ความดันต่ำ ปัสสาวะออกน้อย <span class="ps-paren">(โทร 053-976000 / 1669)</span></li>
+        </ul>
+      </div>
       <div class="ps-footer-bar">
         <span>ผลิตสื่อโดย กลุ่มงานเภสัชกรรม โรงพยาบาลแม่ทา จังหวัดลำพูน</span>
         <span>สอบถามเรื่องยา: ห้องจ่ายยา OPD รพ.แม่ทา • โทร 053-976000 / ฉุกเฉิน 1669</span>
@@ -1857,28 +2209,28 @@
     <div class="print-sheet">
       <div class="ps-header">
         <div>
-          <div style="font-size:12.5px;font-weight:800;color:#d97706;">คู่มือความปลอดภัยด้านยาที่บ้าน • กลุ่มงานเภสัชกรรม โรงพยาบาลแม่ทา</div>
+          <div style="font-size:12.5px;font-weight:800;color:#0d4a44;">คู่มือความปลอดภัยด้านยาที่บ้าน • กลุ่มงานเภสัชกรรม โรงพยาบาลแม่ทา</div>
           <div style="font-size:20.5px;font-weight:800;color:#0b243b;line-height:1.3;">การเฝ้าระวัง “ภาวะน้ำตาลต่ำ”<br>และ “อาการง่วงซึม/หกล้มจากยา”</div>
         </div>
         <div class="ps-logos"><img data-logo="moph" src="" class="l1" alt="สธ."><img data-logo="maetha" src="" class="l2" alt="รพ.แม่ทา"></div>
       </div>
-      <div class="alert alert-red"><strong>⚠️ สัญญาณน้ำตาลในเลือดต่ำ (DTX &lt; 70 mg/dL):</strong>
+      <div class="alert alert-red"><strong>⚠️ สัญญาณน้ำตาลในเลือดต่ำ <span class="ps-paren">(DTX &lt; 70 mg/dL)</span>:</strong>
         <ul style="padding-left:22px;margin-top:6px;">
           <li>เหงื่อออกตัวเย็น ใจสั่น มือสั่น หน้ามืด ตาพร่ามัว สับสน อ่อนเพลียเฉียบพลัน</li>
           <li><strong>ข้อควรระวังพิเศษ:</strong> ผู้ที่รับประทานยาความดัน/ชีพจรกลุ่ม <strong>Propranolol</strong> อาจ <strong>ไม่มีอาการใจสั่นเตือน!</strong> ให้สังเกตอาการ <strong>เหงื่อออกมาก เวียนศีรษะ หรือซึมผิดปกติ</strong> เป็นหลัก</li>
         </ul>
       </div>
-      <div class="alert alert-blue"><strong>🍬 วิธีแก้ไขทันทีด้วย “กฎ 15-15” (กรณีผู้ป่วยยังรู้สึกตัวดี):</strong>
+      <div class="alert alert-blue"><strong>🍬 วิธีแก้ไขทันทีด้วย “กฎ 15-15” <span class="ps-paren">(กรณีผู้ป่วยยังรู้สึกตัวดี)</span>:</strong>
         <ol style="padding-left:22px;margin-top:6px;">
-          <li>รับประทานคาร์โบไฮเดรตดูดซึมเร็ว 15 กรัม เช่น <strong>น้ำหวาน/น้ำผลไม้ 120 mL หรืออมลูกอม 3 เม็ด</strong></li>
+          <li>กินคาร์โบไฮเดรตดูดซึมเร็ว 15 กรัม เช่น <strong>น้ำหวาน/น้ำผลไม้ 120 mL หรือ<span class="ps-paren">อมลูกอม 3 เม็ด</span></strong></li>
           <li>นั่งพัก 15 นาที แล้วตรวจน้ำตาลซ้ำ (หากยัง &lt; 70 mg/dL ให้กินซ้ำอีก 1 รอบ แล้วกินอาหารมื้อหลัก/ขนมปังรองท้อง)</li>
           <li><strong>หากซึม ชัก หรือหมดสติ: ห้ามกรอกน้ำหรืออาหารทางปากเด็ดขาด!</strong> รีบโทร 1669 หรือนำส่ง รพ.แม่ทา ทันที</li>
         </ol>
       </div>
-      <div class="alert alert-amber"><strong>🦯 ป้องกันหกล้มและแผลน้ำร้อนลวกจากยากลุ่มง่วงซึม (ยานอนหลับ/แก้เวียนศีรษะ/ยาเส้นประสาท):</strong>
+      <div class="alert alert-amber"><strong>🦯 ป้องกันหกล้มและแผลน้ำร้อนลวกจากยากลุ่มง่วงซึม<br><span class="ps-paren">(ยานอนหลับ / ยาแก้เวียนศีรษะ / ยาเส้นประสาท)</span></strong>
         <ul style="padding-left:22px;margin-top:6px;">
           <li>เปลี่ยนท่าจากนอนเป็นนั่ง–ยืนช้าๆ ป้องกันหน้ามืดความดันตก</li>
-          <li>ทดสอบอุณหภูมิน้ำร้อนก่อนอาบหรือประคบเสมอ (โดยเฉพาะผู้ป่วยเบาหวานที่ปลายมือปลายเท้าชา)</li>
+          <li>ทดสอบอุณหภูมิน้ำร้อนก่อนอาบหรือประคบเสมอ <span class="ps-paren">(โดยเฉพาะผู้ป่วยเบาหวานที่มือเท้าชา)</span></li>
           <li>ห้ามซื้อยานอนหลับ ยาคลายกังวล หรือยาแก้แพ้มากินซ้ำซ้อนกันเอง</li>
         </ul>
       </div>
@@ -1893,7 +2245,7 @@
     <div class="print-sheet">
       <div class="ps-header">
         <div>
-          <div style="font-size:12.5px;font-weight:800;color:#dc2626;">คู่มือเฝ้าระวังการแพ้ยา (ADCoPT PG07) • กลุ่มงานเภสัชกรรม โรงพยาบาลแม่ทา</div>
+          <div style="font-size:12.5px;font-weight:800;color:#0d4a44;">คู่มือเฝ้าระวังการแพ้ยา • กลุ่มงานเภสัชกรรม โรงพยาบาลแม่ทา</div>
           <div style="font-size:20.5px;font-weight:800;color:#0b243b;line-height:1.3;">4 สัญญาณอันตราย “แพ้ยารุนแรง”<br>และแนวทางพกบัตรแพ้ยา</div>
         </div>
         <div class="ps-logos"><img data-logo="moph" src="" class="l1" alt="สธ."><img data-logo="maetha" src="" class="l2" alt="รพ.แม่ทา"></div>
@@ -1901,13 +2253,13 @@
       <div class="alert alert-red">
         <strong>🛑 หยุดยาทันทีและรีบมาห้องฉุกเฉินพร้อมนำซองยามาด้วย หากพบอาการข้อใดข้อหนึ่ง:</strong>
         <ol style="padding-left:22px;margin-top:8px;">
-          <li><strong>หายใจลำบาก แน่นหน้าอก เสียงแหบ ตาบวม ปากบวม หน้ามืดคล้ายจะเป็นลม</strong> (สัญญาณ Anaphylaxis)</li>
-          <li><strong>ผื่นแดงลามเร็ว ตุ่มน้ำพอง ผิวหนังหลุดลอกคล้ายน้ำร้อนลวก</strong> (สัญญาณ SJS / TEN)</li>
+          <li><strong>หายใจลำบาก แน่นหน้าอก เสียงแหบ ตาบวม ปากบวม หน้ามืดคล้ายจะเป็นลม</strong> <span class="ps-paren">(สัญญาณ Anaphylaxis)</span></li>
+          <li><strong>ผื่นแดงลามเร็ว ตุ่มน้ำพอง ผิวหนังหลุดลอกคล้ายน้ำร้อนลวก</strong> <span class="ps-paren">(สัญญาณ SJS / TEN)</span></li>
           <li><strong>แผลเจ็บในช่องปาก ริมฝีปาก ตาแดงอักเสบ หรืออวัยวะเพศ</strong> ร่วมกับมีไข้</li>
-          <li><strong>ผื่นขึ้นทั่วตัวร่วมกับไข้สูง หน้าบวม ต่อมน้ำเหลืองโต ตัวเหลืองตาเหลือง</strong> (สัญญาณ DRESS)</li>
+          <li><strong>ผื่นขึ้นทั่วตัวร่วมกับไข้สูง หน้าบวม ต่อมน้ำเหลืองโต ตัวเหลืองตาเหลือง</strong> <span class="ps-paren">(สัญญาณ DRESS)</span></li>
         </ol>
       </div>
-      <div class="alert alert-green"><strong>💳 5 ข้อปฏิบัติสำคัญสำหรับผู้ถือ “บัตรแพ้ยา / บัตรเตือนเรื่องยา” (ADCoPT PG07):</strong>
+      <div class="alert alert-green"><strong>💳 5 ข้อปฏิบัติสำคัญสำหรับผู้ถือ “บัตรแพ้ยา / บัตรเตือนเรื่องยา”:</strong>
         <ul style="padding-left:22px;margin-top:6px;">
           <li>จดจำชื่อยาที่แพ้ให้ขึ้นใจ และแจ้งให้สมาชิกในครอบครัวทราบด้วย</li>
           <li>พก <strong>บัตรแพ้ยาเพียงใบเดียวให้ครบถ้วน</strong> และแสดงให้แพทย์ เภสัชกร พยาบาล และร้านยาทุกครั้งที่รับบริการ</li>
@@ -1918,7 +2270,7 @@
       </div>
       <div class="ps-footer-bar">
         <span>ผลิตสื่อโดย กลุ่มงานเภสัชกรรม โรงพยาบาลแม่ทา จังหวัดลำพูน</span>
-        <span>หากสงสัยแพ้ยา โทร 053-976000 / ฉุกเฉิน 1669 (นำซองยามาด้วยทุกครั้ง)</span>
+        <span>หากสงสัยแพ้ยา โทร 053-976000 / ฉุกเฉิน 1669 <span class="ps-paren">(นำซองยามาด้วยทุกครั้ง)</span></span>
       </div>
     </div>
   </div>
@@ -1927,29 +2279,34 @@
     <div class="print-sheet">
       <div class="ps-header">
         <div>
-          <div style="font-size:12.5px;font-weight:800;color:#b91c1c;">คู่มือผู้ป่วยยาต้านการแข็งตัวของเลือด • กลุ่มงานเภสัชกรรม โรงพยาบาลแม่ทา</div>
+          <div style="font-size:12.5px;font-weight:800;color:#0d4a44;">คู่มือผู้ป่วยยาต้านการแข็งตัวของเลือด • กลุ่มงานเภสัชกรรม โรงพยาบาลแม่ทา</div>
           <div style="font-size:20.5px;font-weight:800;color:#0b243b;line-height:1.3;">ข้อควรปฏิบัติเรื่องอาหาร สมุนไพร<br>และสัญญาณเตือนสำหรับผู้ป่วย Warfarin</div>
         </div>
         <div class="ps-logos"><img data-logo="moph" src="" class="l1" alt="สธ."><img data-logo="maetha" src="" class="l2" alt="รพ.แม่ทา"></div>
       </div>
-      <div class="alert alert-green"><strong>🥬 ผักใบเขียว (วิตามินเคสูง — ไม่ต้องงดทั้งหมด):</strong>
+      <div class="alert alert-green"><strong>🥬 ผักใบเขียว <span class="ps-paren">(วิตามินเคสูง — ไม่ต้องงดทั้งหมด)</span>:</strong>
         <ul style="padding-left:22px;margin-top:6px;">
           <li>รับประทานคะน้า บรอกโคลี ผักบุ้ง ชะอม ตำลึง ในปริมาณ <strong>สม่ำเสมอเท่าๆ เดิมทุกสัปดาห์</strong></li>
-          <li>หลีกเลี่ยงการกินมากผิดปกติกะทันหัน หรือหยุดกินผักใบเขียวกะทันหัน เพื่อไม่ให้ค่าเลือด INR แกว่ง</li>
+          <li>หลีกเลี่ยงการกินมากผิดปกติหรือหยุดกินผักใบเขียวกะทันหัน เพื่อคุมค่าเลือด INR ให้คงที่</li>
         </ul>
       </div>
       <div class="alert alert-red"><strong>🚫 สิ่งที่ควรงด/หลีกเลี่ยงเด็ดขาด:</strong>
         <ul style="padding-left:22px;margin-top:6px;">
-          <li>ยาต้ม ยาหม้อ ยาลูกกลอน ยาชุดแก้ปวด/คลายเส้น และยาแก้ปวดกลุ่ม <strong>NSAIDs</strong> (ไอบูโพรเฟน นาพรอกเซน)</li>
-          <li>สมุนไพรแคปซูล/อาหารเสริม (แปะก๊วย โสม กระเทียมสกัด น้ำมันปลา ขมิ้นชัน ฟ้าทะลายโจร กัญชา) และเครื่องดื่มแอลกอฮอล์</li>
+          <li>ยาต้ม ยาหม้อ ยาลูกกลอน ยาชุดแก้ปวด/คลายเส้น และยาแก้ปวดกลุ่ม <strong>NSAIDs</strong> <span class="ps-paren">(ไอบูโพรเฟน, นาพรอกเซน)</span></li>
+          <li>สมุนไพรแคปซูล/อาหารเสริม <span class="ps-paren">(แปะก๊วย โสม กระเทียมสกัด น้ำมันปลา ขมิ้นชัน ฟ้าทะลายโจร กัญชา)</span></li>
+          <li>เครื่องดื่มแอลกอฮอล์ทุกชนิด <span class="ps-paren">(สุรา เบียร์ เหล้าต้ม)</span></li>
         </ul>
       </div>
-      <div class="alert alert-amber"><strong>🩸 สัญญาณเลือดออกผิดปกติ — รีบมา รพ.แม่ทา ทันที!:</strong>
+      <div class="alert alert-amber"><strong>🩸 สัญญาณเลือดออกผิดปกติ — รีบมา รพ.แม่ทา ทันที!</strong>
         <ul style="padding-left:22px;margin-top:6px;">
-          <li>เลือดกำเดาไหลไม่หยุด หรือเลือดออกตามไรฟันมากผิดปกติ • จ้ำเลือดเขียวช้ำขนาดใหญ่ตามตัว</li>
-          <li>ปัสสาวะสีแดง/น้ำล้างเนื้อ • อุจจาระสีดำเหนียวหรือปนเลือด • อาเจียนเป็นเลือด • ปวดศีรษะรุนแรง/แขนขาอ่อนแรง</li>
-          <li><strong>★ แจ้งแพทย์/เภสัชกร/ทันตแพทย์ทุกครั้งว่ากินยาวาร์ฟารินอยู่ และห้ามฉีดยาเข้ากล้ามเนื้อ (IM)</strong></li>
+          <li><strong>เลือดกำเดาไหลไม่หยุด</strong> หรือเลือดออกตามไรฟันผิดปกติ</li>
+          <li><strong>จ้ำเลือดเขียวช้ำขนาดใหญ่ตามตัว</strong> โดยไม่ได้กระแทก</li>
+          <li><strong>ปัสสาวะสีแดง/น้ำล้างเนื้อ</strong> หรืออุจจาระสีดำเหนียวปนเลือด</li>
+          <li><strong>อาเจียนเป็นเลือด</strong> ปวดศีรษะรุนแรง หรือ<span class="ps-paren">แขนขาอ่อนแรง</span></li>
         </ul>
+        <div style="margin-top:8px;padding:7px 10px;background:#ffffff;border:1.5px solid #dc2626;border-radius:6px;font-weight:800;color:#991b1b;">
+          ★ แจ้งแพทย์/เภสัชกร/ทันตแพทย์ทุกครั้งว่ากินยาวาร์ฟารินอยู่ และห้ามฉีดยา<span class="ps-paren">เข้ากล้ามเนื้อ (IM)</span>
+        </div>
       </div>
       <div class="ps-footer-bar">
         <span>ผลิตสื่อโดย กลุ่มงานเภสัชกรรม โรงพยาบาลแม่ทา จังหวัดลำพูน</span>
@@ -1964,7 +2321,7 @@
 <footer class="app-footer">
   <div class="footer-inner">
     <span>🛡️ <strong>PDPA Safe 100%:</strong> ประมวลผลบนเครื่องผู้ใช้งานเท่านั้น ไม่จัดเก็บและไม่ส่งข้อมูลผู้ป่วยขึ้นเซิร์ฟเวอร์</span>
-    <span>กลุ่มงานเภสัชกรรม โรงพยาบาลแม่ทา จังหวัดลำพูน • Maetha MedSafe RxCDS v2.1 (8 Modules)</span>
+    <span>กลุ่มงานเภสัชกรรม โรงพยาบาลแม่ทา จังหวัดลำพูน • Maetha MedSafe RxCDS v2.3 (9 Modules)</span>
   </div>
 </footer>
 
@@ -2553,7 +2910,7 @@ function calcTbDose() {
   document.getElementById('tbVisitTag').value = vt;
 
   // Populate 1-Page A4 DOT Print Sheet
-  document.getElementById('dotMetaReg').textContent = `${phase} • ${wt} kg${isCkd ? ' • สูตรไต จ.-พ.-ศ.' : ''}`;
+  document.getElementById('dotMetaReg').innerHTML = `${phase} • ${wt} kg${isCkd ? ' <span class="ps-paren">• สูตรไต จ.–พ.–ศ.</span>' : ''}`;
   document.getElementById('dotScheduleTag').textContent = isCkd ? 'สูตรไต: H, R กินทุกวัน | Z, E เฉพาะ จ.–พ.–ศ.' : 'กินทุกวันต่อเนื่อง 28 วัน';
 
   const pillCardsHtml = `
@@ -2782,34 +3139,1067 @@ function calcDih() {
   }
 }
 
-// ==================== MODULE 04: PEDIATRIC DOSE ====================
-const PEDS_DRUGS = [
-  { name: 'Paracetamol Syrup 120 mg/5 mL', cat: 'fever', conc: 24, minMg: 10, maxMg: 15, maxSingle: 500, freq: 'ทุก 4–6 ชม. (Max 60 mg/kg/d หรือ 4 g/d)' },
-  { name: 'Paracetamol Susp 250 mg/5 mL', cat: 'fever', conc: 50, minMg: 10, maxMg: 15, maxSingle: 500, freq: 'ทุก 4–6 ชม. (ความแรง 2 เท่า!)' },
-  { name: 'Ibuprofen Susp 100 mg/5 mL', cat: 'fever', conc: 20, minMg: 5, maxMg: 10, maxSingle: 400, freq: 'ทุก 6–8 ชม. หลังอาหาร (เลี่ยงในสงสัยไข้เลือดออก!)' },
-  { name: 'Amoxicillin Dry Syrup 125 mg/5 mL', cat: 'abx', conc: 25, minMg: 13.3, maxMg: 16.7, maxSingle: 500, freq: 'วันละ 3 ครั้ง (40–50 mg/kg/d)' },
-  { name: 'Amoxicillin Dry Syrup 250 mg/5 mL', cat: 'abx', conc: 50, minMg: 13.3, maxMg: 16.7, maxSingle: 500, freq: 'วันละ 3 ครั้ง (Max 500 mg/ครั้ง)' },
-  { name: 'Amoxi-Clav 457 mg/5 mL (400/57)', cat: 'abx', conc: 80, minMg: 12.5, maxMg: 22.5, maxSingle: 875, freq: 'วันละ 2 ครั้ง (25–45 mg/kg/d)' },
-  { name: 'Cephalexin Dry Syrup 125 mg/5 mL', cat: 'abx', conc: 25, minMg: 12.5, maxMg: 12.5, maxSingle: 500, freq: 'วันละ 2–4 ครั้ง (25–50 mg/kg/d)' },
-  { name: 'Azithromycin Susp 200 mg/5 mL', cat: 'abx', conc: 40, minMg: 10, maxMg: 10, maxSingle: 500, freq: 'วันละ 1 ครั้ง × 3 วัน (Max 500 mg/วัน)' },
-  { name: 'Cetirizine Syrup 5 mg/5 mL', cat: 'symp', conc: 1, minMg: 0.25, maxMg: 0.25, maxSingle: 10, freq: 'วันละ 1 ครั้ง (Max 10 mg/วัน)' },
-  { name: 'Salbutamol Syrup 2 mg/5 mL', cat: 'symp', conc: 0.4, minMg: 0.1, maxMg: 0.15, maxSingle: 4, freq: 'วันละ 3 ครั้ง (Max 4 mg/ครั้ง)' },
-];
-function calcPeds() {
-  const wt = parseFloat(document.getElementById('pedWt').value);
-  const cat = document.getElementById('pedCat').value;
-  const tb = document.getElementById('pedTableBody');
-  if (isNaN(wt) || wt <= 0) { tb.innerHTML = '<tr><td colspan="5">กรุณากรอกน้ำหนักตัวเด็ก (kg)</td></tr>'; return; }
-  tb.innerHTML = PEDS_DRUGS.filter(d => cat === 'all' || d.cat === cat).map(d => {
-    const eMin = Math.min(wt*d.minMg, d.maxSingle), eMax = Math.min(wt*d.maxMg, d.maxSingle);
-    const cap = (wt*d.maxMg >= d.maxSingle) ? ' <span class="pill p-red">ถึงเพดาน!</span>' : '';
-    const mg = eMin.toFixed(0)===eMax.toFixed(0) ? `${eMax.toFixed(0)} mg` : `${eMin.toFixed(0)}–${eMax.toFixed(0)} mg`;
-    const ml = (eMin/d.conc).toFixed(1)===(eMax/d.conc).toFixed(1) ? `<strong>${(eMax/d.conc).toFixed(1)} mL</strong>` : `<strong>${(eMin/d.conc).toFixed(1)}–${(eMax/d.conc).toFixed(1)} mL</strong>`;
-    return `<tr><td><strong>${d.name}</strong></td><td>${d.minMg===d.maxMg?d.minMg:`${d.minMg}–${d.maxMg}`} mg/kg</td><td>${mg}${cap}</td><td style="color:#0369a1;">${ml}</td><td>${d.freq}</td></tr>`;
-  }).join('');
+// ==================== MODULE 04: PEDIATRIC DOSE (19 REAL MAETHA SYRUPS — QSNICH VERIFIED) ====================
+function getPedAgeMonths() {
+  const v = Math.max(0.1, parseFloat(document.getElementById('pedAgeVal').value) || 4);
+  return document.getElementById('pedAgeUnit').value === 'yr' ? v * 12 : v;
+}
+function fmtRange(lo, hi, unit, dec = 1) {
+  const a = Number(lo.toFixed(dec)), b = Number(hi.toFixed(dec));
+  return a === b ? `${a} ${unit}` : `${a}–${b} ${unit}`;
+}
+function fmtTsp(mlLo, mlHi) {
+  const a = (mlLo / 5).toFixed(2).replace(/\.?0+$/, ''), b = (mlHi / 5).toFixed(2).replace(/\.?0+$/, '');
+  return a === b ? `${a} ช้อนชา` : `${a}–${b} ช้อนชา`;
 }
 
-// ==================== MODULE 05: DDI + VISIT TAG + LASA + INSULIN ====================
+const MAETHA_PEDS = [
+  // === 1. ยาฆ่าเชื้อ / ต้านไวรัส / ต้านเชื้อรา / พยาธิ (7 รายการ) ===
+  {
+    id: 'amox', cat: 'abx', grpLabel: 'ยาฆ่าเชื้อ / ต้านไวรัส / พยาธิ (7)',
+    name: 'Amoxicillin dry syr 125 mg/5 mL', strength: '125 mg / 5 mL (25 mg/mL)', bottleMl: 60, conc: 25,
+    stockNote: 'คลัง รพ.แม่ทามีเฉพาะความแรง 125 mg/5 mL (ไม่มี 250 mg/5 mL) • ขวด 60 mL',
+    ref: 'QSNICH / UpToDate Pediatric (Feb 2024)',
+    indications: [
+      { id: 'mild_q8', label: 'Mild–Moderate Infection (q8h: 25–50 mg/kg/day)', defDays: 7,
+        calc: (wt, mo) => {
+          const dLo = Math.min(wt*25/3, 500), dHi = Math.min(wt*50/3, 500);
+          return { mgLo: dLo, mgHi: dHi, times: 3, freq: 'ทุก 8 ชม. (วันละ 3 ครั้ง)', rule: '25–50 mg/kg/day แบ่ง q8h (Max 500 mg/dose)', capped: wt*50/3 > 500, warn: mo < 3 ? 'ทารก 1–3 เดือน ใช้ 25–50 mg/kg/day q8h หรือ 30 mg/kg/day BID' : '' };
+        }
+      },
+      { id: 'mild_q12', label: 'Mild–Moderate Infection (q12h: 25–45 mg/kg/day)', defDays: 7,
+        calc: (wt, mo) => {
+          const dLo = Math.min(wt*25/2, 875), dHi = Math.min(wt*45/2, 875);
+          return { mgLo: dLo, mgHi: dHi, times: 2, freq: 'ทุก 12 ชม. (วันละ 2 ครั้ง)', rule: '25–45 mg/kg/day แบ่ง q12h (Max 875 mg/dose)', capped: wt*45/2 > 875, warn: '' };
+        }
+      },
+      { id: 'gas', label: 'Tonsillopharyngitis — GAS (50 mg/kg/day × 10 วัน)', defDays: 10,
+        calc: (wt, mo) => {
+          const d = Math.min(wt*25, 500);
+          return { mgLo: d, mgHi: d, times: 2, freq: 'วันละ 2 ครั้ง นาน 10 วัน (หรือ 50 mg/kg OD)', rule: '25 mg/kg BID หรือ 50 mg/kg OD × 10 วัน (Max 1,000 mg/day)', capped: wt*50 > 1000, warn: mo < 36 ? 'เกณฑ์ GAS Tonsillopharyngitis ตาม QSNICH สำหรับเด็กอายุ 3–18 ปี' : 'ป้องกัน Rheumatic fever ต้องกินครบ 10 วันเต็ม' };
+        }
+      },
+      { id: 'aom', label: 'Acute Otitis Media / High-dose Sinusitis (80–90 mg/kg/day q12h)', defDays: 7,
+        calc: (wt, mo) => {
+          const dLo = Math.min(wt*80/2, 2000), dHi = Math.min(wt*90/2, 2000);
+          return { mgLo: dLo, mgHi: dHi, times: 2, freq: 'ทุก 12 ชม. (วันละ 2 ครั้ง)', rule: '80–90 mg/kg/day แบ่ง q12h (Max 2 g/dose)', capped: wt*90/2 > 2000, warn: 'ความแรง 125/5 mL ปริมาตรจะค่อนข้างมากในเด็กโต พิจารณาแคปซูล 250/500 mg หากกลืนเม็ดได้' };
+        }
+      },
+      { id: 'cap', label: 'Community-Acquired Pneumonia (90–100 mg/kg/day q8–12h)', defDays: 7,
+        calc: (wt, mo) => {
+          const dLo = Math.min(wt*90/3, 4000/3), dHi = Math.min(wt*100/3, 4000/3);
+          return { mgLo: dLo, mgHi: dHi, times: 3, freq: 'ทุก 8 ชม. (หรือแบ่งทุก 12 ชม.)', rule: '90–100 mg/kg/day แบ่ง q8–12h (Max 4 g/day)', capped: wt*100 > 4000, warn: mo < 3 ? 'CAP เกณฑ์นี้สำหรับทารก ≥ 3 เดือนขึ้นไป' : '' };
+        }
+      }
+    ]
+  },
+  {
+    id: 'amoxiclav', cat: 'abx', grpLabel: 'ยาฆ่าเชื้อ / ต้านไวรัส / พยาธิ (7)',
+    name: 'Amoxi-Clav dry syr 457 mg/5 mL (400/57)', strength: '400 mg Amox + 57 mg Clav / 5 mL (80 mg Amox/mL • สูตร 7:1)', bottleMl: 70, conc: 80,
+    stockNote: 'คลัง รพ.แม่ทามีสูตร 7:1 (400/57 mg/5 mL) ขวด 70 mL — คำนวณจาก Amoxicillin component เป็นหลัก',
+    ref: 'QSNICH / Pediatric Dosage Handbook 24th ed.',
+    indications: [
+      { id: 'gen_q12', label: 'General Infection สูตร 7:1 (25–45 mg Amox/kg/day q12h)', defDays: 7,
+        calc: (wt, mo) => {
+          if (wt >= 40) return { mgLo: 500, mgHi: 875, times: 2, freq: 'ทุก 12 ชม. (น้ำหนัก ≥ 40 กก. ใช้ขนาดผู้ใหญ่)', rule: '≥ 40 kg: 250–500 mg q8h หรือ 875 mg q12h (พิจารณาใช้ยาเม็ด)', capped: true, warn: 'CrCl < 30 mL/min ห้ามใช้ 875 mg; CrCl 10–30 ให้ 250–500 mg q12h' };
+          const dLo = Math.min(wt*25/2, 875), dHi = Math.min(wt*45/2, 875);
+          return { mgLo: dLo, mgHi: dHi, times: 2, freq: 'ทุก 12 ชม. (วันละ 2 ครั้ง พร้อมอาหาร)', rule: 'สูตร 7:1: 25–45 mg Amox/kg/day แบ่ง q12h (เด็ก 3 ด.–16 ปี, < 40 kg)', capped: wt*45/2 > 875, warn: mo < 3 ? 'เด็ก < 3 เดือน ใช้ด้วยความระมัดระวัง/ปรึกษากุมารแพทย์' : '' };
+        }
+      },
+      { id: 'gen_q8', label: 'General Infection สูตร 7:1 (20–40 mg Amox/kg/day q8h)', defDays: 7,
+        calc: (wt, mo) => {
+          const dLo = Math.min(wt*20/3, 500), dHi = Math.min(wt*40/3, 500);
+          return { mgLo: dLo, mgHi: dHi, times: 3, freq: 'ทุก 8 ชม. (วันละ 3 ครั้ง พร้อมอาหาร)', rule: 'สูตร 7:1: 20–40 mg Amox/kg/day แบ่ง q8h', capped: wt*40/3 > 500, warn: '' };
+        }
+      },
+      { id: 'high_aom', label: 'AOM / Sinusitis / CAP (High-dose 80–90 mg/kg/day — เตือนสูตร 14:1!)', defDays: 7,
+        calc: (wt, mo) => {
+          const dLo = Math.min(wt*80/2, 2000), dHi = Math.min(wt*90/2, 2000);
+          return { mgLo: dLo, mgHi: dHi, times: 2, freq: 'ทุก 12 ชม.', rule: '80–90 mg Amox/kg/day แบ่ง q12h', capped: wt*90/2 > 2000, warn: '⚠️ QSNICH แนะนำสูตร 14:1 (600/42.9) สำหรับ High-dose เพื่อลดท้องเสียจาก Clavulanate — คลัง รพ.แม่ทามีเฉพาะสูตร 7:1 (400/57) ควรเสริม Amoxicillin เดี่ยวร่วมแทนการเพิ่ม Amoxi-Clav 7:1!' };
+        }
+      }
+    ]
+  },
+  {
+    id: 'diclox', cat: 'abx', grpLabel: 'ยาฆ่าเชื้อ / ต้านไวรัส / พยาธิ (7)',
+    name: 'Dicloxacillin dry syr 62.5 mg/5 mL', strength: '62.5 mg / 5 mL (12.5 mg/mL)', bottleMl: 60, conc: 12.5,
+    stockNote: 'คลัง รพ.แม่ทา 62.5 mg/5 mL ขวด 60 mL • กินตอนท้องว่าง (ก่อนอาหาร 1 ชม. หรือหลังอาหาร 2 ชม.)',
+    ref: 'QSNICH / UpToDate Pediatric (Feb 2024)',
+    indications: [
+      { id: 'mild', label: 'Mild–Moderate Infection (12–25 mg/kg/day q6h)', defDays: 7,
+        calc: (wt, mo) => {
+          const dLo = Math.min(wt*12/4, 250), dHi = Math.min(wt*25/4, 250);
+          return { mgLo: dLo, mgHi: dHi, times: 4, freq: 'ทุก 6 ชม. (วันละ 4 ครั้ง ตอนท้องว่าง)', rule: '12–25 mg/kg/day แบ่ง q6h (Max 250 mg/dose)', capped: wt*25/4 > 250, warn: '' };
+        }
+      },
+      { id: 'ssti', label: 'Skin & Soft Tissue Infection — MSSA (25–50 mg/kg/day q6h)', defDays: 7,
+        calc: (wt, mo) => {
+          const dLo = Math.min(wt*25/4, 500), dHi = Math.min(wt*50/4, 500);
+          return { mgLo: dLo, mgHi: dHi, times: 4, freq: 'ทุก 6 ชม. (วันละ 4 ครั้ง ตอนท้องว่าง)', rule: '25–50 mg/kg/day แบ่ง q6h (Max 500 mg/dose)', capped: wt*50/4 > 500, warn: 'หากเด็กโตกลืนได้พิจารณาแคปซูล 250 mg (ยาน้ำความแรง 62.5/5 mL ปริมาตรสูง)' };
+        }
+      },
+      { id: 'bone', label: 'Severe / Step-down Bone & Joint (100 mg/kg/day q6h)', defDays: 14,
+        calc: (wt, mo) => {
+          const d = Math.min(wt*100/4, 500);
+          return { mgLo: d, mgHi: d, times: 4, freq: 'ทุก 6 ชม. (วันละ 4 ครั้ง)', rule: '100 mg/kg/day แบ่ง q6h (Max 500 mg/dose)', capped: wt*100/4 > 500, warn: '' };
+        }
+      }
+    ]
+  },
+  {
+    id: 'erythro', cat: 'abx', grpLabel: 'ยาฆ่าเชื้อ / ต้านไวรัส / พยาธิ (7)',
+    name: 'Erythromycin dry syr 125 mg/5 mL', strength: '125 mg / 5 mL (25 mg/mL)', bottleMl: 60, conc: 25,
+    stockNote: 'คลัง รพ.แม่ทา 125 mg/5 mL ขวด 60 mL • ระวัง DDI CYP3A4 (ห้ามใช้ร่วมกับ Domperidone / Simvastatin!)',
+    ref: 'QSNICH / Neofax 2024 / UpToDate (Feb 2024)',
+    indications: [
+      { id: 'gen', label: 'General Susceptible Infection (30–50 mg/kg/day q6–8h)', defDays: 7,
+        calc: (wt, mo) => {
+          const dLo = Math.min(wt*30/4, 1000), dHi = Math.min(wt*50/4, 1000);
+          return { mgLo: dLo, mgHi: dHi, times: 4, freq: 'ทุก 6 ชม. (หรือแบ่งทุก 8 ชม.)', rule: '30–50 mg/kg/day แบ่ง q6–8h (Max 4 g/day)', capped: wt*50 > 4000, warn: 'ระวังอาการปวดท้อง/คลื่นไส้ และ QTc prolongation (หลีกเลี่ยงร่วมกับ Domperidone)' };
+        }
+      },
+      { id: 'pertussis', label: 'Pertussis Treatment (10 mg/kg/dose QID × 7–14 วัน)', defDays: 14,
+        calc: (wt, mo) => {
+          const d = Math.min(wt*10, 500);
+          return { mgLo: d, mgHi: d, times: 4, freq: 'วันละ 4 ครั้ง (1–5 ด. × 14 วัน / ≥ 6 ด. × 7–14 วัน)', rule: '10 mg/kg/dose วันละ 4 ครั้ง (Max 2 g/day หรือ 500 mg/dose)', capped: wt*10 > 500, warn: mo < 1 ? 'ทารกแรกเกิดเสี่ยง IHPS (Pyloric stenosis) ปรึกษากุมารแพทย์' : '' };
+        }
+      },
+      { id: 'prokin', label: 'Prokinetic GI Motility (3 mg/kg/dose QID)', defDays: 5,
+        calc: (wt, mo) => {
+          const d = Math.min(wt*3, 250);
+          return { mgLo: d, mgHi: d, times: 4, freq: 'วันละ 4 ครั้ง', rule: '3 mg/kg/dose QID (Max 10 mg/kg/dose หรือ 250 mg/dose)', capped: wt*3 > 250, warn: 'ข้อมูลมีจำกัด — ใช้ตามดุลยพินิจแพทย์' };
+        }
+      }
+    ]
+  },
+  {
+    id: 'oseltamivir', cat: 'abx', grpLabel: 'ยาฆ่าเชื้อ / ต้านไวรัส / พยาธิ (7)',
+    name: 'Oseltamivir oral susp 6 mg/mL ★', strength: '6 mg / mL (ขวด 60 mL — คลัง รพ.แม่ทา!)', bottleMl: 60, conc: 6,
+    stockNote: '⚠️ สำคัญมาก: คลัง รพ.แม่ทาเป็นความแรง 6 mg/mL (ต่างจากตำรับ รพ.เด็ก 10 mg/mL!) — ระบบนี้หารด้วย 6 mg/mL ให้ตรงขวดจริง 100%',
+    ref: 'QSNICH / UpToDate Pediatric (Feb 2025)',
+    indications: [
+      { id: 'tx', label: 'Influenza Treatment — เริ่มภายใน 48 ชม. (นาน 5 วัน)', defDays: 5,
+        calc: (wt, mo) => {
+          let d, rule;
+          if (mo < 9) { d = wt * 3; rule = 'ทารก < 9 เดือน (Full-term): 3 mg/kg/dose ทุก 12 ชม. × 5 วัน'; }
+          else if (mo < 12) { d = wt * 3.5; rule = 'ทารก 9–11 เดือน: 3.5 mg/kg/dose ทุก 12 ชม. × 5 วัน'; }
+          else if (wt <= 15) { d = 30; rule = 'เด็ก > 1 ปี น้ำหนัก ≤ 15 kg: 30 mg วันละ 2 ครั้ง × 5 วัน'; }
+          else if (wt <= 23) { d = 45; rule = 'เด็ก > 1 ปี น้ำหนัก > 15–23 kg: 45 mg วันละ 2 ครั้ง × 5 วัน'; }
+          else if (wt <= 40) { d = 60; rule = 'เด็ก > 1 ปี น้ำหนัก > 23–40 kg: 60 mg วันละ 2 ครั้ง × 5 วัน'; }
+          else { d = 75; rule = 'เด็ก > 40 kg / วัยรุ่น / ผู้ใหญ่: 75 mg วันละ 2 ครั้ง × 5 วัน'; }
+          return { mgLo: d, mgHi: d, times: 2, freq: 'ทุก 12 ชม. (วันละ 2 ครั้ง) ติดต่อกัน 5 วัน', rule, capped: d >= 75, warn: '⚠️ ความแรงคลัง รพ.แม่ทา = 6 mg/mL (30 mg = 5 mL, 45 mg = 7.5 mL, 60 mg = 10 mL, 75 mg = 12.5 mL) • ปรับขนาดหาก CrCl < 60 mL/min/1.73m²' };
+        }
+      },
+      { id: 'px', label: 'Influenza Prophylaxis — ภายใน 48 ชม. หลังสัมผัส (นาน 10 วัน)', defDays: 10,
+        calc: (wt, mo) => {
+          if (mo < 3) return { blocked: true, warn: 'ไม่แนะนำ Prophylaxis ในทารกอายุ < 3 เดือน ยกเว้นแพทย์ผู้เชี่ยวชาญประเมินความเสี่ยงสูง' };
+          let d, rule;
+          if (mo < 9) { d = wt * 3; rule = 'ทารก 3–<9 เดือน: 3 mg/kg/dose วันละ 1 ครั้ง × 10 วัน'; }
+          else if (mo < 12) { d = wt * 3.5; rule = 'ทารก 9–11 เดือน: 3.5 mg/kg/dose วันละ 1 ครั้ง × 10 วัน'; }
+          else if (wt <= 15) { d = 30; rule = 'เด็ก 1–12 ปี ≤ 15 kg: 30 mg วันละ 1 ครั้ง × 10 วัน'; }
+          else if (wt <= 23) { d = 45; rule = 'เด็ก 1–12 ปี > 15–23 kg: 45 mg วันละ 1 ครั้ง × 10 วัน'; }
+          else if (wt <= 40) { d = 60; rule = 'เด็ก 1–12 ปี > 23–40 kg: 60 mg วันละ 1 ครั้ง × 10 วัน'; }
+          else { d = 75; rule = '> 40 kg / วัยรุ่น / ผู้ใหญ่: 75 mg วันละ 1 ครั้ง × 10 วัน'; }
+          return { mgLo: d, mgHi: d, times: 1, freq: 'วันละ 1 ครั้ง ติดต่อกัน 10 วัน', rule, capped: d >= 75, warn: '⚠️ คลัง รพ.แม่ทาความแรง 6 mg/mL (ตรวจสอบความแรงบนฉลากทุกครั้ง)' };
+        }
+      }
+    ]
+  },
+  {
+    id: 'nystatin', cat: 'abx', grpLabel: 'ยาฆ่าเชื้อ / ต้านไวรัส / พยาธิ (7)',
+    name: 'Nystatin oral susp 100,000 IU/mL', strength: '100,000 units / mL (ขวด 12 mL)', bottleMl: 12, conc: 100000, unit: 'units',
+    stockNote: 'คลัง รพ.แม่ทา 100,000 IU/mL ขวด 12 mL • เขย่าขวดและป้าย/อมกลั้วในช่องปากหลังกินนม/อาหาร',
+    ref: 'QSNICH / UpToDate Pediatric (Dec 2025)',
+    indications: [
+      { id: 'oral_candida', label: 'Oropharyngeal Candidiasis — Mild (7–14 วัน)', defDays: 7,
+        calc: (wt, mo) => {
+          if (mo < 1) return { mgLo: 200000, mgHi: 200000, times: 4, freq: 'วันละ 4 ครั้ง × 7–14 วัน (Preterm ใช้ 1 mL = 100,000 units)', rule: 'Term neonate: 200,000 units (2 mL) QID — หยอดกระพุ้งแก้มข้างละ 1 mL', capped: false, warn: 'หากเป็น Preterm ให้ลดเหลือ 100,000 units (1 mL) QID (ข้างละ 0.5 mL)' };
+          if (mo < 12) return { mgLo: 200000, mgHi: 200000, times: 4, freq: 'วันละ 4 ครั้ง × 7–14 วัน', rule: 'Infants (< 1 ปี): 200,000 units (2 mL) QID — กระพุ้งแก้มข้างละ 1 mL', capped: false, warn: '' };
+          return { mgLo: 400000, mgHi: 600000, times: 4, freq: 'วันละ 4 ครั้ง × 7–14 วัน', rule: 'Children & Adults: 400,000–600,000 units (4–6 mL) QID อมกลั้วครึ่งโดสแต่ละข้างให้นานที่สุดก่อนกลืน', capped: false, warn: 'ขวดละ 12 mL — คำนวณจำนวนขวดให้พอครบ 7–14 วัน' };
+        }
+      },
+      { id: 'pd_px', label: 'Peritonitis Prophylaxis (PD / Antibiotic / PEG)', defDays: 7,
+        calc: (wt, mo) => {
+          const d = Math.min(wt*5000, 500000);
+          return { mgLo: d, mgHi: d, times: 2, freq: 'วันละ 2 ครั้ง', rule: '5,000 units/kg/dose วันละ 2 ครั้ง (Max 500,000 units/dose)', capped: wt*5000 > 500000, warn: '' };
+        }
+      }
+    ]
+  },
+  {
+    id: 'albendazole', cat: 'abx', grpLabel: 'ยาฆ่าเชื้อ / ต้านไวรัส / พยาธิ (7)',
+    name: 'Albendazole susp 200 mg/5 mL ★', strength: '200 mg / 5 mL (10 mL) [หรือ 100 mg/5 mL (20 mL)]', bottleMl: 10, conc: 40,
+    stockNote: '⚠️ คลัง รพ.แม่ทามีขวด 200 mg/5 mL (10 mL = 400 mg/ขวด) เป็นหลัก (และเดิมมี 100 mg/5 mL 20 mL) — เลือกความแรงขวดด้านซ้ายให้ตรงฉลาก!',
+    ref: 'QSNICH / UpToDate Pediatric (Feb 2024)',
+    hasConcSwitch: [
+      { label: '200 mg/5 mL (40 mg/mL • ขวด 10 mL — คลังปัจจุบัน)', conc: 40, bottleMl: 10 },
+      { label: '100 mg/5 mL (20 mg/mL • ขวด 20 mL)', conc: 20, bottleMl: 20 }
+    ],
+    indications: [
+      { id: 'ascaris', label: 'Ascariasis / Pinworm / Hookworm (Single Dose)', defDays: 1,
+        calc: (wt, mo) => {
+          const d = mo <= 24 ? 200 : 400;
+          return { mgLo: d, mgHi: d, times: 1, freq: 'ให้ครั้งเดียว (อาจให้ซ้ำใน 2–3 สัปดาห์)', rule: mo <= 24 ? 'เด็ก ≤ 2 ปี: 200 mg ครั้งเดียว' : 'เด็ก > 2 ปี: 400 mg ครั้งเดียว', capped: true, warn: mo < 12 ? 'Hookworm ใช้ได้ตั้งแต่ ≥ 3 เดือน (200 mg); ประเมินข้อบ่งชี้ในเด็ก < 1 ปีโดยแพทย์' : 'กินพร้อมอาหารที่มีไขมันช่วยเพิ่มการดูดซึมในโรคพยาธินอกลำไส้' };
+        }
+      },
+      { id: 'giardia', label: 'Giardiasis (> 2 ปี: 10 mg/kg OD × 5 วัน)', defDays: 5,
+        calc: (wt, mo) => {
+          if (mo <= 24) return { blocked: true, warn: 'Giardiasis ตามเกณฑ์ QSNICH แนะนำในเด็กอายุ > 2 ปีขึ้นไป' };
+          const d = Math.min(wt*10, 400);
+          return { mgLo: d, mgHi: d, times: 1, freq: 'วันละ 1 ครั้ง นาน 5 วัน', rule: '10 mg/kg/dose OD × 5 วัน (Max 400 mg/dose)', capped: wt*10 > 400, warn: '' };
+        }
+      },
+      { id: 'ov', label: 'Liver Flukes — O. viverrini (10 mg/kg OD × 7 วัน)', defDays: 7,
+        calc: (wt, mo) => {
+          const d = Math.min(wt*10, 400);
+          return { mgLo: d, mgHi: d, times: 1, freq: 'วันละ 1 ครั้ง นาน 7 วัน', rule: '10 mg/kg/dose OD × 7 วัน', capped: wt*10 > 400, warn: '' };
+        }
+      },
+      { id: 'strongy', label: 'Strongyloidiasis (400 mg BID × 7 วัน)', defDays: 7,
+        calc: (wt, mo) => ({ mgLo: 400, mgHi: 400, times: 2, freq: 'วันละ 2 ครั้ง นาน 7 วัน', rule: 'Children & Adolescents: 400 mg วันละ 2 ครั้ง × 7 วัน', capped: true, warn: '' })
+      }
+    ]
+  },
+
+  // === 2. ลดไข้ / แก้ปวด / ทางเดินหายใจ & แก้แพ้ (6 รายการ) ===
+  {
+    id: 'paracetamol', cat: 'resp', grpLabel: 'ลดไข้ / แก้ปวด / ทางเดินหายใจ-แก้แพ้ (6)',
+    name: 'Paracetamol syr 120 mg/5 mL', strength: '120 mg / 5 mL (24 mg/mL)', bottleMl: 60, conc: 24,
+    stockNote: 'คลัง รพ.แม่ทามีเฉพาะความแรง 120 mg/5 mL (ไม่มี 250 mg/5 mL) • ขวด 60 mL',
+    ref: 'QSNICH / UpToDate Pediatric (Feb 2024)',
+    indications: [
+      { id: 'fever', label: 'Fever & Pain — Oral (10–15 mg/kg/dose q4–6h)', defDays: 3,
+        calc: (wt, mo) => {
+          const maxSingle = wt >= 50 ? 1000 : Math.min(wt * 15, 750);
+          const dLo = Math.min(wt*10, maxSingle), dHi = Math.min(wt*15, maxSingle);
+          const maxDay = Math.min(wt * 75, 4000);
+          return { mgLo: dLo, mgHi: dHi, times: 4, freq: 'ทุก 4–6 ชม. เมื่อมีไข้/ปวด (ไม่เกิน 5 ครั้ง/24 ชม.)', rule: `10–15 mg/kg/dose q4–6h • Max/วัน = ${maxDay.toFixed(0)} mg (≤ 75 mg/kg/day และ ≤ 4,000 mg/day)`, capped: wt*15 >= maxSingle && wt >= 50, warn: 'ปรับไต (≥ 2 ปี): CrCl < 10 หรือ HD/PD เพิ่มระยะห่างเป็นทุก 8 ชม. • โรคตับหลีกเลี่ยงการใช้ต่อเนื่องนาน' };
+        }
+      }
+    ]
+  },
+  {
+    id: 'ibuprofen', cat: 'resp', grpLabel: 'ลดไข้ / แก้ปวด / ทางเดินหายใจ-แก้แพ้ (6)',
+    name: 'Ibuprofen susp 100 mg/5 mL', strength: '100 mg / 5 mL (20 mg/mL)', bottleMl: 60, conc: 20,
+    stockNote: 'คลัง รพ.แม่ทา 100 mg/5 mL ขวด 60 mL • 🚫 ห้ามใช้ในเด็ก < 6 เดือน และห้ามใช้เมื่อสงสัยไข้เลือดออก (Dengue)!',
+    ref: 'QSNICH / UpToDate Pediatric (Feb 2024)',
+    indications: [
+      { id: 'fever', label: 'Antipyretic / Analgesic (≥ 6 เดือน: 5–10 mg/kg/dose q6–8h)', defDays: 3,
+        calc: (wt, mo) => {
+          if (mo < 6) return { blocked: true, warn: '🚫 ห้ามใช้ Ibuprofen ลดไข้ในเด็กอายุ < 6 เดือน! ให้ใช้ Paracetamol แทน' };
+          const dLo = Math.min(wt*5, 400), dHi = Math.min(wt*10, 400);
+          const maxDay = Math.min(wt*40, 1200);
+          const yr = mo / 12;
+          let fixed = mo < 12 ? '50 mg (2.5 mL)' : mo < 24 ? '75 mg (3.75 mL)' : yr < 4 ? '100 mg (5 mL)' : yr < 6 ? '150 mg (7.5 mL)' : yr < 9 ? '200 mg (10 mL)' : yr < 11 ? '250 mg (12.5 mL)' : yr < 12 ? '300 mg (15 mL)' : '200 mg ทุก 4–6 ชม.';
+          return { mgLo: dLo, mgHi: dHi, times: 3, freq: 'ทุก 6–8 ชม. หลังอาหารทันที (ไม่เกิน 4 ครั้ง/วัน)', rule: `5–10 mg/kg/dose (Max 400 mg/dose, Max/วัน ${maxDay.toFixed(0)} mg) | Fixed dose ช่วงอายุนี้: ${fixed}`, capped: wt*10 > 400, warn: '🚫 ห้ามใช้ในสงสัย Dengue / ไข้เลือดออก หรือ eGFR < 30 mL/min/1.73m² • หาก eGFR 30–<60 พิจารณาหยุดชั่วคราวเมื่อเสี่ยง AKI/ขาดน้ำ' };
+        }
+      },
+      { id: 'jia', label: 'Juvenile Idiopathic Arthritis — JIA (30–40 mg/kg/day)', defDays: 14,
+        calc: (wt, mo) => {
+          if (mo < 6) return { blocked: true, warn: 'ห้ามใช้ในเด็ก < 6 เดือน' };
+          const dLo = Math.min(wt*30/3, 800), dHi = Math.min(wt*40/3, 800);
+          return { mgLo: dLo, mgHi: dHi, times: 3, freq: 'วันละ 3–4 ครั้ง หลังอาหาร', rule: '30–40 mg/kg/day แบ่ง 3–4 ครั้ง (Max 800 mg/dose หรือ 2,400 mg/day)', capped: wt*40/3 > 800, warn: 'ติดตามอาการทางเดินอาหารและค่าไต (eGFR)' };
+        }
+      }
+    ]
+  },
+  {
+    id: 'cpm', cat: 'resp', grpLabel: 'ลดไข้ / แก้ปวด / ทางเดินหายใจ-แก้แพ้ (6)',
+    name: 'Chlorpheniramine (CPM) syr 2 mg/5 mL', strength: '2 mg / 5 mL (0.4 mg/mL)', bottleMl: 60, conc: 0.4,
+    stockNote: 'คลัง รพ.แม่ทา 2 mg/5 mL ขวด 60 mL • เด็ก < 2 ปีไม่แนะนำรูปแบบกิน',
+    ref: 'QSNICH / BNF for Children (2020–2021)',
+    indications: [
+      { id: 'oral', label: 'Allergy / Rhinorrhea — Oral (ตามช่วงอายุ)', defDays: 5,
+        calc: (wt, mo) => {
+          if (mo < 24) return { blocked: true, warn: '🚫 ไม่แนะนำ Chlorpheniramine ชนิดรับประทานในเด็กอายุ < 2 ปี (เสี่ยงง่วงซึม/กดการหายใจ — อายุ 6–23 เดือนพิจารณา Cetirizine แทน)' };
+          if (mo < 72) return { mgLo: 1, mgHi: 1, times: 4, freq: 'ทุก 4–6 ชม. (Max 6 mg/day = 15 mL/day)', rule: 'อายุ 2 ถึง < 6 ปี: 1 mg (2.5 mL) ทุก 4–6 ชม.', capped: false, warn: 'ทำให้ง่วงซึม — ห้ามกินซ้ำซ้อนกับยาแก้แพ้/ลดน้ำมูกสูตรผสมอื่น' };
+          if (mo < 144) return { mgLo: 2, mgHi: 2, times: 4, freq: 'ทุก 4–6 ชม. (Max 12 mg/day = 30 mL/day)', rule: 'อายุ 6 ถึง < 12 ปี: 2 mg (5 mL) ทุก 4–6 ชม.', capped: false, warn: 'ทำให้ง่วงซึม' };
+          return { mgLo: 4, mgHi: 4, times: 4, freq: 'ทุก 4–6 ชม. (Max 24 mg/day)', rule: 'อายุ ≥ 12 ปี: 4 mg (10 mL หรือเม็ด 4 mg × 1) ทุก 4–6 ชม.', capped: true, warn: '' };
+        }
+      }
+    ]
+  },
+  {
+    id: 'cetirizine', cat: 'resp', grpLabel: 'ลดไข้ / แก้ปวด / ทางเดินหายใจ-แก้แพ้ (6)',
+    name: 'Cetirizine syr 5 mg/5 mL', strength: '5 mg / 5 mL (1 mg/mL)', bottleMl: 60, conc: 1,
+    stockNote: 'มีรายการจ่ายใน HOSxP รพ.แม่ทา 5 mg/5 mL ขวด 60 mL • ปรับลด 50% เมื่อ GFR 10–29',
+    ref: 'QSNICH / UpToDate Pediatric (Feb 2024)',
+    indications: [
+      { id: 'allergy', label: 'Allergic Rhinitis / Chronic Urticaria (ตามช่วงอายุ)', defDays: 7,
+        calc: (wt, mo) => {
+          if (mo < 6) return { blocked: true, warn: '🚫 ไม่แนะนำ Cetirizine ในทารกอายุ < 6 เดือน' };
+          if (mo < 12) return { mgLo: 2.5, mgHi: 2.5, times: 1, freq: 'วันละ 1 ครั้ง', rule: 'อายุ 6 ถึง < 12 เดือน: 2.5 mg (2.5 mL) วันละ 1 ครั้ง', capped: false, warn: 'ปรับไต: GFR 10–29 หรือ HD/PD ลดขนาด 50% • GFR < 10 ไม่แนะนำให้ใช้' };
+          if (mo < 24) return { mgLo: 2.5, mgHi: 2.5, times: 1, freq: 'เริ่มวันละ 1 ครั้ง (ปรับได้ถึงวันละ 2 ครั้ง)', rule: 'อายุ 12–23 เดือน: เริ่ม 2.5 mg OD ปรับได้ถึง 2.5 mg BID', capped: false, warn: 'ปรับไต: GFR 10–29 ลด 50% • GFR < 10 ไม่แนะนำ' };
+          if (mo < 72) return { mgLo: 2.5, mgHi: 5, times: 1, freq: 'เริ่ม 2.5 mg OD เพิ่มได้ถึง 5 mg OD หรือ 2.5 mg BID (Max 5 mg/day)', rule: 'อายุ 2–5 ปี: 2.5–5 mg/day (Max 5 mg/day)', capped: false, warn: 'ปรับไต: GFR 10–29 ลด 50% • GFR < 10 ไม่แนะนำ' };
+          return { mgLo: 5, mgHi: 10, times: 1, freq: 'วันละ 1 ครั้ง', rule: 'อายุ ≥ 6 ปี–วัยรุ่น: 5–10 mg (5–10 mL) วันละ 1 ครั้ง', capped: true, warn: 'ปรับไต: GFR 10–29 ลด 50% • GFR < 10 ไม่แนะนำ' };
+        }
+      }
+    ]
+  },
+  {
+    id: 'gg', cat: 'resp', grpLabel: 'ลดไข้ / แก้ปวด / ทางเดินหายใจ-แก้แพ้ (6)',
+    name: 'Guaifenesin (GG) syr 100 mg/5 mL ★', strength: '100 mg / 5 mL (20 mg/mL — เข้มข้น 2 เท่าของ รพ.เด็ก!)', bottleMl: 60, conc: 20,
+    stockNote: '⚠️ สำคัญมาก: คลัง รพ.แม่ทาเป็นความแรง 100 mg/5 mL (เข้มข้นกว่า รพ.เด็ก 50 mg/5 mL ถึง 2 เท่า!) — ระบบนี้หารด้วย 20 mg/mL ให้ตรงขวดจริง 100%',
+    ref: 'QSNICH / UpToDate Pediatric (Feb 2024)',
+    indications: [
+      { id: 'cough', label: 'Expectorant / ขับเสมหะ (ตามช่วงอายุ)', defDays: 5,
+        calc: (wt, mo) => {
+          if (mo < 24) {
+            const d = wt * 12 / 6;
+            return { mgLo: d, mgHi: d, times: 6, freq: 'ทุก 4 ชม. (วันละ 6 ครั้ง — ใช้ด้วยความระมัดระวัง)', rule: 'อายุ < 2 ปี: 12 mg/kg/day แบ่งวันละ 6 ครั้ง', capped: false, warn: '⚠️ ความแรงคลัง รพ.แม่ทา = 100 mg/5 mL (20 mg/mL) — เด็ก < 2 ปีพิจารณาความจำเป็นและดื่มน้ำอุ่นร่วมด้วย' };
+          }
+          if (mo < 72) return { mgLo: 50, mgHi: 100, times: 4, freq: 'ทุก 4 ชม. ตามอาการ (ไม่เกิน 6 ครั้ง/วัน, Max 600 mg/day)', rule: 'อายุ 2 ถึง < 6 ปี: 50–100 mg/ครั้ง (2.5–5 mL ของขวด 100/5)', capped: false, warn: '⚠️ คลัง รพ.แม่ทาความแรง 100 mg/5 mL (เข้มข้น 2 เท่าของ รพ.เด็ก)' };
+          if (mo < 144) return { mgLo: 100, mgHi: 200, times: 4, freq: 'ทุก 4 ชม. ตามอาการ (ไม่เกิน 6 ครั้ง/วัน, Max 1.2 g/day)', rule: 'อายุ 6 ถึง < 12 ปี: 100–200 mg/ครั้ง (5–10 mL ของขวด 100/5)', capped: false, warn: '⚠️ คลัง รพ.แม่ทาความแรง 100 mg/5 mL' };
+          return { mgLo: 200, mgHi: 400, times: 4, freq: 'ทุก 4 ชม. ตามอาการ (ไม่เกิน 6 ครั้ง/วัน, Max 2.4 g/day)', rule: 'อายุ ≥ 12 ปี: 200–400 mg/ครั้ง (10–20 mL)', capped: true, warn: '' };
+        }
+      }
+    ]
+  },
+  {
+    id: 'salbutamol', cat: 'resp', grpLabel: 'ลดไข้ / แก้ปวด / ทางเดินหายใจ-แก้แพ้ (6)',
+    name: 'Salbutamol syr 2 mg/5 mL', strength: '2 mg / 5 mL (0.4 mg/mL)', bottleMl: 60, conc: 0.4,
+    stockNote: 'คลัง รพ.แม่ทา 2 mg/5 mL ขวด 60 mL • กลุ่มพ่น NB/MDI ออกฤทธิ์เร็วและผลข้างเคียงใจสั่นน้อยกว่ายากิน',
+    ref: 'QSNICH / UpToDate Pediatric (Feb 2024)',
+    indications: [
+      { id: 'oral', label: 'Bronchodilator — Oral Syrup (2–6 ปี / 6–14 ปี / >14 ปี)', defDays: 5,
+        calc: (wt, mo) => {
+          if (mo < 24) return { blocked: true, warn: 'เด็ก < 2 ปี ไม่แนะนำ Salbutamol รูปแบบกิน (เสี่ยงใจสั่น/มือสั่น) — แนะนำพ่น MDI ผ่าน Spacer 2–6 puff หรือ NB 0.15 mg/kg/dose (Min 2.5 mg)' };
+          if (mo < 72) {
+            const dLo = Math.min(wt*0.1, 4), dHi = Math.min(wt*0.2, 4);
+            return { mgLo: dLo, mgHi: dHi, times: 3, freq: 'วันละ 3 ครั้ง (Max 12 mg/day)', rule: 'อายุ 2–6 ปี: 0.1–0.2 mg/kg/dose วันละ 3 ครั้ง (Max 12 mg/day)', capped: wt*0.2*3 > 12, warn: 'อ้างอิงพ่น (QSNICH): NB 0.15 mg/kg/dose (Min 2.5 mg) q20min × 3 (Max 10 mg) | MDI 2–6 puff ผ่าน Spacer' };
+          }
+          if (mo < 168) return { mgLo: 2, mgHi: 2, times: 3, freq: 'วันละ 3–4 ครั้ง (Max 24 mg/day)', rule: 'อายุ 6–14 ปี: 2 mg (5 mL) วันละ 3–4 ครั้ง', capped: false, warn: 'อ้างอิงพ่น Hyperkalemia (≥ 5 ปี): < 25 kg พ่น 2.5 mg NB / ≥ 25 kg พ่น 5 mg NB' };
+          return { mgLo: 2, mgHi: 4, times: 3, freq: 'วันละ 3–4 ครั้ง (Max 32 mg/day)', rule: 'วัยรุ่น > 14 ปี: 2–4 mg (5–10 mL) วันละ 3–4 ครั้ง', capped: true, warn: '' };
+        }
+      }
+    ]
+  },
+
+  // === 3. ทางเดินอาหาร & วิตามิน/ธาตุเหล็ก (6 รายการ) ===
+  {
+    id: 'domperidone', cat: 'gi', grpLabel: 'ทางเดินอาหาร & วิตามิน/ธาตุเหล็ก (6)',
+    name: 'Domperidone susp 5 mg/5 mL (1 mg/mL)', strength: '1 mg / mL (5 mg / 5 mL • ขวด 30 mL)', bottleMl: 30, conc: 1,
+    stockNote: 'คลัง รพ.แม่ทา 1 mg/mL ขวด 30 mL • กินก่อนอาหารอย่างน้อย 15 นาที • 🚫 ห้ามใช้ร่วมกับ Erythromycin (เสี่ยง QTc!)',
+    ref: 'QSNICH / BNF for Children (2020–2021)',
+    indications: [
+      { id: 'nv', label: 'Nausea / Vomiting (0.25 mg/kg TID • Max 0.75 mg/kg/day)', defDays: 3,
+        calc: (wt, mo) => {
+          if (mo < 1) return { blocked: true, warn: 'Nausea/Vomiting ตาม BNFc สำหรับอายุ > 1 เดือนขึ้นไป (ทารกแรกเกิดใช้เฉพาะ GERD ภายใต้กุมารแพทย์)' };
+          if (wt >= 35 || mo >= 144) return { mgLo: 10, mgHi: 10, times: 3, freq: 'วันละ 3 ครั้ง ก่อนอาหาร ≥ 15 นาที (Max 30 mg/day)', rule: 'อายุ 12–17 ปี หรือน้ำหนัก ≥ 35 kg: 10 mg (10 mL) วันละ 3 ครั้ง', capped: true, warn: '⚠️ ระวัง QTc prolongation และ EPS — ห้ามใช้ร่วมกับ CYP3A4 inhibitor แรง เช่น Erythromycin' };
+          const d = Math.min(wt * 0.25, 10);
+          return { mgLo: d, mgHi: d, times: 3, freq: 'วันละ 3 ครั้ง ก่อนอาหาร ≥ 15 นาที (Max 0.75 mg/kg/day)', rule: 'อายุ > 1 เดือน & ≤ 35 kg: 0.25 mg/kg/dose วันละ 3 ครั้ง', capped: wt*0.25 > 10, warn: '⚠️ กินก่อนอาหาร ≥ 15 นาที • หลีกเลี่ยงร่วมกับ Erythromycin' };
+        }
+      },
+      { id: 'gerd', label: 'GERD (0.25 mg/kg TID — เพิ่มได้ถึง 0.4 mg/kg TID)', defDays: 7,
+        calc: (wt, mo) => {
+          if (mo >= 144) return { mgLo: 10, mgHi: 10, times: 3, freq: 'วันละ 3 ครั้ง ก่อนอาหาร ≥ 15 นาที', rule: 'อายุ 12–18 ปี: 10 mg วันละ 3 ครั้ง', capped: true, warn: '' };
+          const dLo = Math.min(wt*0.25, 10), dHi = Math.min(wt*0.4, 20);
+          return { mgLo: dLo, mgHi: dHi, times: 3, freq: 'วันละ 3 ครั้ง ก่อนอาหาร ≥ 15 นาที', rule: 'เริ่ม 0.25 mg/kg TID (Max 10 mg/dose); หากไม่ตอบสนองเพิ่มได้ถึง 0.4 mg/kg TID (Max 20 mg/dose)', capped: wt*0.25 > 10, warn: 'เฝ้าระวัง QTc prolongation' };
+        }
+      }
+    ]
+  },
+  {
+    id: 'hyoscine', cat: 'gi', grpLabel: 'ทางเดินอาหาร & วิตามิน/ธาตุเหล็ก (6)',
+    name: 'Hyoscine-N-butylbromide syr 5 mg/5 mL', strength: '5 mg / 5 mL (1 mg/mL • ขวด 30 mL)', bottleMl: 30, conc: 1,
+    stockNote: 'คลัง รพ.แม่ทา 5 mg/5 mL ขวด 30 mL • ปวดเกร็งทั่วไปใช้ในเด็ก ≥ 6 ปีขึ้นไป',
+    ref: 'QSNICH / BNF for Children (2021)',
+    indications: [
+      { id: 'spasm', label: 'GI / GU Spasm / IBS — Oral (≥ 6 ปี)', defDays: 3,
+        calc: (wt, mo) => {
+          if (mo < 72) return { blocked: true, warn: '🚫 สำหรับปวดเกร็ง GI/GU ทั่วไป (Oral) ตาม BNFc แนะนำเฉพาะเด็กอายุ 6 ปีขึ้นไป — เด็กเล็กให้เลือกโหมด Bowel colic in palliative care ภายใต้แพทย์เท่านั้น' };
+          if (mo < 144) return { mgLo: 10, mgHi: 10, times: 3, freq: 'วันละ 3 ครั้ง', rule: 'อายุ 6–11 ปี: 10 mg (10 mL) วันละ 3 ครั้ง', capped: false, warn: 'หากเด็กกลืนเม็ดได้พิจารณา Hyoscine tab 10 mg (ยาน้ำขวดละ 30 mL)' };
+          return { mgLo: 20, mgHi: 20, times: 4, freq: 'วันละ 4 ครั้ง', rule: 'อายุ 12–17 ปี: 20 mg (20 mL หรือเม็ด 10 mg × 2) วันละ 4 ครั้ง', capped: true, warn: '' };
+        }
+      },
+      { id: 'palliative', label: 'Bowel Colic in Palliative Care — Oral', defDays: 5,
+        calc: (wt, mo) => {
+          if (mo <= 12) { const dLo = Math.min(wt*0.3, 5), dHi = Math.min(wt*0.5, 5); return { mgLo: dLo, mgHi: dHi, times: 4, freq: 'วันละ 3–4 ครั้ง', rule: '1–12 เดือน: 0.3–0.5 mg/kg/dose วันละ 3–4 ครั้ง (Max 5 mg/dose)', capped: wt*0.5 > 5, warn: 'เฉพาะ Palliative care ภายใต้แพทย์ดูแล' }; }
+          if (mo < 60) return { mgLo: 5, mgHi: 5, times: 4, freq: 'วันละ 3–4 ครั้ง', rule: '2–4 ปี: 5 mg (5 mL) วันละ 3–4 ครั้ง', capped: false, warn: '' };
+          if (mo < 144) return { mgLo: 10, mgHi: 10, times: 4, freq: 'วันละ 3–4 ครั้ง', rule: '5–11 ปี: 10 mg (10 mL) วันละ 3–4 ครั้ง', capped: false, warn: '' };
+          return { mgLo: 10, mgHi: 20, times: 4, freq: 'วันละ 3–4 ครั้ง', rule: '12–17 ปี: 10–20 mg วันละ 3–4 ครั้ง', capped: true, warn: '' };
+        }
+      }
+    ]
+  },
+  {
+    id: 'simethicone', cat: 'gi', grpLabel: 'ทางเดินอาหาร & วิตามิน/ธาตุเหล็ก (6)',
+    name: 'Simethicone drops 40 mg/0.6 mL', strength: '40 mg / 0.6 mL (66.7 mg/mL • ขวด 15 mL)', bottleMl: 15, conc: 40/0.6,
+    stockNote: 'คลัง รพ.แม่ทา 67 mg/mL (= 40 mg/0.6 mL) ขวด 15 mL พร้อมหลอดหยด',
+    ref: 'QSNICH / UpToDate Pediatric (Jul 2026)',
+    indications: [
+      { id: 'gas', label: 'Antiflatulent / ท้องอืดมีลมในท้อง (ตามอายุ & น้ำหนัก)', defDays: 5,
+        calc: (wt, mo) => {
+          if (mo < 24 && wt < 10.9) return { mgLo: 20, mgHi: 20, times: 4, freq: 'วันละ 4 ครั้ง หลังอาหารและก่อนนอน (Max 240 mg/day)', rule: 'อายุ < 2 ปี & น้ำหนัก < 10.9 kg: 20 mg (0.3 mL) วันละ 4 ครั้ง', capped: false, warn: '' };
+          if (mo < 144) return { mgLo: 40, mgHi: 40, times: 4, freq: 'วันละ 4 ครั้ง หลังอาหารและก่อนนอน (Max 480 mg/day)', rule: 'อายุ < 2 ปี (≥ 10.9 kg) หรือ 2–<12 ปี: 40 mg (0.6 mL) วันละ 4 ครั้ง', capped: false, warn: '' };
+          return { mgLo: 40, mgHi: 125, times: 4, freq: 'วันละ 4 ครั้ง หลังอาหารและก่อนนอน (Max 500 mg/day)', rule: 'อายุ ≥ 12 ปี: 40–125 mg/มื้อ (พิจารณาใช้ยาเม็ดเคี้ยว)', capped: true, warn: '' };
+        }
+      }
+    ]
+  },
+  {
+    id: 'ferrous', cat: 'gi', grpLabel: 'ทางเดินอาหาร & วิตามิน/ธาตุเหล็ก (6)',
+    name: 'Ferrous fumarate drops 15 mg Fe/0.6 mL ★', strength: '15 mg Elemental Iron / 0.6 mL (= 45 mg salt/0.6 mL • 25 mg Fe/mL)', bottleMl: 15, conc: 25,
+    stockNote: '⚠️ ย้ำหน่วยสำคัญ: Ferrous fumarate มี Elemental Iron 33% → 15 mg Elemental Fe / 0.6 mL = 45 mg Salt / 0.6 mL • ระบบนี้คำนวณจาก Elemental Iron 100%',
+    ref: 'QSNICH / UpToDate (Feb 2024) / ESPGHAN (2018)',
+    indications: [
+      { id: 'ida_tx', label: 'Treatment of IDA (3–6 mg Elemental Fe/kg/day)', defDays: 30,
+        calc: (wt, mo) => {
+          const dLo = Math.min(wt*3, 150), dHi = Math.min(wt*6, 300);
+          return { mgLo: dLo/2, mgHi: dHi/2, times: 2, freq: 'แบ่งให้วันละ 1–3 ครั้ง (แสดงค่าต่อครั้งเมื่อแบ่งวันละ 2 ครั้ง)', rule: `3–6 mg elemental Fe/kg/day = ${dLo.toFixed(0)}–${dHi.toFixed(0)} mg elemental Fe/วัน (Max 150–300 mg/day)`, capped: wt*6 > 300, warn: '⚠️ หน่วยที่คำนวณคือ Elemental Iron (25 mg Fe/mL = 15 mg Fe ต่อ 0.6 mL) • อุจจาระสีดำเป็นปกติของยาธาตุเหล็ก' };
+        }
+      },
+      { id: 'ida_px', label: 'Prevention of IDA (ตามช่วงอายุ — Fixed dose ในเด็ก ≥ 5 ปี!)', defDays: 30,
+        calc: (wt, mo) => {
+          if (mo < 1) return { mgLo: Math.min(wt*2, 15), mgHi: Math.min(wt*2, 15), times: 1, freq: 'วันละ 1–2 ครั้ง (เริ่มเมื่ออายุ ≥ 14 วันในทารกคลอดก่อนกำหนด)', rule: 'Premature neonate: 2 mg elemental Fe/kg/day (Max 15 mg/day)', capped: wt*2 > 15, warn: '' };
+          if (mo < 6) return { mgLo: wt*1, mgHi: wt*3, times: 1, freq: 'วันละ 1 ครั้ง นาน 3 เดือน', rule: 'อายุ 1 ถึง < 6 เดือน: 1–3 mg elemental Fe/kg/day OD × 3 เดือน', capped: false, warn: '' };
+          if (mo < 60) return { mgLo: Math.min(wt*2, 30), mgHi: Math.min(wt*3, 30), times: 1, freq: 'วันละ 1 ครั้ง นาน 3 เดือน (Max 30 mg/day)', rule: 'อายุ 6 เดือน ถึง < 5 ปี: 2–3 mg elemental Fe/kg/day OD (Max 30 mg/day)', capped: wt*3 > 30, warn: '' };
+          if (mo <= 144) return { mgLo: 30, mgHi: 60, times: 1, freq: 'วันละ 1 ครั้ง นาน 3 เดือน (+ Folic acid)', rule: 'อายุ 5–12 ปี: ขนาดคงที่ 30–60 mg elemental Fe/วัน (Fixed dose — ไม่คูณน้ำหนัก!)', capped: true, warn: '✅ ใช้ขนาดคงที่ 30–60 mg/day ตาม WHO/UpToDate (ไม่คูณ kg เพื่อป้องกัน Iron toxicity; เด็กโตพิจารณายาเม็ด Ferrous fumarate 65 mg Fe)' };
+          return { mgLo: 60, mgHi: 120, times: 1, freq: 'วันละ 1 ครั้ง นาน 3–4 เดือน (+ Folic acid)', rule: 'อายุ > 12 ปี: ขนาดคงที่ 60–120 mg elemental Fe/วัน (พิจารณายาเม็ด)', capped: true, warn: '✅ ขนาดคงที่ 60–120 mg/day (Fixed dose — เด็กโตใช้ยาเม็ดสะดวกกว่าหยด)' };
+        }
+      }
+    ]
+  },
+  {
+    id: 'lactulose', cat: 'gi', grpLabel: 'ทางเดินอาหาร & วิตามิน/ธาตุเหล็ก (6)',
+    name: 'Lactulose syr 66.7% (10 g/15 mL)', strength: '66.7% (10 g / 15 mL = 667 mg/mL • ขวด 100 mL)', bottleMl: 100, conc: 10000/15, unit: 'mL_direct',
+    stockNote: 'คลัง รพ.แม่ทาขวด 100 mL (10 g/15 mL) • ปรับขนาดยาตามลักษณะอุจจาระ',
+    ref: 'QSNICH / UpToDate Pediatric (Feb 2024)',
+    indications: [
+      { id: 'constip_age', label: 'Constipation — คิดตามช่วงอายุ', defDays: 7,
+        calc: (wt, mo) => {
+          if (mo < 12) return { mlLo: 2.5, mlHi: 2.5, times: 2, freq: 'วันละ 2 ครั้ง (ปรับตามอาการ)', rule: '1–11 เดือน: 2.5 mL วันละ 2 ครั้ง', capped: false, warn: '' };
+          if (mo < 60) return { mlLo: 2.5, mlHi: 10, times: 2, freq: 'วันละ 2 ครั้ง (ปรับตามอาการ)', rule: '1–4 ปี: 2.5–10 mL วันละ 2 ครั้ง', capped: false, warn: '' };
+          if (mo < 216) return { mlLo: 5, mlHi: 20, times: 2, freq: 'วันละ 2 ครั้ง (ปรับตามอาการ)', rule: '5–17 ปี: 5–20 mL วันละ 2 ครั้ง (Max 60 mL/day)', capped: false, warn: '' };
+          return { mlLo: 15, mlHi: 30, times: 1, freq: 'วันละ 1–2 ครั้ง (Max 60 mL/day)', rule: 'ผู้ใหญ่: 15–30 mL/วัน (10–20 g/วัน)', capped: true, warn: '' };
+        }
+      },
+      { id: 'constip_wt', label: 'Constipation — คิดตามน้ำหนักตัว (1.5–3 mL/kg/day)', defDays: 7,
+        calc: (wt, mo) => {
+          const lo = Math.min(wt*1.5/2, 30), hi = Math.min(wt*3/2, 30);
+          return { mlLo: lo, mlHi: hi, times: 2, freq: 'แบ่งวันละ 1–2 ครั้ง (แสดงต่อครั้งเมื่อแบ่ง 2 ครั้ง • Max 60 mL/day)', rule: '1–2 g/kg/day (= 1.5–3 mL/kg/day) แบ่ง 1–2 ครั้ง', capped: wt*3 > 60, warn: '' };
+        }
+      },
+      { id: 'pse', label: 'Portal Systemic Encephalopathy — PSE', defDays: 7,
+        calc: (wt, mo) => {
+          if (mo < 12) return { mlLo: 2.5/3, mlHi: 10/3, times: 3, freq: 'แบ่งวันละ 3–4 ครั้ง (2.5–10 mL/day)', rule: 'Infants: 2.5–10 mL/day แบ่ง 3–4 ครั้ง จนถ่ายอุจจาระนุ่มวันละ 2–3 ครั้ง', capped: false, warn: '' };
+          return { mlLo: 40/4, mlHi: 90/4, times: 4, freq: 'แบ่งวันละ 3–4 ครั้ง (40–90 mL/day)', rule: 'Children: 40–90 mL/day แบ่ง 3–4 ครั้ง ปรับทุก 1–2 วันจนถ่ายนุ่มวันละ 2–3 ครั้ง', capped: false, warn: '' };
+        }
+      }
+    ]
+  },
+  {
+    id: 'mtv', cat: 'gi', grpLabel: 'ทางเดินอาหาร & วิตามิน/ธาตุเหล็ก (6)',
+    name: 'Multivitamin syr (60 mL)', strength: 'ยาน้ำเชื่อมวิตามินรวม (เกณฑ์ บช.ก. เด็ก 1–8 ปี)', bottleMl: 60, conc: 1, unit: 'mL_direct',
+    stockNote: 'คลัง รพ.แม่ทามีรูปแบบ Multivitamin syrup • ตรวจสอบส่วนประกอบตามฉลากบริษัทที่จัดซื้อ',
+    ref: 'QSNICH & ประกาศบัญชียาหลักแห่งชาติ บช.ก. (27 ก.พ. 2567)',
+    indications: [
+      { id: 'supp', label: 'Vitamin Supplementation (ตามช่วงอายุ)', defDays: 14,
+        calc: (wt, mo) => {
+          if (mo < 12) return { mlLo: 0.5, mlHi: 0.5, times: 1, freq: 'วันละ 1 ครั้ง (⚠️ เด็ก < 1 ปีควรใช้สูตร Drops 0.5 mL OD)', rule: 'ทารก < 1 ปี: บช.ก. แนะนำสูตร Multivitamins Drop (6–11 เดือน)', capped: false, warn: 'ยาน้ำเชื่อมมาตรฐาน บช.ก. ออกแบบสำหรับเด็กอายุ 1–8 ปี — ทารก < 1 ปีควรตรวจสอบขนาดวิตามิน A/D บนฉลาก' };
+          if (mo <= 72) return { mlLo: 5, mlHi: 5, times: 1, freq: 'วันละ 1 ครั้ง (OD)', rule: 'อายุ 1–6 ปี: 5 mL วันละ 1 ครั้ง', capped: false, warn: '' };
+          return { mlLo: 5, mlHi: 10, times: 1, freq: 'วันละ 1 ครั้ง (OD)', rule: 'อายุ > 6 ปี: 5–10 mL วันละ 1 ครั้ง (อายุ ≥ 9 ปีพิจารณายาเม็ด 1 tab OD)', capped: false, warn: '' };
+        }
+      }
+    ]
+  }
+];
+
+function initPedDropdowns() {
+  const sel = document.getElementById('pedDrugSel');
+  if (!sel) return;
+  const groups = {};
+  MAETHA_PEDS.forEach(d => { if (!groups[d.grpLabel]) groups[d.grpLabel] = []; groups[d.grpLabel].push(d); });
+  sel.innerHTML = Object.entries(groups).map(([g, arr]) =>
+    `<optgroup label="${g}">${arr.map(d => `<option value="${d.id}">${d.name}</option>`).join('')}</optgroup>`
+  ).join('');
+  sel.value = 'paracetamol';
+  onPedDrugChange();
+}
+
+function onPedDrugChange() {
+  const id = document.getElementById('pedDrugSel').value;
+  const d = MAETHA_PEDS.find(x => x.id === id) || MAETHA_PEDS[0];
+  const indSel = document.getElementById('pedIndSel');
+  indSel.innerHTML = d.indications.map(i => `<option value="${i.id}">${i.label}</option>`).join('');
+  document.getElementById('pedDays').value = d.indications[0].defDays || 5;
+  const ex = document.getElementById('pedExtraOpt');
+  if (d.hasConcSwitch) {
+    ex.innerHTML = `<div class="field"><label>เลือกความแรงขวด Albendazole ที่หยิบจ่ายจริง</label><select id="pedConcOpt" onchange="calcPedDetail()">${d.hasConcSwitch.map((c, idx) => `<option value="${idx}">${c.label}</option>`).join('')}</select></div>`;
+  } else {
+    ex.innerHTML = '';
+  }
+  calcPedDetail();
+}
+
+function loadPedPreset(wt, ageV, ageU, drugId) {
+  document.getElementById('pedWt').value = wt;
+  document.getElementById('pedAgeVal').value = ageV;
+  document.getElementById('pedAgeUnit').value = ageU;
+  document.getElementById('pedDrugSel').value = drugId;
+  onPedDrugChange();
+  calcPedsAll();
+}
+
+function jumpPedDrug(drugId) {
+  document.getElementById('pedDrugSel').value = drugId;
+  onPedDrugChange();
+  const btn = document.querySelectorAll('#view-mod4 .stab-btn')[0];
+  if (btn) switchSubTab('mod4', 'm4-calc', btn);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function calcPedDetail() {
+  const wt = parseFloat(document.getElementById('pedWt').value);
+  const mo = getPedAgeMonths();
+  const ageTxt = mo < 12 ? `${mo.toFixed(0)} เดือน` : `${(mo/12).toFixed(1).replace(/\.0$/,'')} ปี`;
+  const days = Math.max(1, parseInt(document.getElementById('pedDays').value) || 5);
+  const id = document.getElementById('pedDrugSel').value;
+  const d = MAETHA_PEDS.find(x => x.id === id) || MAETHA_PEDS[0];
+  const indId = document.getElementById('pedIndSel').value;
+  const ind = d.indications.find(x => x.id === indId) || d.indications[0];
+  const out = document.getElementById('pedDetailOut');
+  const vt = document.getElementById('pedVisitTag');
+
+  if (isNaN(wt) || wt <= 0) { out.innerHTML = '<div class="alert alert-amber">กรุณากรอกน้ำหนักตัวเด็ก (kg)</div>'; return; }
+
+  let conc = d.conc, bottleMl = d.bottleMl, strengthTxt = d.strength;
+  if (d.hasConcSwitch && document.getElementById('pedConcOpt')) {
+    const sw = d.hasConcSwitch[parseInt(document.getElementById('pedConcOpt').value) || 0];
+    conc = sw.conc; bottleMl = sw.bottleMl; strengthTxt = sw.label;
+  }
+
+  const res = ind.calc(wt, mo);
+  if (res.blocked) {
+    out.innerHTML = `
+      <div class="alert alert-red" style="font-size:14px;"><strong>${res.warn}</strong></div>
+      <div class="alert alert-blue" style="font-size:12.5px;margin-bottom:0;"><strong>คลัง รพ.แม่ทา:</strong> ${d.stockNote}<br><strong>อ้างอิง:</strong> ${d.ref}</div>`;
+    vt.value = `Case Pediatric Dose Safety Alert (อ้างอิง QSNICH)\nผู้ป่วยเด็ก อายุ ${ageTxt} น้ำหนัก ${wt} kg | ยาที่พิจารณา: ${d.name}\nประเมิน: ${res.warn}\nเรียนแพทย์พิจารณาปรับเปลี่ยนยาตามช่วงอายุที่ปลอดภัย`;
+    return;
+  }
+
+  let mlLo, mlHi, doseTxt;
+  if (d.unit === 'mL_direct') {
+    mlLo = res.mlLo; mlHi = res.mlHi;
+    doseTxt = fmtRange(mlLo, mlHi, 'mL', 1);
+  } else {
+    mlLo = res.mgLo / conc; mlHi = res.mgHi / conc;
+    const u = d.unit || 'mg';
+    doseTxt = fmtRange(res.mgLo, res.mgHi, u, u === 'mg' && res.mgHi < 10 ? 1 : 0);
+  }
+  const mlTxt = fmtRange(mlLo, mlHi, 'mL', mlHi < 2 ? 2 : 1);
+  const tspTxt = mlHi >= 2.5 ? ` (${fmtTsp(mlLo, mlHi)})` : '';
+  const totMlHi = mlHi * res.times * days;
+  const bottles = Math.max(1, Math.ceil(totMlHi / bottleMl));
+
+  out.innerHTML = `
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
+      <div style="background:#f0f9ff;border:2px solid #0284c7;border-radius:10px;padding:11px 13px;">
+        <div style="font-size:11.5px;font-weight:700;color:#0369a1;">ปริมาตรป้อนจริง / ครั้ง (คลัง รพ.แม่ทา)</div>
+        <div style="font-size:24px;font-weight:800;color:#0b243b;line-height:1.2;">${mlTxt}</div>
+        <div style="font-size:12px;font-weight:700;color:#0369a1;">${tspTxt ? tspTxt.replace(/[()]/g,'') : 'ใช้กระบอกฉีดยาป้อนยา (Oral syringe)'}</div>
+      </div>
+      <div style="background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:10px;padding:11px 13px;">
+        <div style="font-size:11.5px;font-weight:700;color:#475569;">ขนาดยา / ครั้ง ${res.capped ? '<span class="tag-bad">ชนเพดานสูงสุด!</span>' : ''}</div>
+        <div style="font-size:20px;font-weight:800;color:#0f2942;line-height:1.25;">${doseTxt}</div>
+        <div style="font-size:12px;color:#334155;font-weight:700;">จ่าย ${days} วัน ≈ <strong>${bottles} ขวด</strong> (รวม ~${totMlHi.toFixed(0)} mL / ขวดละ ${bottleMl} mL)</div>
+      </div>
+    </div>
+    <div class="alert alert-green" style="font-size:13px;margin-bottom:8px;">
+      <strong>🕒 วิธีใช้ &amp; ความถี่:</strong> ${res.freq}<br>
+      <strong>📐 เกณฑ์คำนวณ (QSNICH):</strong> ${res.rule}
+    </div>
+    ${res.warn ? `<div class="alert alert-amber" style="font-size:13px;margin-bottom:8px;"><strong>⚠️ ข้อควรระวังทางคลินิก:</strong> ${res.warn}</div>` : ''}
+    <div class="alert alert-blue" style="font-size:12.5px;margin-bottom:0;">
+      <strong>🏥 ความแรงคลัง รพ.แม่ทา:</strong> ${strengthTxt}<br>
+      <strong>หมายเหตุคลัง:</strong> ${d.stockNote}<br>
+      <strong>แหล่งอ้างอิง:</strong> ${d.ref}
+    </div>`;
+
+  vt.value = `Case Pediatric Dose Verification (อ้างอิง QSNICH & คลังยา รพ.แม่ทา)\nผู้ป่วยเด็ก อายุ ${ageTxt} | น้ำหนัก ${wt} kg\nยา: ${d.name} (${strengthTxt})\nข้อบ่งชี้: ${ind.label}\nขนาดคำนวณ: ${doseTxt}/ครั้ง = ${mlTxt}/ครั้ง${tspTxt} | ${res.freq}\nจ่าย ${days} วัน ≈ ${bottles} ขวด (ขวดละ ${bottleMl} mL)${res.capped ? ' [จำกัดที่เพดานสูงสุด Max Dose]' : ''}\n${res.warn ? 'หมายเหตุ: ' + res.warn.replace(/[⚠️🚫✅]/g,'').trim() : 'เภสัชกรตรวจสอบขนาดยาและแนะนำผู้ปกครองใช้กระบอกฉีดยาป้อนยาเรียบร้อย'}`;
+}
+
+function calcPedsAll() {
+  const wt = parseFloat(document.getElementById('pedWt').value);
+  const mo = getPedAgeMonths();
+  const ageTxt = mo < 12 ? `${mo.toFixed(0)} เดือน` : `${(mo/12).toFixed(1).replace(/\.0$/,'')} ปี`;
+  const cat = document.getElementById('pedCat').value;
+  const q = (document.getElementById('pedSearch')?.value || '').toLowerCase().trim();
+  const sumEl = document.getElementById('pedAllSummary');
+  if (sumEl) sumEl.textContent = `น้ำหนัก ${isNaN(wt)?'-':wt} kg • อายุ ${ageTxt} (อ้างอิง รพ.เด็ก QSNICH)`;
+  const tb = document.getElementById('pedTableBody');
+  if (!tb) return;
+  if (isNaN(wt) || wt <= 0) { tb.innerHTML = '<tr><td colspan="6">กรุณากรอกน้ำหนักตัวเด็ก (kg)</td></tr>'; return; }
+
+  tb.innerHTML = MAETHA_PEDS.filter(d => (cat === 'all' || d.cat === cat) && (!q || (d.name + ' ' + d.strength).toLowerCase().includes(q))).map(d => {
+    const ind = d.indications[0];
+    const res = ind.calc(wt, mo);
+    if (res.blocked) {
+      return `<tr style="background:#fef2f2;"><td><strong>${d.name}</strong><div style="font-size:11px;color:#64748b;">${d.strength}</div></td><td colspan="4" style="color:#b91c1c;font-weight:700;">${res.warn}</td><td><button class="btn btn-outline" style="padding:4px 9px;font-size:11.5px;" onclick="jumpPedDrug('${d.id}')">ดูรายละเอียด</button></td></tr>`;
+    }
+    let mlLo, mlHi, doseTxt;
+    if (d.unit === 'mL_direct') { mlLo = res.mlLo; mlHi = res.mlHi; doseTxt = fmtRange(mlLo, mlHi, 'mL', 1); }
+    else { mlLo = res.mgLo / d.conc; mlHi = res.mgHi / d.conc; const u = d.unit || 'mg'; doseTxt = fmtRange(res.mgLo, res.mgHi, u, u === 'mg' && res.mgHi < 10 ? 1 : 0); }
+    const mlTxt = fmtRange(mlLo, mlHi, 'mL', mlHi < 2 ? 2 : 1);
+    const cap = res.capped ? ' <span class="tag-bad">Max</span>' : '';
+    return `<tr>
+      <td><strong>${d.name}</strong><div style="font-size:11px;color:#64748b;">ขวด ${d.bottleMl} mL</div></td>
+      <td style="font-size:12px;">${ind.label}</td>
+      <td>${doseTxt}${cap}</td>
+      <td style="color:#0369a1;font-weight:800;font-size:14px;">${mlTxt}</td>
+      <td style="font-size:12px;">${res.freq}</td>
+      <td><button class="btn btn-navy" style="padding:4px 9px;font-size:11.5px;" onclick="jumpPedDrug('${d.id}')">คำนวณ →</button></td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="6">ไม่พบรายการยาที่ค้นหา</td></tr>';
+}
+
+function calcPeds() { initPedDropdowns(); calcPedsAll(); }
+
+// ==================== MODULE 05: HIGH-ALERT DRUGS (HAD) & IV ADMINISTRATION CDS ====================
+function goHadTab(panelId) {
+  const sec = document.getElementById('view-mod5');
+  const btns = sec.querySelectorAll('.stab-btn');
+  const map = { 'had-pump': 0, 'had-mon': 1, 'had-extrav': 2, 'had-inj': 3, 'had-dc': 4 };
+  if (map[panelId] !== undefined && btns[map[panelId]]) switchSubTab('mod5', panelId, btns[map[panelId]]);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+const HAD_17_LIST = [
+  { name: 'Norepinephrine 4 mg/4 mL (Levophed)', mix: '4 mg + D5W 100 mL (40 mcg/mL) | 8 mg + D5W 100 mL (Central line เท่านั้น)', mon: 'BP/MAP/HR/EKG ทุก 5 นาทีจนถึงเป้า (MAP ≥ 65) แล้วทุก 15–30 นาที • Notify: BP > 160/90, HR > 120, Rate > 30 mL/hr (พิจารณา Refer), Extravasation', ysite: 'ห้ามผสม/ร่วมสาย NaHCO₃ หรือด่าง • Extravasation: ประคบอุ่น + Terbutaline/Phentolamine' },
+  { name: 'Adrenaline 1 mg/1 mL (Epinephrine)', mix: '6 mg หรือ 12 mg + NSS/D5W 100 mL (ผ่าน Infusion pump; พ้นแสง 24 ชม.)', mon: 'BP/HR ทุก 10–15 นาทีจน MAP ≥ 65 แล้วทุก 1 ชม. (Anaphylaxis ทุก 10 นาที 30 นาที) • Notify: BP > 160/110, HR > 120, Extravasation', ysite: 'ห้ามร่วมสาย Ampicillin, NaHCO₃ • ห้ามใช้หากเปลี่ยนเป็นสีชมพู/น้ำตาล • ประคบอุ่นหากรั่ว' },
+  { name: 'Dopamine 250 mg/10 mL', mix: '1:1 (500 mg + D5W 500 mL) หรือ 2:1 (1,000 mg + D5W 500 mL) • D5W เป็นหลัก', mon: 'BP/HR/EKG ทุก 10–15 นาทีจน MAP ≥ 65 แล้วทุก 1 ชม. • Notify: BP > 160/90, HR > 120, ปลายมือเท้าเขียว, Arrhythmia', ysite: 'ห้ามร่วมสาย NaHCO₃, Furosemide, RI, Ampicillin, Amphotericin B, Gentamicin • ประคบอุ่นหากรั่ว' },
+  { name: 'Nicardipine 10 mg/10 mL (Cardepine)', mix: '20 mg (2 amp) + NSS 80 mL (= 0.2 mg/mL) • Start 25 mL/hr (5 mg/hr), Max 75 mL/hr (15 mg/hr)', mon: 'BP/HR ทุก 5 นาทีจนถึงเป้า แล้วทุก 15–30 นาที • เปลี่ยนเส้น Peripheral ทุก 12 ชม. • Notify: BP < 100/60 (< 90/60 เสี่ยง Stroke), HR < 60/> 120', ysite: 'ห้ามผสม NaHCO₃ และ Ringer Lactate • พ้นแสงคงตัว 24 ชม. (ไม่พ้นแสง 14 ชม.) • ประคบเย็นหากรั่ว' },
+  { name: 'Nitroglycerin (NTG) 50 mg/10 mL', mix: '50 mg + NSS 115 mL (Max 400 mcg/mL) • Start 3 mL/hr ปรับ ±2 mL/hr q5–15m, Max 30 mL/hr', mon: 'BP/HR/EKG ทุก 15 นาทีใน 30 นาทีแรก แล้วทุก 1 ชม. • Notify: BP < 90/60, HR < 60, ตาพร่ามัว/ปากแห้งให้หยุดยา', ysite: 'ห้าม IV Push! ห้ามร่วมสาย Diazepam • แก้ Hypotension: หยุดยา+นอนราบยกขา+NSS (ห้ามใช้ Epi/Dopa!)' },
+  { name: 'Potassium Chloride (KCl) 20 mEq/10 mL', mix: 'ห้าม IV Push! ผสม NSS เป็นหลัก พลิกขวดให้เข้ากันก่อนแขวน • Peripheral ≤ 10 mEq/hr (แนะนำ ≤ 40–60 mEq/L)', mon: 'BP/EKG/Urine output/Serum K⁺ ทุก 4 ชม. • Notify: BP < 90/60 หรือ > 160/110, HR < 60/> 120, Urine < 0.5 mL/kg/hr (หยุดยาทันทีหากใจสั่น/แน่นอก!)', ysite: 'ห้ามผสมในสารละลายมี Ca/Phosphate • ห้ามร่วมสาย Phenytoin, Amphotericin B • Antidote HyperK: Ca gluconate 10%' },
+  { name: 'Phenytoin 250 mg/5 mL (Dilantin)', mix: 'Load 10–15 mg/kg (Max 1,000 mg) ใน NSS 100 mL เท่านั้น! • Rate ≤ 50 mg/min (30–45 นาที) • NSS flush ก่อน–หลัง', mon: 'Monitor EKG, BP, O₂sat ทุก 10 นาทีขณะและหลัง drip 20 นาที แล้วทุก 1 ชม. • Notify: BP < 90/60, HR > 120, Nystagmus, Ataxia', ysite: 'ห้ามผสม D5W / ห้ามแช่ตู้เย็น (ตกตะกอนทันที!) • ห้ามร่วมสาย KCl, Morphine, RI, Lidocaine, Pethidine' },
+  { name: 'Amiodarone 150 mg/3 mL (PTC 2569)', mix: 'D5W เท่านั้น! Rapid 150 mg + D5W 97 mL (10 นาที) → Slow 300 mg + D5W 194 mL (40 mL/hr) → Maint 600 mg + D5W 288 mL (15 mL/hr)', mon: 'BP/HR/EKG ทุก 15 นาที ชม.แรก, ชม. 2–3 แล้วทุก 1 ชม. • Notify: BP < 90/60, HR < 60, AV block, QTc ยาว', ysite: 'ห้ามร่วมสาย NaHCO₃, Heparin, Ceftazidime, Aminophylline • ขวด PVC คงตัว 2 ชม. / แก้ว 24 ชม.' },
+  { name: 'Magnesium Sulfate 50% (1 g/2 mL • PTC 2569)', mix: 'ห้าม IV Push เร็ว! Direct IV เข้มข้น ≤ 20% • Eclampsia Load 4 g in NSS/D5W 100–250 mL (15–20 นาที) → Maint 1–2 g/hr', mon: 'RR, Deep Tendon Reflex (DTR), Urine output ทุก 1 ชม. • Notify/หยุดยา: RR < 12, DTR หาย, Urine < 30 mL/hr', ysite: 'ห้ามแช่เย็น (ตกตะกอน) • Antidote ข้างเตียงเสมอ: Calcium gluconate 10% 1 g (10 mL) IV ช้าๆ 3–5 นาที' },
+  { name: 'Morphine inj 10 mg/1 mL (PTC 2569)', mix: 'Direct IV เจือจาง SWI/NSS ≥ 5 mL ฉีดช้าๆ 4–5 นาที • ปรับลดขนาดในไตเสื่อม/สูงอายุ', mon: 'RR, O₂sat, Sedation score, BP ทุก 15–30 นาทีใน ชม.แรก • Notify/หยุด: RR < 10–12, O₂sat < 92%, ปลุกไม่ตื่น', ysite: 'ห้ามร่วมสาย Phenytoin, Furosemide, NaHCO₃ • Antidote: Naloxone 0.04–0.4 mg IV' },
+  { name: 'Pethidine inj 50 mg/1 mL (PTC 2569)', mix: 'Direct IV เจือจางความเข้มข้น ≤ 10 mg/mL ฉีดช้าๆ 1–2 นาที • เลี่ยงใช้ซ้ำในผู้ป่วยไตเสื่อม (สะสม Norpethidine ทำให้ชัก!)', mon: 'RR, O₂sat, Sedation score, BP, อาการสั่น/ชัก • Notify: RR < 12, สับสน, กระตุก', ysite: 'ห้ามร่วมสาย Phenytoin, Furosemide, NaHCO₃ • Antidote: Naloxone' },
+  { name: 'Midazolam inj 5 mg/1 mL (PTC 2569)', mix: 'Direct IV ฉีดช้าๆ ≥ 2 นาที (ไตเสื่อม/สูงอายุลดขนาด) • เตรียมอุปกรณ์ช่วยหายใจพร้อมข้างเตียง', mon: 'RR, O₂sat, BP, ระดับความรู้สึกตัวต่อเนื่อง • Notify: RR < 10, O₂sat < 92%, BP < 90/60', ysite: 'ห้ามร่วมสาย NaHCO₃, Dexamethasone, Omeprazole • Antidote: Flumazenil (ห้ามใช้ถ้าเสี่ยงชัก/TCA)' },
+  { name: 'Regular Insulin (RI) 100 IU/mL (PTC 2569)', mix: 'IV Drip 1:1 (RI 50 U + NSS 50 mL = 1 U/mL; Flush สายทิ้ง 20 mL ก่อนให้) • DKA 0.1 U/kg/hr | HyperK 10 U + 50%G 50 mL', mon: 'DTX ทุก 1 ชม. จนคงที่ & Serum K⁺ ทุก 2–4 ชม. • Notify: DTX < 70 mg/dL, K⁺ < 3.3 mEq/L (ห้ามเริ่ม RI ถ้า K⁺ < 3.3!)', ysite: 'ห้ามร่วมสาย Dopamine, Phenytoin, NaHCO₃ • Antidote: 50% Glucose 25–50 mL IV' },
+  { name: 'Enoxaparin 60 mg/0.6 mL (PTC 2569)', mix: 'ฉีดเข้าชั้นไขมันหน้าท้อง (SC) เท่านั้น! ห้ามไล่ฟองอากาศทิ้ง ห้ามถูนวดหลังฉีด • CrCl < 30 ปรับเป็น 1 mg/kg OD', mon: 'CBC/Platelet, SCr/eGFR, สัญญาณเลือดออก (จ้ำเลือด ปัสสาวะแดง อุจจาระดำ)', ysite: 'ห้ามฉีด IM! • ระวังซ้ำซ้อนกับ Warfarin/NSAIDs • Antidote: Protamine (แก้ฤทธิ์ได้บางส่วน ~60%)' },
+  { name: 'Adenosine 6 mg/2 mL (PTC 2569)', mix: 'ไม่ต้องเจือจาง • SVT: Rapid IV Push 1–2 วินาที (6 mg → 12 mg → 12 mg) ตามด้วย NSS flush 20 mL ทันที!', mon: 'Continuous EKG monitoring + Defibrillator พร้อมข้างเตียง • แจ้งผู้ป่วยอาจรู้สึกแน่นอก/หน้าแดงชั่วคราว 10–20 วินาที', ysite: 'ห้ามผสมในสารน้ำหยดช้า (ครึ่งชีวิต < 10 วินาที!) • ห้ามใช้ใน 2nd/3rd degree AV block หรือ Severe Asthma' },
+  { name: 'Digoxin inj 0.25 mg/2 mL (PTC 2569)', mix: 'ฉีด IV ช้าๆ อย่างน้อย 5 นาที (ไม่เจือจางหรือเจือจาง 4 เท่าใน NSS/D5W) • ห้าม IM', mon: 'ตรวจ HR (ต้อง ≥ 60/min), EKG, Serum K⁺/Mg²⁺/Cr ก่อนให้ยา • เฝ้าระวังคลื่นไส้ เห็นแสงสีเหลือง-เขียว', ysite: 'ภาวะ Hypokalemia เพิ่มพิษ Digoxin รุนแรง! • ปรับลดขนาดในไตเสื่อม' },
+  { name: 'Sodium Bicarbonate 7.5% & Vancomycin 500 mg (PTC 2569)', mix: 'NaHCO₃ 7.5% (44.6 mEq/50 mL): ห้ามร่วมสายทุก Catecholamine/Ca • Vancomycin 500 mg: SWI 10 mL + NSS/D5W ≥ 100 mL (≤ 5 mg/mL) Drip ≥ 60 นาที', mon: 'NaHCO₃: Monitor ABG/K⁺/IV site (Vesicant) • Vancomycin: Monitor ผื่นแดงคอ-อก (Red Man Syndrome), SCr/eGFR', ysite: 'NaHCO₃ ตกตะกอนกับ Ca gluconate และทำลาย NE/Adrenaline/Dopamine ทันที! • Vancomycin ปรับตามไต (CrCl)' }
+];
+
+const MAETHA_INJ_2567 = [
+  { name: 'Ceftriaxone 1 g', cat: 'abx', dil: 'NSS, D5W, SWI (ห้ามมี Ca²⁺!)', prep: 'IM: 1% Lidocaine 3.5 mL | IV Push: SWI 9.6 mL | IV Inf: ≥ 50–100 mL', rate: 'IV Push 2–4 นาที | IV Inf 30 นาที', stab: 'RT 24 ชม. / ตู้เย็น 3 วัน', renal: 'ไม่ต้องปรับไต (ยกเว้นไต+ตับวายร่วม) • ห้ามร่วมสาย Calcium/LRS!' },
+  { name: 'Clindamycin 600 mg/4 mL', cat: 'abx', dil: 'NSS, D5W, D5S', prep: 'ห้าม IV Push! เจือจาง 300–600 mg ใน ≥ 50 mL (conc ≤ 18 mg/mL)', rate: 'IV Inf ≥ 20–30 นาที (≤ 30 mg/min)', stab: 'RT 24 ชม. / ตู้เย็น 48 ชม.', renal: 'ไม่ต้องปรับไต • ให้เร็วเกินเสี่ยง Cardiac arrest!' },
+  { name: 'Meropenem 1 g', cat: 'abx', dil: 'NSS, D5W, SWI', prep: 'IV Push: SWI 20 mL | IV Inf: เจือจาง 50–100 mL (Extended inf 3 ชม. ใน NSS)', rate: 'IV Inf 15–30 นาที (หรือ Extended 3 ชม. ใน MDR)', stab: 'NSS RT 4 ชม. (ตู้เย็น 24 ชม.) | D5W RT 1 ชม.', renal: '✓ ต้องปรับตาม CrCl! • คงตัวใน NSS นานกว่า D5W มาก' },
+  { name: 'Piperacillin + Tazobactam 4.5 g', cat: 'abx', dil: 'NSS, D5W, SWI', prep: 'ละลาย 4.5 g ด้วย SWI/NSS ≥ 20 mL → เจือจางต่อ 50–100 mL', rate: 'IV Inf 30 นาที (หรือ Extended inf 3–4 ชม.)', stab: 'RT 24 ชม. / ตู้เย็น 48 ชม.', renal: '✓ ต้องปรับตาม CrCl! • ห้ามร่วมสาย Aminoglycoside/LRS' },
+  { name: 'Metronidazole 500 mg/100 mL', cat: 'abx', dil: 'พร้อมใช้ (Ready-to-use)', prep: 'ไม่ต้องเจือจาง (ห้ามแช่ตู้เย็นจะตกผลึก)', rate: 'IV Inf 30–60 นาที', stab: 'ใช้ทันทีหลังเปิด พ้นแสง', renal: 'ไม่ต้องปรับไต (ESRD ลด 50% ได้) • งดแอลกอฮอล์' },
+  { name: 'Ceftazidime 1 g', cat: 'abx', dil: 'NSS, D5W, SWI', prep: 'IM: SWI/Lidocaine 3 mL | Direct IV: SWI 10 mL | IV Inf: 50–100 mL', rate: 'Direct IV 3–5 นาที | IV Inf 15–30 นาที', stab: 'ละลาย RT 24 ชม./เย็น 7 วัน • เจือจาง 2 ชม.', renal: '✓ ต้องปรับตาม CrCl! • ละลายแล้วมีฟอง CO₂ เป็นปกติ' },
+  { name: 'Cefazolin 1 g', cat: 'abx', dil: 'NSS, D5W, SWI', prep: 'IM/Direct IV: SWI 3 mL (Direct IV เพิ่มเป็น 10 mL) | IV Inf: 50–100 mL', rate: 'Direct IV 3–5 นาที | IV Inf 30–60 นาที', stab: 'ละลาย RT 8 ชม./เย็น 7 วัน • เจือจาง RT 24 ชม.', renal: '✓ ต้องปรับตาม CrCl! • ห้ามร่วมสาย Aminoglycoside' },
+  { name: 'Amoxi-Clav 1.2 g IV', cat: 'abx', dil: 'SWI, NSS (ห้าม D5W!)', prep: 'ละลาย 1.2 g ด้วย SWI 20 mL | IV Inf เจือจาง NSS 50–100 mL', rate: 'Direct IV ช้าๆ 3–4 นาที | IV Inf 30–40 นาที', stab: 'ใช้ภายใน 20 นาทีหลังละลาย / 4 ชม. ใน NSS', renal: '✓ ปรับไตเมื่อ CrCl < 30 • สลายตัวเร็วมากใน D5W!' },
+  { name: 'Ampicillin 1 g', cat: 'abx', dil: 'NSS, D5W, SWI', prep: 'IM/Direct IV: SWI 6–10 mL | IV Inf: ≥ 50 mL', rate: 'Direct IV ≥ 5–15 นาที | IV Inf ≥ 30 นาที', stab: 'ละลาย RT 1 ชม. • เจือจาง NSS 4–8 ชม. (D5W 2 ชม.)', renal: '✓ ต้องปรับตาม CrCl! • ฉีดเร็วเสี่ยงชัก • ห้ามร่วมสาย Aminoglycoside' },
+  { name: 'Gentamicin 80 mg/2 mL', cat: 'abx', dil: 'NSS, D5W', prep: 'IV Inf เจือจางใน NSS/D5W 50–200 mL', rate: 'IV Inf 30–60 นาที', stab: 'RT 24 ชม.', renal: '✓ ปรับตาม CrCl & น้ำหนัก! • เฝ้าระวังพิษไต/หู • ห้ามร่วมสาย Beta-lactam' },
+  { name: 'Vancomycin 500 mg (HAD)', cat: 'abx', dil: 'NSS, D5W', prep: 'ละลาย 500 mg ด้วย SWI 10 mL → เจือจาง ≥ 100 mL (≤ 5 mg/mL)', rate: 'IV Inf ≥ 60 นาที (Max 10 mg/min)', stab: 'ละลายตู้เย็น 14 วัน • เจือจาง RT 24 ชม.', renal: '✓ ต้องปรับตาม CrCl! • ฉีดเร็วเกิด Red Man Syndrome' },
+  { name: 'Amikacin 500 mg/2 mL', cat: 'abx', dil: 'NSS, D5W', prep: 'IV Inf เจือจาง 500 mg ใน NSS/D5W 100–200 mL', rate: 'IV Inf 30–60 นาที (ทารก 1–2 ชม.)', stab: 'RT 24 ชม.', renal: '✓ ต้องปรับตาม CrCl! • เฝ้าระวังพิษไตและหู' },
+  { name: 'Ciprofloxacin 400 mg/200 mL', cat: 'abx', dil: 'พร้อมใช้ (2 mg/mL)', prep: 'ห้าม Direct IV! เก็บในกล่องพ้นแสง ห้ามแช่ตู้เย็น', rate: 'IV Inf ≥ 60 นาที / 400 mg', stab: 'ใช้ทันที (พ้นแสง ≤ 3 วันหลังออกจากกล่อง)', renal: '✓ ปรับเมื่อ CrCl < 30 • ระวัง QTc / Hypoglycemia' },
+  { name: 'Amphotericin B 50 mg', cat: 'abx', dil: 'D5W เท่านั้น! (ห้าม NSS!)', prep: 'ละลาย 50 mg ด้วย SWI 10 mL → เจือจาง D5W ≥ 500 mL (≤ 0.1 mg/mL)', rate: 'IV Inf 2–6 ชม. (แนะนำ ≥ 4 ชม.)', stab: 'ละลาย RT 24 ชม./เย็น 7 วัน • เจือจาง RT 24 ชม.', renal: '✓ เฝ้าระวังพิษไต, K⁺/Mg²⁺ ต่ำ, ไข้หนาวสั่น • ห้ามผสม NSS (ตกตะกอนทันที!)' },
+  { name: 'Dexamethasone 4 mg/1 mL', cat: 'crit', dil: 'NSS, D5W', prep: 'Direct IV ไม่เจือจาง (≤ 4–8 mg) | IV Inf เจือจาง 50 mL', rate: 'Direct IV ช้าๆ 1–5 นาที | IV Inf 15–30 นาที', stab: 'RT 24 ชม.', renal: 'ไม่ต้องปรับไต • ฉีดเร็วทำให้แสบคันบริเวณฝีเย็บ (Perineal itching)' },
+  { name: 'Furosemide 20 mg/2 mL & 250 mg/25 mL', cat: 'crit', dil: 'NSS, D5W (พ้นแสง)', prep: 'Direct IV 20–40 mg ไม่เจือจาง | High dose 250 mg เจือจาง NSS', rate: 'Direct IV ช้าๆ ≤ 4 mg/min (ขนาดสูง ≤ 4 mg/min ป้องกันหูหนวก!)', stab: 'เจือจาง RT 24 ชม. พ้นแสง (ห้ามแช่เย็นจะตกตะกอน)', renal: 'ห้ามใช้ถ้า Anuria • ให้เร็วเกินเสี่ยง Ototoxicity!' },
+  { name: 'Omeprazole 40 mg IV', cat: 'crit', dil: 'SWI (ตัวทำละลายในกล่อง), NSS, D5W', prep: 'ละลายด้วยตัวทำละลาย 10 mL | IV Inf เจือจาง NSS/D5W 50–100 mL', rate: 'Direct IV ช้าๆ ≥ 2.5–5 นาที | IV Inf 20–30 นาที', stab: 'หลังละลายใช้ใน 4 ชม. • เจือจาง NSS 12 ชม. / D5W 6 ชม.', renal: 'ไม่ต้องปรับไต • ห้ามใช้หากสารละลายเปลี่ยนสี' },
+  { name: 'Tranexamic acid 250 mg/5 mL', cat: 'crit', dil: 'NSS, D5W', prep: 'Direct IV ไม่เจือจาง หรือเจือจาง ≥ 50 mL', rate: 'ช้าๆ ≤ 100 mg/min (1 mL/min — 1 g ให้นาน ≥ 10 นาที)', stab: 'เจือจาง RT 24 ชม.', renal: '✓ ต้องปรับตาม CrCl! • ฉีดเร็วทำให้ความดันตก/เวียนศีรษะ' },
+  { name: 'Calcium gluconate 10% (1 g/10 mL)', cat: 'crit', dil: 'D5W แนะนำ (หรือ NSS)', prep: 'Direct IV ช้าๆ หรือเจือจาง 50–100 mL', rate: 'Direct IV < 1.5 mL/min (1 g นาน 3–10 นาที) + Monitor EKG', stab: 'RT 24 ชม.', renal: 'ห้ามร่วมสาย Ceftriaxone, NaHCO₃, Phosphate! • Vesicant หากรั่ว' },
+  { name: 'Oxytocin 10 U/1 mL (HAD)', cat: 'crit', dil: 'NSS, D5W, LRS', prep: 'IV Inf เจือจางในสารน้ำ 500–1,000 mL ผ่าน Infusion pump', rate: 'ชักนำคลอด: 0.5–2 mU/min เพิ่มทุก 30–60 นาที (Max 20 mU/min)', stab: 'RT 24 ชม.', renal: 'ไม่ต้องปรับไต • เฝ้าระวังมดลูกหดรัดตัวถี่ (Uterine hyperstimulation) & Water intoxication' },
+  { name: 'Vitamin K1 (1 mg/0.5 mL & 10 mg/mL)', cat: 'crit', dil: 'NSS, D5W (พ้นแสง)', prep: 'IV Inf เจือจางใน 50 mL (ไม่แนะนำ Direct IV เร็ว เสี่ยง Anaphylactoid)', rate: 'IV Inf ช้าๆ 20–30 นาที (≤ 1 mg/min)', stab: 'ใช้ทันทีหลังเจือจาง พ้นแสง', renal: 'ไม่ต้องปรับไต • ห้ามฉีด IM ในผู้ป่วยกิน Warfarin!' },
+  { name: '50% Glucose 50 mL (HAD)', cat: 'crit', dil: 'พร้อมใช้ (Hypertonic!)', prep: 'ผู้ใหญ่ 25–50 mL IV push ช้าๆ ทางเส้นใหญ่ • เด็กเจือจางเป็น 10%D', rate: 'ช้าๆ 3–5 นาที • ล้างสายด้วย NSS ตาม', stab: 'ใช้ครั้งเดียวทิ้ง', renal: 'Hyperosmolar Vesicant — ตรวจ IV site ป้องกัน Extravasation' }
+];
+
+let LAST_HAD_STATE = { drugTitle: '', mix: '', rateTxt: '', wt: 60, notify: '', ysite: '' };
+
+function onHadDrugChange() {
+  const k = document.getElementById('hadDrugSel').value;
+  const box = document.getElementById('hadDynInputs');
+  let html = '';
+  if (k === 'ne') {
+    html = `
+      <div class="form-row">
+        <div class="field"><label>สูตรผสม รพ.แม่ทา</label>
+          <select id="hpConc" onchange="calcHadPump()">
+            <option value="40" selected>4 mg (1 amp) + D5W 100 mL (40 mcg/mL) — มาตรฐาน</option>
+            <option value="80">8 mg (2 amp) + D5W 100 mL (80 mcg/mL) — ★ Central Line เท่านั้น</option>
+          </select>
+        </div>
+        <div class="field"><label>น้ำหนักตัวผู้ป่วย (kg)</label><input type="number" id="hpWtIn" value="60" min="20" max="150" oninput="calcHadPump()"></div>
+      </div>
+      <div class="form-row">
+        <div class="field"><label>ทิศทางคำนวณ</label>
+          <select id="hpDir" onchange="calcHadPump()">
+            <option value="d2r" selected>ขนาดยา (mcg/kg/min) → อัตราหยด (mL/hr)</option>
+            <option value="r2d">อัตราหยด (mL/hr) → ขนาดยา (mcg/kg/min)</option>
+          </select>
+        </div>
+        <div class="field"><label id="hpValLbl">ค่าที่กรอก (mcg/kg/min หรือ mL/hr)</label><input type="number" id="hpVal" value="0.1" step="0.05" min="0.01" oninput="calcHadPump()"></div>
+      </div>`;
+  } else if (k === 'epi') {
+    html = `
+      <div class="form-row">
+        <div class="field"><label>สูตรผสม ER รพ.แม่ทา</label>
+          <select id="hpConc" onchange="calcHadPump()">
+            <option value="60" selected>6 mg (6 amp) + NSS/D5W 100 mL (60 mcg/mL)</option>
+            <option value="120">12 mg (12 amp) + NSS/D5W 100 mL (120 mcg/mL)</option>
+          </select>
+        </div>
+        <div class="field"><label>น้ำหนักตัวผู้ป่วย (kg)</label><input type="number" id="hpWtIn" value="60" min="10" max="150" oninput="calcHadPump()"></div>
+      </div>
+      <div class="form-row">
+        <div class="field"><label>ทิศทางคำนวณ</label>
+          <select id="hpDir" onchange="calcHadPump()">
+            <option value="d2r" selected>ขนาดยา (mcg/kg/min) → อัตราหยด (mL/hr)</option>
+            <option value="r2d">อัตราหยด (mL/hr) → ขนาดยา (mcg/kg/min)</option>
+          </select>
+        </div>
+        <div class="field"><label>ค่าที่กรอก (mcg/kg/min หรือ mL/hr)</label><input type="number" id="hpVal" value="0.05" step="0.01" min="0.01" oninput="calcHadPump()"></div>
+      </div>`;
+  } else if (k === 'dopa') {
+    html = `
+      <div class="form-row">
+        <div class="field"><label>สูตรผสม ER รพ.แม่ทา</label>
+          <select id="hpConc" onchange="calcHadPump()">
+            <option value="1000" selected>1:1 — 500 mg (2 amp) + D5W 500 mL (1,000 mcg/mL)</option>
+            <option value="2000">2:1 — 1,000 mg (4 amp) + D5W 500 mL (2,000 mcg/mL)</option>
+          </select>
+        </div>
+        <div class="field"><label>น้ำหนักตัวผู้ป่วย (kg)</label><input type="number" id="hpWtIn" value="60" min="15" max="150" oninput="calcHadPump()"></div>
+      </div>
+      <div class="form-row">
+        <div class="field"><label>ทิศทางคำนวณ</label>
+          <select id="hpDir" onchange="calcHadPump()">
+            <option value="d2r" selected>ขนาดยา (mcg/kg/min) → อัตราหยด (mL/hr)</option>
+            <option value="r2d">อัตราหยด (mL/hr) → ขนาดยา (mcg/kg/min)</option>
+          </select>
+        </div>
+        <div class="field"><label>ค่าที่กรอก (mcg/kg/min หรือ mL/hr)</label><input type="number" id="hpVal" value="5" step="0.5" min="0.5" oninput="calcHadPump()"></div>
+      </div>`;
+  } else if (k === 'nicar') {
+    html = `
+      <div class="form-row">
+        <div class="field"><label>สูตรผสม ER รพ.แม่ทา (ล็อกมาตรฐาน)</label><input type="text" value="20 mg (2 amp) + NSS 80 mL = 100 mL (0.2 mg/mL)" disabled></div>
+        <div class="field"><label>ทิศทางคำนวณ</label>
+          <select id="hpDir" onchange="calcHadPump()">
+            <option value="d2r" selected>ขนาดยา (mg/hr) → อัตราหยด (mL/hr)</option>
+            <option value="r2d">อัตราหยด (mL/hr) → ขนาดยา (mg/hr)</option>
+          </select>
+        </div>
+      </div>
+      <div class="field"><label>ค่าที่กรอก (Start 5 mg/hr = 25 mL/hr | Max 15 mg/hr = 75 mL/hr)</label><input type="number" id="hpVal" value="5" step="0.5" min="1" oninput="calcHadPump()"></div>`;
+  } else if (k === 'ntg') {
+    html = `
+      <div class="form-row">
+        <div class="field"><label>สูตรผสม ER รพ.แม่ทา (มิ.ย. 67)</label><input type="text" value="50 mg + NSS 115 mL = 125 mL (400 mcg/mL)" disabled></div>
+        <div class="field"><label>ทิศทางคำนวณ</label>
+          <select id="hpDir" onchange="calcHadPump()">
+            <option value="r2d" selected>อัตราหยด (mL/hr) → ขนาดยา (mcg/min)</option>
+            <option value="d2r">ขนาดยา (mcg/min) → อัตราหยด (mL/hr)</option>
+          </select>
+        </div>
+      </div>
+      <div class="field"><label>ค่าที่กรอก (Start 3 mL/hr = 20 mcg/min | Max 30 mL/hr = 200 mcg/min)</label><input type="number" id="hpVal" value="3" step="1" min="1" oninput="calcHadPump()"></div>`;
+  } else if (k === 'kcl') {
+    html = `
+      <div class="form-row">
+        <div class="field"><label>ปริมาณ KCl ที่เติม (mEq • 1 amp = 20 mEq)</label><input type="number" id="hpKMeq" value="40" step="10" min="10" max="200" oninput="calcHadPump()"></div>
+        <div class="field"><label>ปริมาตรสารน้ำ NSS (mL)</label><input type="number" id="hpKVol" value="1000" step="100" min="100" max="1000" oninput="calcHadPump()"></div>
+      </div>
+      <div class="form-row">
+        <div class="field"><label>อัตราหยดที่ตั้ง (mL/hr)</label><input type="number" id="hpKRate" value="100" step="10" min="10" max="500" oninput="calcHadPump()"></div>
+        <div class="field"><label>เส้นเลือดที่บริหาร</label>
+          <select id="hpKLine" onchange="calcHadPump()">
+            <option value="periph" selected>Peripheral Vein (≤ 40 mEq/L &amp; ≤ 10 mEq/hr)</option>
+            <option value="central">Central Line (≤ 20 mEq/hr + Continuous EKG)</option>
+          </select>
+        </div>
+      </div>`;
+  } else if (k === 'pheny') {
+    html = `
+      <div class="form-row-3">
+        <div class="field"><label>น้ำหนักตัว (kg)</label><input type="number" id="hpWtIn" value="60" min="15" max="150" oninput="calcHadPump()"></div>
+        <div class="field"><label>Loading (mg/kg)</label>
+          <select id="hpPhDose" onchange="calcHadPump()">
+            <option value="15" selected>15 mg/kg (มาตรฐาน ER)</option>
+            <option value="12">12 mg/kg</option>
+            <option value="10">10 mg/kg</option>
+          </select>
+        </div>
+        <div class="field"><label>ระยะเวลา Drip (นาที)</label><input type="number" id="hpPhMin" value="30" min="15" max="60" oninput="calcHadPump()"></div>
+      </div>`;
+  } else if (k === 'amio') {
+    html = `
+      <div class="field"><label>เลือก Phase การให้ยา Amiodarone IV (D5W เท่านั้น — คู่มือ 2567)</label>
+        <select id="hpAmPhase" onchange="calcHadPump()">
+          <option value="1" selected>Phase 1 (Rapid Load): 150 mg (1 amp) + D5W 97 mL ใน 10 นาที</option>
+          <option value="2">Phase 2 (Slow 6 ชม.แรก): 300 mg (2 amp) + D5W 194 mL = 1 mg/min</option>
+          <option value="3">Phase 3 (Maintenance 18 ชม.): 600 mg (4 amp) + D5W 288 mL = 0.5 mg/min</option>
+        </select>
+      </div>`;
+  } else if (k === 'mgso4') {
+    html = `
+      <div class="form-row">
+        <div class="field"><label>ข้อบ่งชี้ Magnesium Sulfate 50% (1 g/2 mL)</label>
+          <select id="hpMgMode" onchange="calcHadPump()">
+            <option value="ecl_load" selected>Severe Preeclampsia / Eclampsia — Loading 4 g</option>
+            <option value="ecl_maint">Eclampsia — Maintenance 1–2 g/hr (10 g + NSS 500 mL)</option>
+            <option value="hypomg">Hypomagnesemia — 2 g in NSS/D5W 100 mL</option>
+          </select>
+        </div>
+        <div class="field"><label>อัตรา Maintenance (g/hr — ถ้าเลือก Maint)</label><input type="number" id="hpMgGhr" value="1" step="0.5" min="1" max="2" oninput="calcHadPump()"></div>
+      </div>`;
+  }
+  box.innerHTML = html;
+  calcHadPump();
+}
+
+function calcHadPump() {
+  const k = document.getElementById('hadDrugSel').value;
+  const out = document.getElementById('hadPumpOut');
+  let mainLeftLbl = '', mainLeftVal = '', mainRightLbl = '', mainRightVal = '';
+  let alerts = [];
+  let title = '', mix = '', rateTxt = '', wtStr = '-', notify = '', ysite = '';
+
+  if (k === 'ne') {
+    const conc = parseFloat(document.getElementById('hpConc').value); // 40 or 80 mcg/mL
+    const wt = Math.max(10, parseFloat(document.getElementById('hpWtIn').value) || 60);
+    const dir = document.getElementById('hpDir').value;
+    const val = Math.max(0.001, parseFloat(document.getElementById('hpVal').value) || 0.1);
+    let dose, rate;
+    if (dir === 'd2r') { dose = val; rate = (dose * wt * 60) / conc; }
+    else { rate = val; dose = (rate * conc) / (wt * 60); }
+    const maxRate1 = (1.0 * wt * 60) / conc;
+    title = 'Norepinephrine inj 4 mg/4 mL (Levophed)';
+    mix = conc === 40 ? 'Norepinephrine 4 mg (1 amp) + D5W 100 mL (40 mcg/mL)' : 'Norepinephrine 8 mg (2 amp) + D5W 100 mL (80 mcg/mL — Central Line)';
+    rateTxt = `${rate.toFixed(1)} mL/hr (= ${dose.toFixed(3)} mcg/kg/min)`;
+    wtStr = `${wt} kg`;
+    notify = 'Monitor BP/MAP/HR ทุก 5 นาทีจนถึง MAP ≥ 65 แล้วทุก 15–30 นาที • Notify: BP > 160/90, HR > 120, Rate > 30 mL/hr (Refer), Extravasation';
+    ysite = 'ผสม D5W เท่านั้น! ห้ามร่วมสาย NaHCO₃ หรือด่าง • คงตัว 24 ชม. • Extravasation: ประคบอุ่น + Terbutaline/Phentolamine';
+    mainLeftLbl = 'อัตราหยด Infusion Pump'; mainLeftVal = `${rate.toFixed(1)} mL/hr`;
+    mainRightLbl = 'ขนาดยาจริง (Max 1.0 mcg/kg/min)'; mainRightVal = `${dose.toFixed(3)} mcg/kg/min`;
+    if (conc === 80) alerts.push({ cls: 'alert-red', msg: '<strong>★ ความเข้มข้น 8 mg/100 mL (80 mcg/mL):</strong> ตามเกณฑ์ รพ.แม่ทา แนะนำบริหารผ่าน <strong>CENTRAL LINE เท่านั้น</strong>!' });
+    if (conc === 40 && rate > 30) alerts.push({ cls: 'alert-red', msg: `<strong>🚨 อัตราหยด &gt; 30 mL/hr (${rate.toFixed(1)} mL/hr):</strong> ตามเกณฑ์ ER รพ.แม่ทา ให้ <strong>Notify แพทย์พิจารณา Refer ทันที!</strong>` });
+    if (dose > 1.0) alerts.push({ cls: 'alert-red', msg: `<strong>🚨 เกิน Maximum Rate 1.0 mcg/kg/min!</strong> (สำหรับน้ำหนัก ${wt} kg เพดานสูงสุด = ${maxRate1.toFixed(1)} mL/hr)` });
+    alerts.push({ cls: 'alert-blue', msg: `<strong>เกณฑ์เพดานสำหรับน้ำหนัก ${wt} kg:</strong> Max 1.0 mcg/kg/min = <strong>${maxRate1.toFixed(1)} mL/hr</strong> | ${notify}` });
+  } else if (k === 'epi') {
+    const conc = parseFloat(document.getElementById('hpConc').value); // 60 or 120 mcg/mL
+    const wt = Math.max(10, parseFloat(document.getElementById('hpWtIn').value) || 60);
+    const dir = document.getElementById('hpDir').value;
+    const val = Math.max(0.001, parseFloat(document.getElementById('hpVal').value) || 0.05);
+    let dose, rate;
+    if (dir === 'd2r') { dose = val; rate = (dose * wt * 60) / conc; }
+    else { rate = val; dose = (rate * conc) / (wt * 60); }
+    const mcgMin = dose * wt;
+    title = 'Adrenaline (Epinephrine) inj 1 mg/1 mL';
+    mix = conc === 60 ? 'Adrenaline 6 mg (6 amp) + NSS/D5W 100 mL (60 mcg/mL)' : 'Adrenaline 12 mg (12 amp) + NSS/D5W 100 mL (120 mcg/mL)';
+    rateTxt = `${rate.toFixed(1)} mL/hr (= ${dose.toFixed(3)} mcg/kg/min หรือ ${mcgMin.toFixed(1)} mcg/min)`;
+    wtStr = `${wt} kg`;
+    notify = 'Monitor BP/HR ทุก 10–15 นาทีจน MAP ≥ 65 แล้วทุก 1 ชม. • Notify: BP > 160/110, HR > 120, Extravasation';
+    ysite = 'ห้ามร่วมสาย Ampicillin, NaHCO₃ • เก็บพ้นแสง ใช้ใน 24 ชม. • ห้ามใช้หากเปลี่ยนเป็นสีชมพู/น้ำตาล';
+    mainLeftLbl = 'อัตราหยด Infusion Pump'; mainLeftVal = `${rate.toFixed(1)} mL/hr`;
+    mainRightLbl = 'ขนาดยาจริง'; mainRightVal = `${dose.toFixed(3)} mcg/kg/min (${mcgMin.toFixed(1)} mcg/min)`;
+    if (dose > 0.5) alerts.push({ cls: 'alert-red', msg: '<strong>⚠️ ขนาดยาสูง (&gt; 0.5 mcg/kg/min):</strong> เฝ้าระวัง Tachyarrhythmia, Lactic acidosis และขาดเลือดปลายมือปลายเท้าอย่างใกล้ชิด' });
+    alerts.push({ cls: 'alert-blue', msg: `<strong>เกณฑ์ ER รพ.แม่ทา:</strong> ${notify}<br>${ysite}` });
+  } else if (k === 'dopa') {
+    const conc = parseFloat(document.getElementById('hpConc').value); // 1000 or 2000
+    const wt = Math.max(10, parseFloat(document.getElementById('hpWtIn').value) || 60);
+    const dir = document.getElementById('hpDir').value;
+    const val = Math.max(0.1, parseFloat(document.getElementById('hpVal').value) || 5);
+    let dose, rate;
+    if (dir === 'd2r') { dose = val; rate = (dose * wt * 60) / conc; }
+    else { rate = val; dose = (rate * conc) / (wt * 60); }
+    const zone = dose < 5 ? 'Dopaminergic (2–5 mcg/kg/min)' : dose <= 10 ? 'Beta-1 Inotropic (5–10 mcg/kg/min)' : 'Alpha-1 Vasopressor (> 10 mcg/kg/min)';
+    title = 'Dopamine inj 250 mg/10 mL';
+    mix = conc === 1000 ? 'Dopamine 500 mg (2 amp) + D5W 500 mL (1:1 = 1 mg/mL)' : 'Dopamine 1,000 mg (4 amp) + D5W 500 mL (2:1 = 2 mg/mL)';
+    rateTxt = `${rate.toFixed(1)} mL/hr (= ${dose.toFixed(1)} mcg/kg/min — ${zone})`;
+    wtStr = `${wt} kg`;
+    notify = 'Monitor BP/HR/EKG ทุก 10–15 นาทีจน MAP ≥ 65 แล้วทุก 1 ชม. • Notify: BP > 160/90, HR > 120, ปลายมือเท้าเขียว';
+    ysite = 'D5W เป็นหลัก • ห้ามร่วมสาย NaHCO₃, Furosemide, RI, Ampicillin, Amphotericin B, Gentamicin';
+    mainLeftLbl = 'อัตราหยด Infusion Pump'; mainLeftVal = `${rate.toFixed(1)} mL/hr`;
+    mainRightLbl = 'ขนาดยา & ฤทธิ์หลัก'; mainRightVal = `${dose.toFixed(1)} mcg/kg/min`;
+    if (dose > 20) alerts.push({ cls: 'alert-red', msg: '<strong>🚨 ขนาดยาเกิน 20 mcg/kg/min:</strong> เสี่ยง Arrhythmia และ Peripheral ischemia สูงมาก พิจารณา Norepinephrine แทน' });
+    alerts.push({ cls: 'alert-amber', msg: `<strong>Receptor Zone:</strong> ${zone} • <em>หมายเหตุ: ยาสำรองฉุกเฉิน รพ.แม่ทา (ตรวจสอบสถานะสต็อกกับห้องยาก่อนสั่ง)</em>` });
+  } else if (k === 'nicar') {
+    const dir = document.getElementById('hpDir').value;
+    const val = Math.max(0.5, parseFloat(document.getElementById('hpVal').value) || 5);
+    const dose = dir === 'd2r' ? val : val * 0.2;
+    const rate = dir === 'd2r' ? val / 0.2 : val;
+    title = 'Nicardipine inj 10 mg/10 mL (Cardepine)';
+    mix = 'Nicardipine 20 mg (2 amp) + NSS 80 mL = 100 mL (0.2 mg/mL)';
+    rateTxt = `${rate.toFixed(1)} mL/hr (= ${dose.toFixed(1)} mg/hr)`;
+    notify = 'Monitor BP/HR ทุก 5 นาทีจนถึงเป้า แล้วทุก 15–30 นาที • Notify: BP < 100/60 (< 90/60 เสี่ยง Brain infarction), HR < 60/> 120';
+    ysite = 'ห้ามผสม NaHCO₃ และ Ringer Lactate • พ้นแสง 24 ชม. (ไม่พ้นแสง 14 ชม.) • เปลี่ยนเส้น Peripheral ทุก 12 ชม. (pH 3.5–5.5)';
+    mainLeftLbl = 'อัตราหยด Infusion Pump'; mainLeftVal = `${rate.toFixed(1)} mL/hr`;
+    mainRightLbl = 'ขนาดยา (Start 5 → Max 15 mg/hr)'; mainRightVal = `${dose.toFixed(1)} mg/hr`;
+    if (dose > 15) alerts.push({ cls: 'alert-red', msg: '<strong>🚨 เกิน Maximum Dose 15 mg/hr (75 mL/hr)!</strong>' });
+    alerts.push({ cls: 'alert-green', msg: '<strong>แนวทาง Titrate ER รพ.แม่ทา:</strong> Start <strong>25 mL/hr (5 mg/hr)</strong> → ปรับเพิ่มครั้งละ <strong>12.5 mL/hr (2.5 mg/hr)</strong> q5–30 นาที (Max 75 mL/hr) → เมื่อได้เป้าลดเป็น <strong>15 mL/hr (3 mg/hr)</strong>' });
+  } else if (k === 'ntg') {
+    const dir = document.getElementById('hpDir').value;
+    const val = Math.max(0.5, parseFloat(document.getElementById('hpVal').value) || 3);
+    // 400 mcg/mL -> 1 mL/hr = 400/60 = 6.667 mcg/min
+    const rate = dir === 'r2d' ? val : (val * 60) / 400;
+    const mcgMin = dir === 'r2d' ? (val * 400) / 60 : val;
+    title = 'Nitroglycerin (NTG) inj 50 mg/10 mL';
+    mix = 'NTG 50 mg (1 amp) + NSS 115 mL = 125 mL (Max conc 400 mcg/mL)';
+    rateTxt = `${rate.toFixed(1)} mL/hr (= ${mcgMin.toFixed(1)} mcg/min)`;
+    notify = 'Monitor ทุก 15 นาทีใน 30 นาทีแรก แล้วทุก 1 ชม. • Notify: BP < 90/60, HR < 60, ตาพร่ามัว/ปากแห้งให้หยุดยา';
+    ysite = 'ห้าม IV Push! ห้ามร่วมสาย Diazepam • หาก BP < 90/60: หยุดยา+นอนราบยกขา+NSS (ห้ามใช้ Epi/Dopamine!)';
+    mainLeftLbl = 'อัตราหยด Infusion Pump'; mainLeftVal = `${rate.toFixed(1)} mL/hr`;
+    mainRightLbl = 'ขนาดยา (Start 3 → Max 30 mL/hr)'; mainRightVal = `${mcgMin.toFixed(1)} mcg/min`;
+    if (rate > 30) alerts.push({ cls: 'alert-red', msg: '<strong>🚨 เกินเพดาน ER รพ.แม่ทา 30 mL/hr (200 mcg/min)!</strong>' });
+    alerts.push({ cls: 'alert-amber', msg: '<strong>ปรับขนาด ER มิ.ย. 67:</strong> Start <strong>3 mL/hr (20 mcg/min)</strong> ปรับเพิ่ม/ลดครั้งละ <strong>2 mL/hr</strong> ทุก 5–15 นาที (Max 30 mL/hr) • ห้ามใช้ Epi/Dopamine แก้ Hypotension!' });
+  } else if (k === 'kcl') {
+    const meq = Math.max(1, parseFloat(document.getElementById('hpKMeq').value) || 40);
+    const vol = Math.max(50, parseFloat(document.getElementById('hpKVol').value) || 1000);
+    const rate = Math.max(1, parseFloat(document.getElementById('hpKRate').value) || 100);
+    const line = document.getElementById('hpKLine').value;
+    const concL = (meq / vol) * 1000;
+    const meqHr = (meq / vol) * rate;
+    title = 'Potassium Chloride (KCl) inj 20 mEq/10 mL';
+    mix = `KCl ${meq} mEq (${(meq/20).toFixed(1)} amp) + NSS ${vol} mL (${concL.toFixed(0)} mEq/L)`;
+    rateTxt = `${rate} mL/hr (= ${meqHr.toFixed(1)} mEq/hr • ${line === 'periph' ? 'Peripheral' : 'Central Line'})`;
+    notify = 'Monitor BP/EKG/Urine output/Serum K⁺ ทุก 4 ชม. • หยุดยาทันทีหากใจสั่น แน่นหน้าอก ชาปลายมือเท้า หรือ Urine < 0.5 mL/kg/hr';
+    ysite = 'ห้าม IV Push เด็ดขาด! พลิกขวดผสมให้เข้ากันก่อนแขวน • ห้ามร่วมสาย Phenytoin, Amphotericin B';
+    mainLeftLbl = 'อัตราที่ได้รับ (mEq/hr)'; mainLeftVal = `${meqHr.toFixed(1)} mEq/hr`;
+    mainRightLbl = 'ความเข้มข้นในขวด (mEq/L)'; mainRightVal = `${concL.toFixed(0)} mEq/L`;
+    alerts.push({ cls: 'alert-red', msg: '<strong>🚫 กฎเหล็ก HAD: ห้ามให้ KCl แบบ IV Push เด็ดขาด!</strong> ต้องเจือจางและพลิกขวดกลับไปมาให้เข้ากันก่อนแขวนเสมอ (ห้ามเติมลงขวดที่กำลังแขวน)' });
+    if (line === 'periph' && concL > 40) alerts.push({ cls: 'alert-red', msg: `<strong>🚨 ความเข้มข้น ${concL.toFixed(0)} mEq/L เกินเกณฑ์ Peripheral Vein (≤ 40 mEq/L)!</strong> เสี่ยงเส้นเลือดไหม้/Phlebitis รุนแรง (สูงสุด 60 mEq/L เฉพาะจำกัดน้ำ หรือย้ายไป Central Line)` });
+    if (line === 'periph' && meqHr > 10) alerts.push({ cls: 'alert-red', msg: `<strong>🚨 อัตรา ${meqHr.toFixed(1)} mEq/hr เกินเพดาน Peripheral Vein (≤ 10 mEq/hr)!</strong>` });
+    if (line === 'central' && meqHr > 20) alerts.push({ cls: 'alert-red', msg: `<strong>🚨 อัตรา ${meqHr.toFixed(1)} mEq/hr เกินเพดาน Central Line (≤ 20 mEq/hr)!</strong> ต้องมี Continuous EKG ตลอดเวลา` });
+  } else if (k === 'pheny') {
+    const wt = Math.max(10, parseFloat(document.getElementById('hpWtIn').value) || 60);
+    const mk = parseFloat(document.getElementById('hpPhDose').value);
+    const mins = Math.max(15, parseFloat(document.getElementById('hpPhMin').value) || 30);
+    const rawMg = wt * mk;
+    const loadMg = Math.min(1000, Math.round(rawMg / 50) * 50);
+    const mgPerMin = loadMg / mins;
+    const mlHr = (100 / mins) * 60;
+    const minSafeMin = Math.ceil(loadMg / 50);
+    title = 'Phenytoin inj 250 mg/5 mL (Dilantin)';
+    mix = `Phenytoin ${loadMg} mg (${(loadMg/250).toFixed(1)} amp) + NSS 100 mL เท่านั้น!`;
+    rateTxt = `${mlHr.toFixed(0)} mL/hr นาน ${mins} นาที (= ${mgPerMin.toFixed(1)} mg/min • Max ≤ 50 mg/min)`;
+    wtStr = `${wt} kg`;
+    notify = 'Monitor EKG, BP, O₂sat ทุก 10 นาทีขณะและหลัง drip 20 นาที แล้วทุก 1 ชม. • Notify: BP < 90/60, HR > 120, Nystagmus, Ataxia';
+    ysite = 'ผสม NSS เท่านั้น! ห้ามแช่ตู้เย็น (ตกตะกอน!) • NSS flush ก่อนและหลัง • ห้ามร่วมสาย KCl, Morphine, RI, Lidocaine, Pethidine';
+    mainLeftLbl = 'ขนาด Loading Dose (Max 1,000 mg)'; mainLeftVal = `${loadMg} mg (${(loadMg/250).toFixed(1)} amp)`;
+    mainRightLbl = 'อัตราหยดจริง (ห้ามเกิน 50 mg/min)'; mainRightVal = `${mgPerMin.toFixed(1)} mg/min (${mlHr.toFixed(0)} mL/hr)`;
+    if (mgPerMin > 50) alerts.push({ cls: 'alert-red', msg: `<strong>🚨 เร็วเกิน 50 mg/min (${mgPerMin.toFixed(1)} mg/min)!</strong> เสี่ยง Hypotension / Cardiac arrest — ต้องเพิ่มระยะเวลา Drip เป็นอย่างน้อย <strong>${minSafeMin} นาที</strong>!` });
+    else alerts.push({ cls: 'alert-green', msg: `<strong>✅ อัตราปลอดภัย (${mgPerMin.toFixed(1)} mg/min ≤ 50 mg/min):</strong> Drip ผ่าน Infusion pump ใน ${mins} นาที • <strong>NSS flush ก่อนและหลังให้ยาเสมอ</strong> • Maintenance 100 mg IV q8h` });
+  } else if (k === 'amio') {
+    const ph = document.getElementById('hpAmPhase').value;
+    const cfg = {
+      '1': { m: 'Amiodarone 150 mg (1 amp) + D5W 97 mL (= 100 mL)', r: '600 mL/hr นาน 10 นาที (= 150 mg in 10 min)', v1: '100 mL ใน 10 นาที', v2: '150 mg Rapid Load' },
+      '2': { m: 'Amiodarone 300 mg (2 amp) + D5W 194 mL (= 200 mL, 1.5 mg/mL)', r: '40 mL/hr นาน 6 ชั่วโมง (= 1 mg/min)', v1: '40 mL/hr (6 ชม.)', v2: '1.0 mg/min' },
+      '3': { m: 'Amiodarone 600 mg (4 amp) + D5W 288 mL (= 300 mL, 2 mg/mL)', r: '15 mL/hr นาน 18 ชั่วโมง (= 0.5 mg/min)', v1: '15 mL/hr (18 ชม.)', v2: '0.5 mg/min' }
+    }[ph];
+    title = 'Amiodarone inj 150 mg/3 mL (Cordarone)';
+    mix = cfg.m; rateTxt = cfg.r;
+    notify = 'Monitor BP/HR/EKG ทุก 15 นาทีใน ชม.แรก, ชม. 2–3 แล้วทุก 1 ชม. • Notify: BP < 90/60, HR < 60, AV block, QTc ยาว';
+    ysite = 'ผสม D5W เท่านั้น! (ขวด PVC คงตัว 2 ชม. / ขวดแก้ว 24 ชม.) • ห้ามร่วมสาย NaHCO₃, Heparin, Aminophylline';
+    mainLeftLbl = 'อัตราหยด (คู่มือ 2567)'; mainLeftVal = cfg.v1;
+    mainRightLbl = 'ขนาดยาเป้าหมาย'; mainRightVal = cfg.v2;
+    alerts.push({ cls: 'alert-amber', msg: `<strong>สูตรผสม:</strong> ${mix}<br><strong>คำเตือน:</strong> ${ysite}` });
+  } else if (k === 'mgso4') {
+    const md = document.getElementById('hpMgMode').value;
+    const ghr = parseFloat(document.getElementById('hpMgGhr').value) || 1;
+    title = 'Magnesium Sulfate 50% (1 g/2 mL)';
+    notify = 'Monitor RR, DTR, Urine output ทุก 1 ชม. • หยุดยาทันทีหาก RR < 12, DTR หาย, Urine < 30 mL/hr';
+    ysite = 'ห้ามแช่เย็น (ตกตะกอน) • เตรียม Antidote: Calcium gluconate 10% 1 g (10 mL) IV ข้างเตียงเสมอ!';
+    if (md === 'ecl_load') {
+      mix = 'MgSO₄ 50% 4 g (4 amp = 8 mL) + NSS/D5W 100 mL'; rateTxt = '300–400 mL/hr นาน 15–20 นาที (ห้าม IV Push เร็ว!)';
+      mainLeftLbl = 'Loading Dose'; mainLeftVal = '4 g ใน 15–20 นาที'; mainRightLbl = 'เตรียมยาคลัง รพ.แม่ทา'; mainRightVal = '4 amp (8 mL) + NSS 100 mL';
+    } else if (md === 'ecl_maint') {
+      const mlhr = ghr * 50; // 10 g in 500 mL = 0.02 g/mL -> 1 g = 50 mL
+      mix = 'MgSO₄ 50% 10 g (10 amp = 20 mL) + NSS/D5W 480 mL (= 500 mL, 20 mg/mL)'; rateTxt = `${mlhr.toFixed(0)} mL/hr (= ${ghr} g/hr)`;
+      mainLeftLbl = 'อัตราหยด Infusion Pump'; mainLeftVal = `${mlhr.toFixed(0)} mL/hr`; mainRightLbl = 'ขนาด Maintenance'; mainRightVal = `${ghr} g/hr (Max 2 g/hr)`;
+    } else {
+      mix = 'MgSO₄ 50% 2 g (2 amp = 4 mL) + NSS/D5W 100 mL'; rateTxt = '50–100 mL/hr นาน 1–2 ชั่วโมง';
+      mainLeftLbl = 'อัตราหยด'; mainLeftVal = '50–100 mL/hr (1–2 ชม.)'; mainRightLbl = 'ขนาดยา'; mainRightVal = '2 g (2 amp)';
+    }
+    alerts.push({ cls: 'alert-red', msg: `<strong>🛡️ ความปลอดภัย MgSO₄:</strong> ${notify}<br><strong>Antidote:</strong> Calcium gluconate 10% 1 g IV ช้าๆ 3–5 นาที` });
+  }
+
+  out.innerHTML = `
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
+      <div style="background:#fef2f2;border:2px solid #dc2626;border-radius:10px;padding:11px 13px;">
+        <div style="font-size:11.5px;font-weight:700;color:#991b1b;">${mainLeftLbl}</div>
+        <div style="font-size:23px;font-weight:800;color:#7f1d1d;line-height:1.2;">${mainLeftVal}</div>
+      </div>
+      <div style="background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:10px;padding:11px 13px;">
+        <div style="font-size:11.5px;font-weight:700;color:#475569;">${mainRightLbl}</div>
+        <div style="font-size:19px;font-weight:800;color:#0f2942;line-height:1.25;">${mainRightVal}</div>
+      </div>
+    </div>
+    <div class="alert alert-green" style="font-size:13px;margin-bottom:8px;"><strong>🧪 สูตรผสมจริง รพ.แม่ทา:</strong> ${mix}</div>
+    ${alerts.map(a => `<div class="alert ${a.cls}" style="font-size:13px;margin-bottom:8px;">${a.msg}</div>`).join('')}
+  `;
+
+  LAST_HAD_STATE = { drugTitle: title, mix, rateTxt, wt: wtStr, notify, ysite };
+  syncHadPrintAndNote();
+}
+
+function syncHadPrintAndNote() {
+  document.getElementById('hpDrugTitle').textContent = LAST_HAD_STATE.drugTitle;
+  document.getElementById('hpMix').textContent = LAST_HAD_STATE.mix;
+  document.getElementById('hpRate').textContent = LAST_HAD_STATE.rateTxt;
+  document.getElementById('hpWt').textContent = LAST_HAD_STATE.wt;
+  const fmtNotify = LAST_HAD_STATE.notify
+    .replace(/\s*•\s*/g, '<br>• ')
+    .replace(/(Notify:|หยุดยาทันที)/g, '<strong>$1</strong>');
+  const fmtYsite = LAST_HAD_STATE.ysite
+    .replace(/\s*•\s*/g, '<br>• ')
+    .replace(/(คงตัว|Extravasation:|เตรียม Antidote:|หาก BP|ห้ามร่วมสาย|ห้ามใช้หาก|เปลี่ยนเส้น)/g, '<strong>$1</strong>');
+  document.getElementById('hpSafetyBoxes').innerHTML = `
+    <div class="alert alert-amber" style="margin-bottom:0;font-size:12.5px;padding:8px 10px;"><strong>📊 เกณฑ์ Monitor &amp; Notify แพทย์<br><span class="ps-paren">(มาตรฐาน 2569)</span>:</strong><br>${fmtNotify}</div>
+    <div class="alert alert-red" style="margin-bottom:0;font-size:12.5px;padding:8px 10px;"><strong>🚫 ห้ามร่วมสาย <span class="ps-paren">(Y-Site)</span><br>และการจัดการฉุกเฉิน:</strong><br>${fmtYsite}</div>`;
+  updateHadDcNote();
+}
+
+function updateHadDcNote() {
+  const chks = Array.from(document.querySelectorAll('.had-chk'));
+  const done = chks.filter(c => c.checked).length;
+  const st = document.getElementById('hadDcStatus');
+  if (st) {
+    st.innerHTML = done === chks.length
+      ? `<div class="alert alert-green" style="margin-bottom:0;"><strong>✅ Independent Double-Check ครบทั้ง ${done}/${chks.length} ข้อ — พร้อมบริหารยา HAD อย่างปลอดภัย!</strong></div>`
+      : `<div class="alert alert-amber" style="margin-bottom:0;"><strong>⚠️ ตรวจสอบแล้ว ${done}/${chks.length} ข้อ</strong> — กรุณายืนยันครบทั้ง 6 ข้อโดยบุคลากร 2 คนก่อนเริ่มหยดยา (มาตรฐาน V6 ข้อ 5–6)</div>`;
+  }
+  const vt = document.getElementById('hadVisitTag');
+  if (vt) {
+    vt.value = [
+      `Case ER/IPD High-Alert Drug (HAD) Infusion & Safety Verification (รพ.แม่ทา)`,
+      `ยา: ${LAST_HAD_STATE.drugTitle} | น้ำหนัก: ${LAST_HAD_STATE.wt}`,
+      `สูตรผสม: ${LAST_HAD_STATE.mix}`,
+      `อัตราหยดปัจจุบัน: ${LAST_HAD_STATE.rateTxt}`,
+      `Independent Double-Check (V6): ${done}/${chks.length} ข้อ`,
+      `Monitoring / Notify: ${LAST_HAD_STATE.notify}`,
+      `Y-Site / Antidote: ${LAST_HAD_STATE.ysite}`
+    ].join('\n');
+  }
+}
+
+function renderHad17Table() {
+  const q = (document.getElementById('hadMonSearch')?.value || '').toLowerCase().trim();
+  const tb = document.getElementById('had17Body');
+  if (!tb) return;
+  tb.innerHTML = HAD_17_LIST.filter(r => !q || (r.name + ' ' + r.mix + ' ' + r.mon + ' ' + r.ysite).toLowerCase().includes(q)).map(r =>
+    `<tr><td><strong>${r.name}</strong></td><td style="font-size:12.5px;">${r.mix}</td><td style="font-size:12.5px;">${r.mon}</td><td style="font-size:12.5px;color:#991b1b;">${r.ysite}</td></tr>`
+  ).join('') || '<tr><td colspan="4">ไม่พบรายการยาที่ค้นหา</td></tr>';
+}
+
+function renderInjTable() {
+  const q = (document.getElementById('injSearch')?.value || '').toLowerCase().trim();
+  const cat = document.getElementById('injCat')?.value || 'all';
+  const tb = document.getElementById('injBody');
+  if (!tb) return;
+  tb.innerHTML = MAETHA_INJ_2567.filter(r => (cat === 'all' || r.cat === cat) && (!q || (r.name + ' ' + r.prep + ' ' + r.renal).toLowerCase().includes(q))).map(r =>
+    `<tr><td><strong>${r.name}</strong><div style="font-size:11px;color:#0d4a44;">บัญชียาฉีด รพ.แม่ทา 2569</div></td><td style="font-size:12px;">${r.dil}</td><td style="font-size:12px;">${r.prep}</td><td style="font-size:12px;font-weight:700;color:#0369a1;">${r.rate}</td><td style="font-size:12px;">${r.stab}</td><td style="font-size:12px;">${r.renal}</td></tr>`
+  ).join('') || '<tr><td colspan="6">ไม่พบรายการยาที่ค้นหา</td></tr>';
+}
+
+function initHadModule() { onHadDrugChange(); renderHad17Table(); renderInjTable(); }
+
+// ==================== MODULE 06: DDI + VISIT TAG + LASA + INSULIN ====================
 function checkDDI() {
   const sel = Array.from(document.querySelectorAll('.ddi-cb:checked')).map(c => c.value);
   const egfr = document.getElementById('ddiEgfr').value;
@@ -2894,18 +4284,25 @@ function calcInsulin() {
   document.getElementById('insResult').innerHTML = `<div class="alert alert-blue"><strong>TDD ≈ ${tdd.toFixed(0)} units/วัน</strong> (${f} u/kg/d)<br>• Basal (50%): <strong>${basal} u/วัน</strong> • Bolus (50%): <strong>${meal} u ก่อนอาหาร 3 มื้อ</strong></div>`;
 }
 
-// ==================== MODULE 06: D/C CARD & MTX CARD ====================
+// ==================== MODULE 07: D/C CARD & MTX CARD ====================
 let dcItems = {
-  red: ['Metformin 500 mg — หยุดยาเดิมที่บ้านชั่วคราว (AKI • แผน Restart: รอแพทย์ประเมิน eGFR วันนัด)', 'Simvastatin 20 mg — หยุดยาเดิมที่บ้านชั่วคราวตามคำสั่งแพทย์'],
-  amber: ['Enalapril 2.5 mg — คงขนาดต่ำ 1 เม็ด เช้า (หากความดันตก/ขาดน้ำให้ปรึกษาแพทย์)'],
-  green: ['ยาประจำตัวอื่นตามซองยาวันนี้ (ห้ามหยุด Basal Insulin หรือยาลดความดันเองโดยไม่ปรึกษาแพทย์)']
+  red: ['Metformin 500 mg — หยุดยาเดิมที่บ้านชั่วคราว (ภาวะ AKI) • แผน Restart: รอแพทย์ประเมิน eGFR วันนัด', 'Simvastatin 20 mg — หยุดยาเดิมที่บ้านชั่วคราวตามคำสั่งแพทย์'],
+  amber: ['Enalapril 2.5 mg — คงขนาดต่ำ 1 เม็ด เช้า (หากความดันตกหรือขาดน้ำ ให้ปรึกษาแพทย์)'],
+  green: ['ยาประจำตัวอื่นตามซองยาวันนี้ • ห้ามหยุด Basal Insulin หรือยาลดความดันเองโดยไม่ปรึกษาแพทย์']
 };
+function fmtDcLine(t) {
+  return t.split(/\s*•\s*/).map((part, idx) => idx === 0
+    ? `• ${part}`
+    : `<br><span style="padding-left:14px;display:inline-block;">→ ${part}</span>`
+  ).join('');
+}
 function renderDcCard() {
-  const mk = (arr, col) => arr.length ? arr.map((t,i) => `<div class="tl-item-row"><span>• ${t}</span><button class="btn btn-outline btn-sm no-print" style="padding:1px 7px;font-size:11px;" onclick="rmDcItem('${col}',${i})">✕</button></div>`).join('') : '<div style="font-size:12.5px;color:#64748b;">— ไม่มีรายการ —</div>';
+  const mk = (arr, col) => arr.length ? arr.map((t,i) => `<div class="tl-item-row"><span>${fmtDcLine(t)}</span><button class="btn btn-outline btn-sm no-print" style="padding:1px 7px;font-size:11px;" onclick="rmDcItem('${col}',${i})">✕</button></div>`).join('') : '<div style="font-size:12.5px;color:#64748b;">— ไม่มีรายการ —</div>';
   document.getElementById('dcRedList').innerHTML = mk(dcItems.red, 'red');
   document.getElementById('dcAmberList').innerHTML = mk(dcItems.amber, 'amber');
   document.getElementById('dcGreenList').innerHTML = mk(dcItems.green, 'green');
-  document.getElementById('dcFuOut').textContent = document.getElementById('dcFollowup').value || '-';
+  const fuRaw = document.getElementById('dcFollowup').value || '-';
+  document.getElementById('dcFuOut').innerHTML = fuRaw.split(/\s*•\s*/).map(p => `<div>• ${p}</div>`).join('');
   document.getElementById('dcWkOut').textContent = document.getElementById('dcWeekend').value === 'yes' ? '📌 คิวจำหน่ายวันหยุด: เภสัชกรทบทวนรายการยาและตามผลแล็บค้างในเช้าวันจันทร์' : '';
 }
 function addDcItem() { const c = document.getElementById('dcColor').value, t = document.getElementById('dcText').value.trim(); if (!t) return; dcItems[c].push(t); document.getElementById('dcText').value = ''; renderDcCard(); }
@@ -2927,7 +4324,7 @@ function renderMtxCard() {
   document.getElementById('mtxExtraOut').textContent = document.getElementById('mtxExtra').value;
 }
 
-// ==================== MODULE 07: RENAL, PRE-MALA (สธ. 2569) & VISIT TAG ====================
+// ==================== MODULE 08: RENAL, PRE-MALA (สธ. 2569) & VISIT TAG ====================
 function calcRenalMala() {
   const age = parseFloat(document.getElementById('rAge').value), sex = document.getElementById('rSex').value;
   const wt = parseFloat(document.getElementById('rWt').value), scr = parseFloat(document.getElementById('rScr').value);
@@ -3037,6 +4434,7 @@ calcTbHiv();
 calcDrTb();
 calcDih();
 calcPeds();
+initHadModule();
 renderLasa();
 calcInsulin();
 renderDcCard();
